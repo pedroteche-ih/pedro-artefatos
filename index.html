@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artefatos</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+header h1{font-size:24px;margin:8px 0 4px}
+header p{margin:0 0 16px;color:var(--muted-foreground);font-size:14px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.filtros button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
+.filtros button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grade{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:600px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.grade{grid-template-columns:repeat(3,1fr)}}
+.card{display:block;padding:16px;border:1px solid var(--border);border-radius:12px;
+  background:var(--card);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .cat{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600}
+.card h2{font-size:17px;margin:6px 0}
+.card p{font-size:14px;margin:0 0 10px;color:var(--muted-foreground);line-height:1.45}
+.card time{font-size:12px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<header><h1>Artefatos</h1><p>Coisas feitas com o Hermes: cozinha, casa, música.</p></header>
+<div class="filtros"><button class="on" data-f="*">Todos</button><button data-f="Cozinha">Cozinha</button></div>
+<main class="grade">
+<a class="card" href="calendario-fermentacao/" data-cat="Cozinha"><span class="cat">Cozinha</span><h2>Calendário de fermentação</h2><p>O que fermentar em cada mês, com base na sazonalidade do CEAGESP e no clima de Campinas.</p><time>2026-12-30</time></a>
+</main>
+<script>
+document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='*'||c.dataset.cat===b.dataset.f));
+});
+</script>
+</body></html>
