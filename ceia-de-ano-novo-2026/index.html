@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><!-- pedro-artefatos --><link rel="stylesheet" href="../assets/base.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ceia de Ano Novo 2026</title>
+<style>
+:root{
+  --bg:#12191a; --panel:#182122; --line:#2b3839; --ink:#c3cdca; --dim:#8b9a97;
+  --teal:#5fa8a1; --teal-bg:#1b302f; --warn:#c79d6b;
+  --serif:"Iowan Old Style","Palatino Nova",Palatino,Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+h1{font:400 32px/1.15 var(--serif);margin:0 0 4px}
+h2{font:400 23px/1.25 var(--serif);margin:0}
+h3{font:600 14px/1.4 var(--sans);color:var(--dim);margin:22px 0 6px}
+p{margin:0}
+a{color:var(--teal)}
+.sub{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;cursor:pointer;min-height:44px;padding:0 14px}
+button:hover{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.people{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0;margin-top:18px;border-top:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:8px}
+.step .lab{min-width:92px;color:var(--dim)}
+.step button{width:44px;padding:0;font-size:20px}
+.step output{min-width:28px;text-align:center;font:400 22px var(--serif);font-variant-numeric:tabular-nums}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--dim);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+section[hidden]{display:none}
+
+.course{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.course h2{font-size:19px;padding-top:9px}
+.course .hint{display:block;font:13px/1.4 var(--sans);color:var(--dim)}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--panel)}
+.opt:has(input:checked){background:var(--teal-bg)}
+.opt input,.check input{accent-color:var(--teal);width:18px;height:18px;margin:3px 0 0}
+.opt b{font-weight:600}
+.opt span.d{display:block;color:var(--dim);font-size:15px}
+.opt span.w,.warn{color:var(--warn);font-size:15px}
+.opt span.w{display:block}
+.alert{color:var(--warn);padding:16px 0 0}
+
+.rec{padding:26px 0;border-bottom:1px solid var(--line)}
+.rec .meta{color:var(--dim);font-size:15px;margin-top:2px}
+.rec .cols{display:grid;grid-template-columns:minmax(210px,2fr) 3fr;gap:28px;margin-top:14px}
+.rec ul,.rec ol{margin:0;padding:0 0 0 20px}
+.rec ul{list-style:none;padding:0}
+.rec ul li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}
+.rec ul .q{text-align:right;white-space:nowrap}
+.rec ol li{padding:3px 0 7px 4px}
+.q{color:var(--teal);font-variant-numeric:tabular-nums}
+.note{margin-top:12px;font-size:15px;color:var(--dim)}
+.note b{color:var(--ink);font-weight:600}
+
+.check{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.check:has(input:checked) .t{color:var(--dim);text-decoration:line-through}
+.check input{flex:none}
+.check .q{margin-left:auto;text-align:right;white-space:nowrap}
+.check small{display:block;color:var(--dim);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 0 0}
+.foot{margin-top:28px;color:var(--dim);font-size:15px}
+.foot p{margin-bottom:8px}
+
+@media (max-width:620px){
+  .course{grid-template-columns:1fr}
+  .course h2{padding:0}
+  .rec .cols{grid-template-columns:1fr;gap:18px}
+  .step{width:100%}
+  .step .lab{flex:1}
+  .tabs{gap:0}
+  .tabs button{flex:1 1 auto;padding:0 6px;font-size:15px}
+  h1{font-size:27px}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--ink:#111;--dim:#444;--line:#bbb;--teal:#1d5f59;--teal-bg:#fff;--warn:#6b4513}
+  .tabs,.people button,.bar{display:none}
+  .rec{break-inside:avoid}
+}
+@media(max-width:640px){.tabs{justify-content:space-between}.tabs button{padding-left:2px;padding-right:2px}}
+.manual{width:100%;min-height:180px;margin-top:10px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}
+.item{display:grid;grid-template-columns:1fr auto;align-items:start;border-radius:6px}
+.item:has(.opt input:checked){background:var(--teal-bg)}
+.by{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);font-size:14px;cursor:pointer}
+.by:has(input:checked){color:var(--ink)}
+.by input{accent-color:var(--teal);width:18px;height:18px;margin:0}
+@media(max-width:640px){.item{grid-template-columns:1fr}.by{padding:0 12px 6px 46px}}
+.ha-nav{--accent:var(--teal);--border:var(--line);--muted-foreground:var(--dim);padding:12px 20px}
+.gst{margin:12px 0;max-width:62ch}
+</style>
+</head>
+<body><nav class="ha-nav"><a href="../">← Artefatos</a><span>Ceia de Ano Novo 2026</span></nav>
+<div class="wrap">
+  <header>
+    <h1>Ceia de Ano Novo</h1>
+    <p class="sub">Quinta, 31 de dezembro de 2026. Campinas: máxima prevista de 35 °C, cerca de 30 °C às 20h (previsão de 30/12).</p>
+    <p id="caderno"><a href="Caderno%20de%20T%C3%A9cnicas%20-%20Ceia%202026.html">Abrir o caderno de técnicas e trocas</a></p>
+    <div class="people" id="people"></div>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section id="p-menu" role="tabpanel"></section>
+  <section id="p-conv" role="tabpanel" hidden></section>
+  <section id="p-rec" role="tabpanel" hidden></section>
+  <section id="p-buy" role="tabpanel" hidden></section>
+  <section id="p-plan" role="tabpanel" hidden></section>
+</div>
+
+<script>
+// i: [nome, qtd, unidade, seção, observação]. Seções: P peixe, H hortifrúti, F frios, D despensa, C conferir em casa
+const R={
+ pepino:{n:"Pepino fermentado",d:"Com azeitonas. Pepino japonês está 30% abaixo do esperado.",aviso:"Só 3 dias até a ceia. Comece em 28/12 cedo, no canto mais fresco da casa: acima de 26 °C o pepino pode amolecer.",base:6,w:30,y:310,
+  i:[["Pepino japonês",240,"g","H"],["Água filtrada",400,"ml",""],["Sal",16,"g","C","4% da água"],["Azeitonas",90,"g","D"]],
+  s:["Dissolva o sal na água.","Cubra os pepinos com a salmoura, mantendo tudo submerso.","Deixe no lugar mais fresco da casa e prove a partir de 30/12.","Quando estiver ácido e ainda crocante, leve à geladeira. Sirva gelado e consuma no dia."],
+  a:"Salmoura turva, bolhas e cheiro ácido são normais. Mofo colorido, textura viscosa ou cheiro podre: descarte.",
+  src:"Seu calendário de fermentação: salmoura de 3,5 a 5%, 3 a 5 dias a 28 °C.",
+  t:[["28","Colocar o pepino na salmoura, cedo"],["30","Provar o pepino e gelar se já estiver ácido"],["31m","Provar o pepino de novo e gelar"]]},
+ tarator:{n:"Tarator, sopa fria de pepino e nozes",d:"Búlgara, com iogurte. Servida em copinhos, sem fogo.",base:6,w:100,y:1000,
+  i:[["Pepino japonês",300,"g","H"],["Iogurte natural grosso",480,"g","F"],["Nozes",60,"g","D"],["Alho",2,"dente","H"],["Limão",1,"un","H"],["Azeite",2,"cs","C"],["Água gelada",120,"ml",""],["Endro",0.5,"maço","H"]],
+  s:["Amasse o alho com sal. Misture com iogurte, azeite, nozes, água e 2 colheres de sopa de limão.","Gele por pelo menos 1 hora.","Pique o pepino bem miúdo, salgue e escorra por 15 minutos.","Junte o pepino na hora e finalize com endro."],
+  a:"A fonte rende 4 tigelas. Aqui conta como 6 copinhos.",
+  src:"NYT Cooking, Martha Rose Shulman",url:"https://cooking.nytimes.com/recipes/1014021-bulgarian-cucumber-soup-with-walnuts",
+  t:[["31m","Fazer a base do tarator e gelar"],["31n","Juntar o pepino ao tarator"]]},
+
+ dakos:{n:"Dakos",d:"Pão seco com tomate cru, feta, orégano e azeite. Montado na hora.",base:6,w:110,y:1100,
+  i:[["Pão integral ou de centeio denso",250,"g","D","uma fatia pequena de 2 cm por pessoa"],["Tomate maduro e firme",4,"un","H"],["Queijo feta",300,"g","F","conferir se o coalho não é animal"],["Azeite",120,"ml","C"],["Orégano seco",0.5,"cc","C"]],
+  s:["Na véspera, seque as fatias de pão a 130 °C por 45 a 50 minutos, virando na metade, até ficarem duras por dentro. Esfrie e guarde em pote fechado.","Pele o tomate, tire as sementes, corte em cubos e escorra. Guarde o suco.","Cerca de 10 minutos antes de servir, umedeça o pão com o suco do tomate.","Cubra com tomate e feta esfarelado. Finalize com orégano, sal, pimenta e azeite."],
+  a:"<b>Adaptações:</b> pão seco no forno no lugar do biscoito de cevada de Creta, e suco do tomate no lugar da água. Metade do azeite pode bastar, porque a lentilha também leva.",
+  src:"Vefa's Kitchen",
+  t:[["30","Secar o pão do dakos a 130 °C, por último no forno"],["31n","Montar o dakos, 10 minutos antes de servir"]]},
+
+ caldo:{n:"Caldo do kall",d:"",base:4,
+  i:[["Água",1800,"ml",""],["Vinagre de vinho tinto",100,"ml","D"],["Vinagre branco (4%)",300,"ml","D"],["Açúcar",50,"g","C"],["Sal fino",2,"cs","C"],["Cenoura",2,"un","H","para o caldo, em rodelas"],["Cebola roxa",1,"un","H"],["Bulbo pequeno de erva-doce",1,"un","H","só para perfumar o caldo"],["Talo de salsão",1,"un","H"],["Ramo de tomilho",1,"un","H"],["Louro",2,"folha","C"],["Pimenta-branca em grão",12,"grão","C"],["Salsinha",0.25,"maço","H","talos no caldo"]],
+  s:["Ferva água, vinagres, açúcar e sal. Prove: deve parecer salgado demais.","Junte legumes fatiados e ervas e ferva por 1 minuto. Deixe a erva-doce em pedaços grandes, fáceis de retirar.","Verta fervente, primeiro na panela vegetariana e depois no salmão. Tudo deve ficar coberto."],
+  a:"<b>Adaptação:</b> a receita usa 2 L de água e 100 ml de ättika 12% para 800 g de peixe; a conta aqui é para vinagre de 4%. A cenoura e a cebola do caldo vão à mesa; a erva-doce, não.",
+  src:"Magnus Nilsson, The Nordic Cookbook",url:"http://lisaiscooking.blogspot.com/2016/06/poached-and-pickled-salmon.html",t:[]},
+ lax:{n:"Kall de salmão",d:"Do Magnus Nilsson: o caldo fervente é vertido sobre o peixe, que passa a noite nele.",base:4,fish:1,w:200,y:970,
+  i:[["Salmão em filé, um pedaço por pessoa",800,"g","P"]],
+  s:["Ponha o salmão numa panela e deixe perder um pouco do frio enquanto faz o caldo.","Verta o caldo fervente sobre o peixe e tampe.","Depois de 10 a 15 minutos, meça o centro: 63 °C. Se faltar, aqueça em fogo baixo.","Esfrie com a panela em água com gelo e leve à geladeira em até 2 horas. Deixe até o dia seguinte.","Sirva frio, com a cenoura e a cebola do caldo. Descarte a erva-doce."],
+  a:"O livro esfria em temperatura ambiente; com este calor, use gelo.",
+  src:"Magnus Nilsson, The Nordic Cookbook (republicada com autorização)",url:"http://lisaiscooking.blogspot.com/2016/06/poached-and-pickled-salmon.html",
+  t:[["31n","Escorrer o salmão e retirar a erva-doce"]]},
+ kallveg:{n:"Kall de cenoura e tofu",d:"O mesmo caldo e o mesmo molho, com cenoura assada no sal grosso e tofu dourado.",base:4,veg:1,w:200,y:1060,
+  i:[["Cenoura grande, para assar",600,"g","H"],["Tofu firme",400,"g","F"],["Sal grosso",600,"g","D","para cobrir as cenouras"],["Azeite",2,"cs","C"]],
+  s:["Lave e seque as cenouras, sem descascar. Numa forma pequena e justa, cubra tudo com sal grosso e asse a 200 °C por 40 a 50 minutos, até ficarem al dente.","Quebre a crosta, enxágue rápido, seque e só então descasque. Prove uma fatia: deve estar levemente salgada, porque o caldo ainda tempera. Se passou disso, deixe de 15 a 20 minutos em água fria, seque e prove de novo.","Prense o tofu por 30 minutos, corte em fatias de 1,5 cm, seque e doure bem dos dois lados. Escorra o óleo.","Ponha cenouras inteiras e tofu numa panela estreita.","Faça o caldo junto com o do salmão e verta fervente aqui primeiro, até cobrir tudo.","Esfrie com a panela em água com gelo e leve à geladeira em até 2 horas. Deixe de 12 a 24 horas.","Escorra e seque. Corte a cenoura em fatias grossas na diagonal e alterne com o tofu. Descarte a erva-doce."],
+  a:"<b>Adaptação minha, ainda não testada.</b> A ideia vem da cenoura \"gravlax\" sueca, que assa descascada, coberta de sal, e vai para uma calda sem sal. Aqui o caldo já é salgado, então ela assa com casca, que barra parte do sal. A casquinha do tofu amacia no caldo; se quiser, doure de novo antes de servir. Prove uma fatia fria de tofu na véspera; se estiver sem graça, corte mais fino e devolva ao caldo.",
+  src:"Caldo de Magnus Nilsson; cenoura inspirada na ICA",url:"https://www.ica.se/recept/vegansk-gravad-lax-av-morot-721862/",
+  t:[["31n","Fatiar a cenoura e montar com o tofu"]]},
+
+ mouz:{n:"Fakes moutzentra fria",d:"Sua lentilha com arroz, com a cebola bem tostada por cima.",base:6,w:140,y:1200,
+  i:[["Lentilha verde",300,"g","D"],["Arroz de grão longo",100,"g","D"],["Cebola",3,"un","H"],["Limão",1,"un","H"],["Azeite",120,"ml","C"],["Água fervente",1000,"ml",""]],
+  s:["Ferva a lentilha por 5 minutos e escorra. Cubra com a água fervente e cozinhe por 10 minutos, tampada.","Junte arroz, 2 colheres de sopa de limão e sal. Cozinhe por 20 minutos em fogo baixo.","Espalhe numa travessa rasa e leve à geladeira em até 2 horas.","Toste a cebola no azeite, em fogo baixo a médio, até ficar bem escura e crocante. Escorra e guarde fria em pote fechado, fora da geladeira.","Antes de servir, solte a lentilha com um pouco do azeite da cebola e mais limão. A cebola entra só na hora."],
+  a:"No livro serve 4 como prato principal; aqui é porção de acompanhamento. Deixe seu molho de pimenta fermentado ao lado.",
+  src:"Sua receita recorrente (Vefa's Kitchen, p. 251)",
+  t:[["30","Cozinhar a lentilha e gelar em travessa rasa"],["30","Tostar a cebola e guardar em pote fechado"],["31n","Temperar a lentilha e pôr a cebola na hora"]]},
+ lent:{n:"Salada de lentilha",d:"Fria, do jeito de quem vai fazer.",base:6,w:140,y:840,i:[],s:[],
+  a:"Sem receita cadastrada: a ideia é que um convidado faça do jeito dele. Se for fazer em casa, me peça uma receita.",src:"",t:[]},
+ corda:{n:"Feijão-de-corda em vinagrete",d:"Feijão fresco, sem demolho. Em safra e com preço normal.",base:6,w:140,y:770,
+  i:[["Feijão-de-corda fresco, debulhado",400,"g","H"],["Pepino japonês",200,"g","H"],["Cebola roxa",0.5,"un","H"],["Cebolinha",0.25,"maço","H"],["Limão",1,"un","H"],["Azeite",1,"cs","C"],["Vinagre de maçã",1,"cs","C"],["Louro",1,"folha","C"]],
+  s:["Cozinhe o feijão com louro e sal por 20 a 25 minutos, até ficar macio e inteiro.","Escorra, descarte o louro e deixe amornar.","Tempere o feijão morno com limão, vinagre, azeite e cebola. Gele.","Junte pepino e cebolinha na hora de servir."],
+  a:"<b>Adaptação:</b> pepino no lugar do tomate, que está pelo menos 70% acima do esperado.",
+  src:"BellaCucina",url:"https://www.bellacucina.com.br/receita/feijao-de-corda-leve/",
+  t:[["30","Cozinhar e temperar o feijão-de-corda"],["31n","Juntar pepino e cebolinha ao feijão"]]},
+
+ hov:{n:"Hovmästarsås com tangerina",d:"Molho sueco de mostarda e endro, com sua tangerina em conserva. Não leva ovo.",base:6,w:25,y:275,
+  i:[["Mostarda amarela suave",2,"cs","C"],["Mostarda de Dijon",1,"cs","C"],["Açúcar",1,"cs","C"],["Vinagre de vinho branco",1,"cs","C"],["Óleo neutro",200,"ml","C"],["Endro",0.5,"maço","H"],["Tangerina em conserva",1,"cc","C","só a casca"]],
+  s:["Misture as mostardas, o açúcar, o vinagre e pimenta-do-reino.","Junte o óleo em fio, batendo sempre, até engrossar.","Misture o endro e a casca de tangerina picada. Prove antes de pôr sal."],
+  a:"<b>Adaptação:</b> a tangerina substitui o sal. A ICA tem uma versão com raspa de laranja. Dura de 5 a 6 dias na geladeira, segundo a ICA.",
+  src:"ICA",url:"https://www.ica.se/recept/hovmastarsas-4382/",
+  t:[["29","Fazer a hovmästarsås"]]},
+ abob:{n:"Kolokithakia me skordo",d:"Abobrinha recheada com alho, salsinha e feta, assada devagar no azeite.",base:12,w:90,y:1100,
+  i:[["Abobrinha pequena",1000,"g","H"],["Alho",18,"dente","H"],["Salsinha",1,"maço","H"],["Queijo feta",180,"g","F","conferir se o coalho não é animal"],["Azeite",150,"ml","C"],["Água",120,"ml",""],["Farinha de trigo",2.5,"cs","C"],["Páprica doce",1,"cc","C"]],
+  s:["Apare as pontas e faça 4 cortes no comprimento de cada abobrinha, sem chegar às extremidades. Se forem médias, corte antes ao meio na largura.","Misture alho em lâminas finas, salsinha picada, páprica, metade do azeite, sal e pimenta. Vá leve no sal, por causa do feta.","Recheie todos os cortes, apertando com o polegar. Arrume lado a lado numa travessa e ponha uma fatia fina de feta no corte de cima.","Junte a água e o resto do azeite e polvilhe a farinha.","Cubra com papel-alumínio e asse a 180 °C por cerca de 1h30, até a abobrinha ficar macia e o molho reduzir.","Leve à geladeira em até 2 horas. Tire 30 minutos antes de servir."],
+  a:"O livro pede 12 fatias pequenas de feta para 1 kg de abobrinha, sem dar o peso; as gramas são estimativa minha. Se o molho ficar ralo, destampe nos 20 minutos finais.",
+  src:"Vefa's Kitchen, Garlic-Stuffed Zucchini",
+  t:[["30","Rechear a abobrinha e assar a 180 °C, depois das cenouras"],["31n","Tirar a abobrinha da geladeira 30 minutos antes"]]},
+ laranja:{n:"Laranja, azeitona preta e limão em conserva",d:"Salada marroquina de Claudia Roden. Laranja baia está 43% abaixo do esperado.",base:6,w:65,y:860,
+  i:[["Laranja baia",4,"un","H"],["Limão",1,"un","H"],["Alho",3,"dente","H"],["Azeitonas pretas",80,"g","D"],["Azeite",3,"cs","C"],["Cominho",1,"cc","C"],["Páprica doce",1,"cc","C"],["Limão em conserva",1,"cs","C","só a casca"]],
+  s:["Descasque as laranjas sem a parte branca e corte em pedaços.","Misture suco de limão, azeite, alho amassado e o limão em conserva picado. Prove antes de pôr sal.","Tempere pouco antes de servir. Finalize com azeitonas, cominho e páprica."],
+  a:"<b>Adaptações:</b> azeite no lugar do óleo de argan; o limão em conserva é acréscimo meu.",
+  src:"Claudia Roden, The Book of Jewish Food",url:"https://www.wildwoodgroves.com/salade-doranges-aux-olives-orange-salad-with-olives/",
+  t:[["31m","Descascar e cortar as laranjas da salada"],["31n","Temperar a salada de laranja"]]},
+
+ muh:{n:"Muhallebi de cardamomo com romã",d:"Pudim de leite gelado, sem ovo e sem gelatina.",base:6,w:140,y:1250,
+  i:[["Leite integral",1000,"ml","F"],["Amido de milho",70,"g","D"],["Açúcar",80,"g","C"],["Cardamomo moído",0.5,"cc","C"],["Romã",1,"un","H"],["Pistache sem sal",40,"g","D"]],
+  s:["Separe um copo do leite frio e dissolva nele o amido.","Aqueça o resto do leite com o açúcar. Quando for ferver, junte o amido mexendo forte.","Cozinhe por mais 3 a 4 minutos, sem parar de mexer. Junte o cardamomo.","Distribua em potes e gele por pelo menos 4 horas. Finalize com romã e pistache."],
+  a:"Sirva em potes pequenos. O autor sugere cardamomo no lugar da água de rosas; a dose é minha.",
+  src:"Vidar Bergum",url:"https://vidarbergum.com/recipe/muhallebi-mahalabia/",
+  t:[["30","Fazer o muhallebi e gelar"],["31n","Pôr romã e pistache no muhallebi"]]},
+ lcan:{n:"Laranja com canela e flor de laranjeira",d:"Clássico marroquino, sem fogo. A opção mais leve.",base:6,w:140,y:1100,
+  i:[["Laranja baia",6,"un","H"],["Água de flor de laranjeira",4,"cc","D"],["Açúcar",5,"cc","C"],["Canela em pó",1,"cc","C"],["Hortelã",0.25,"maço","H"]],
+  s:["Descasque as laranjas sem a parte branca e corte em rodelas.","Arrume num prato, polvilhe canela e açúcar e regue com a água de flor de laranjeira.","Gele bem. Ponha a hortelã na hora."],
+  a:"",src:"Darina Allen, Irish Examiner",url:"https://www.irishexaminer.com/opinion/columnists/arid-20393157.html",
+  t:[["31m","Montar a laranja com canela e gelar"]]},
+ ris:{n:"Risalamande",d:"Arroz-doce dinamarquês com amêndoas, creme e calda de cereja.",base:6,w:140,y:2000,
+  i:[["Leite integral",1000,"ml","F"],["Arroz de grão curto",210,"g","D"],["Creme de leite fresco",500,"ml","F"],["Amêndoas",150,"g","D"],["Açúcar",2,"cs","C"],["Fava de baunilha",2,"un","D"],["Calda de cereja",300,"g","D"]],
+  s:["Ferva o leite com o arroz e uma pitada de sal, mexendo. Cozinhe por 40 minutos em fogo baixo. Gele até o dia seguinte.","Escalde as amêndoas, tire a pele e pique. Guarde uma inteira: quem a encontrar ganha um presente.","Bata o creme até engrossar, sem firmar.","Misture arroz frio, amêndoas, açúcar com baunilha e creme. Gele por 1 hora e sirva com a calda."],
+  a:"<b>Adaptação:</b> a calda tradicional é quente; com esse calor, sirva fria. A quantidade de calda é estimativa minha.",
+  src:"Denmark.dk",url:"https://denmark.dk/people-and-culture/christmas-recipes/risalamande",
+  t:[["30","Cozinhar o arroz da risalamande e gelar"],["31m","Finalizar a risalamande com creme e amêndoas"]]},
+
+ ameixa:{n:"Refresco de ameixa e gengibre",d:"Sem álcool. Ameixa está 41% abaixo do esperado.",base:6,
+  i:[["Ameixa",500,"g","H"],["Gengibre",20,"g","H"],["Água",250,"ml",""],["Açúcar",85,"g","C"],["Água com gás",2000,"ml","D"]],
+  s:["Cozinhe ameixa, gengibre fatiado e água por 15 minutos. Coe.","Dissolva o açúcar no líquido quente, aos poucos e provando. Gele.","Sirva 1 parte para 4 de água com gás, com gelo."],
+  a:"Proporção minha, sem receita de referência. Prove e ajuste.",src:"",
+  t:[["29","Fazer o concentrado de ameixa e gengibre"]]},
+ tepache:{n:"Tepache de casca de abacaxi",d:"Fermentado leve e ácido.",aviso:"Pode levar de 2 a 7 dias e ter um pouco de álcool.",base:6,
+  i:[["Abacaxi bem maduro",1,"un","H"],["Açúcar mascavo",200,"g","D"],["Água filtrada",1400,"ml",""],["Canela em pau",1,"un","C"],["Cravo",3,"un","C"]],
+  s:["Dissolva o açúcar em parte da água, num pote grande.","Junte as cascas do abacaxi lavado, o resto da água e as especiarias. Mantenha submerso e cubra com pano.","Prove todo dia, a partir do segundo.","Coe quando estiver do seu gosto e leve à geladeira."],
+  a:"Não engarrafe fechado fora da geladeira: a pressão sobe.",
+  src:"NYT Cooking",url:"https://cooking.nytimes.com/recipes/1026429-tepache-fizzy-fermented-pineapple-drink",
+  t:[["28","Começar o tepache"],["31m","Coar o tepache e gelar"]]}
+};
+const C=[
+ {k:"petisco",n:"Petiscos",o:["pepino","dakos","tarator"],m:1},
+ {k:"prin",n:"Prato principal",o:["lax","kallveg"],m:1},
+ {k:"leg",n:"Leguminosa",o:["mouz","lent","corda"],m:1,div:1},
+ {k:"lado",n:"Acompanhamentos",o:["hov","abob","laranja"],m:1},
+ {k:"doce",n:"Sobremesa",o:["muh","lcan","ris"],m:1,div:1},
+ {k:"beb",n:"Além da cerveja",o:["ameixa","tepache"],m:1}
+];
+// Texto para convidados: [descrição, tipo, contém]
+const G={
+ pepino:["Pepino em salmoura, fermentado em casa por alguns dias, servido com azeitonas.","vegetariano",""],
+ dakos:["Da ilha de Creta: pão seco no forno, umedecido com suco de tomate e coberto com tomate, feta, orégano e azeite.","vegetariano","glúten, leite"],
+ tarator:["Sopa fria búlgara de iogurte, pepino, nozes e endro, em copinhos.","vegetariano","leite, nozes"],
+ lax:["Clássico do verão sueco (kall quer dizer frio). O salmão cozinha no calor de um caldo de vinagre, ervas e legumes e passa a noite nele. Receita de Magnus Nilsson.","com peixe","peixe, salsão"],
+ kallveg:["O mesmo prato, em versão vegetariana: cenoura assada no sal grosso e tofu dourado, que passam a noite no mesmo caldo.","vegetariano","soja, salsão"],
+ mouz:["Lentilha com arroz à moda de Chipre, servida fria, com limão e cebola bem tostada. Nosso molho de pimenta fermentado vai à parte.","vegetariano",""],
+ lent:["Salada fria de lentilha.","",""],
+ corda:["Feijão-de-corda fresco em vinagrete de limão, com pepino e cebolinha.","vegetariano",""],
+ hov:["Molho sueco de mostarda e endro, com nossa tangerina em conserva. Acompanha o kall.","vegetariano","mostarda"],
+ abob:["Da cozinha grega: abobrinha recheada com alho, salsinha e feta, assada devagar no azeite. O nome quer dizer abobrinha com alho.","vegetariano","leite, glúten"],
+ laranja:["Salada marroquina de laranja com azeitona preta, cominho e nosso limão em conserva.","vegetariano",""],
+ muh:["Pudim de leite gelado, tradicional na Turquia e no Oriente Médio, com cardamomo, romã e pistache.","vegetariano","leite, pistache"],
+ lcan:["Rodelas de laranja geladas, com canela, flor de laranjeira e hortelã. Clássico marroquino.","vegetariano",""],
+ ris:["Arroz-doce dinamarquês com creme, amêndoas e calda de cereja. Quem achar a amêndoa inteira ganha um presente.","vegetariano","leite, amêndoas"],
+ ameixa:["Ameixa e gengibre com água com gás e gelo. Sem álcool.","",""],
+ tepache:["Bebida mexicana de casca de abacaxi fermentada com especiarias. Pode ter um pouco de álcool.","",""]
+};
+const GS=[["Petiscos",["petisco"]],["Prato principal",["prin"]],["Acompanhamentos",["leg","lado"]],["Sobremesa",["doce"]],["Para beber",["beb"]]];
+const TABS=[["menu","Cardápio"],["conv","Convidados"],["rec","Receitas"],["buy","Compras"],["plan","Plano"]];
+const DAYS=[["28","Segunda, 28"],["29","Terça, 29"],["30","Quarta, 30"],["31m","Quinta, 31, de manhã"],["31n","Quinta, 31, perto da ceia"]];
+const SEC=[["P","Peixe"],["H","Hortifrúti"],["F","Frios e laticínios"],["D","Despensa"]];
+const KEY="ceia-2026-v2",OLD="ceia-2026-v1";
+const DEF={n:6,f:4,b:4,g:800,tab:"menu",pick:{petisco:["pepino","dakos"],prin:["lax","kallveg"],leg:["mouz","lent"],lado:["hov","abob","laranja"],doce:["muh"],beb:["ameixa"]},conv:{lent:1},done:{}};
+let S=JSON.parse(JSON.stringify(DEF));
+try{let v=JSON.parse(localStorage.getItem(KEY));
+  if(!v){const o=JSON.parse(localStorage.getItem(OLD));if(o&&o.pick){v=JSON.parse(JSON.stringify(DEF));
+    ["n","f","b"].forEach(k=>{if(typeof o[k]==="number")v[k]=o[k]});
+    ["leg","lado","doce","beb"].forEach(k=>{if(o.pick[k])v.pick[k]=o.pick[k]});
+    v.pick.petisco=[...new Set([...(o.pick.petisco||[]),"dakos"])];v.done=o.done||{};
+    ["Cenoura","Vinagre branco (4%)","Salsinha"].forEach(x=>delete v.done["b:"+x])}}
+  if(v&&v.pick){if(!v.conv){v.conv={lent:1};v.pick.leg=[...new Set([...(v.pick.leg||[]),"lent"])]}v.pick.lado=(v.pick.lado||[]).map(x=>x==="press"?"abob":x);if(v.conv.press){delete v.conv.press;v.conv.abob=1}S=Object.assign(S,v)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+// Cada prato recebe uma fatia das gramas por pessoa (w); y é o peso pronto estimado da receita listada
+const temCaldo=k=>k==="lax"||k==="kallveg";
+const pratos=()=>C.flatMap(c=>c.o.filter(o=>S.pick[c.k].includes(o))).filter(k=>qtd(k)>0);
+const meus=()=>pratos().filter(k=>!S.conv[k]);
+const deles=()=>pratos().filter(k=>S.conv[k]);
+const pedir=k=>gpp(k)?`cerca de ${fmt(qtd(k)*gpp(k),"g")} prontos`:`para ${qtd(k)} pessoas`;
+const chosen=()=>{const p=meus(),i=p.findIndex(temCaldo);if(i>=0)p.splice(i,0,"caldo");return p};
+const qtd=k=>k==="caldo"?meus().filter(temCaldo).reduce((a,x)=>a+qtd(x),0):R[k].fish?S.f:R[k].veg?S.n-S.f:S.n;
+// Em leguminosa e sobremesa, dois pratos dividem a mesma fatia
+const peso=k=>{const c=C.find(c=>c.o.includes(k));return (R[k].w||0)/(c&&c.div?S.pick[c.k].length:1)};
+const soma=()=>{const p=pratos();return p.filter(k=>!temCaldo(k)).reduce((a,k)=>a+peso(k),0)+(p.some(temCaldo)?200:0)};
+const gpp=k=>R[k].w?S.g*peso(k)/soma():0;
+const scale=k=>k==="caldo"?meus().filter(temCaldo).reduce((a,x)=>a+scale(x),0):R[k].w?qtd(k)*gpp(k)/R[k].y:qtd(k)/R[k].base;
+const g5=x=>Math.round(x/5)*5;
+
+const U={cs:["col. de sopa","col. de sopa"],cc:["col. de chá","col. de chá"],un:["",""],dente:["dente","dentes"],folha:["folha","folhas"],"grão":["grão","grãos"],"maço":["maço","maços"]};
+const num=x=>String(x).replace(".",",");
+function frac(x){const i=Math.floor(x+1e-9),r=x-i,g={0.25:"¼",0.5:"½",0.75:"¾"}[r]||"";return (i||!g?i:"")+(i&&g?" ":"")+g}
+function fmt(q,u,buy){
+  if(u==="g"||u==="ml"){
+    const st=q<100?5:q<1000?10:50;let v=Math.max(st===5&&q<5?1:5,(buy?Math.ceil(q/st-1e-9):Math.round(q/st))*st);
+    if(v>=1000)return num(+(v/1000).toFixed(2))+(u==="g"?" kg":" L");
+    return v+" "+u;
+  }
+  let v;
+  if(buy||u==="grão"||u==="folha"||u==="dente")v=Math.max(1,buy?Math.ceil(q-.25):Math.round(q));
+  else if(q<1)v=Math.max(.25,Math.round(q*4)/4);
+  else v=Math.round(q*2)/2;
+  const l=U[u][v>1?1:0];
+  return frac(v)+(l?" "+l:"");
+}
+
+function people(){
+  $("people").innerHTML=[["n","Pessoas"],["f","Comem salmão"],["b","Tomam cerveja"],["g","Gramas por pessoa"]].map(([k,l])=>
+   `<div class="step"><span class="lab">${l}</span><button data-st="${k}" data-by="-1" aria-label="Menos: ${l}">−</button><output aria-live="polite">${S[k]}</output><button data-st="${k}" data-by="1" aria-label="Mais: ${l}">+</button></div>`).join("");
+}
+function tabs(){
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}" aria-controls="p-${k}">${l}</button>`).join("");
+  TABS.forEach(([k])=>$("p-"+k).hidden=S.tab!==k);
+}
+function menu(){
+  const p=S.pick;let al=[];
+  if(p.lado.includes("laranja")&&p.doce.includes("lcan"))al.push("Salada e sobremesa são de laranja. Vale trocar uma delas.");
+  if(p.leg.includes("mouz")&&p.leg.includes("lent"))al.push("Moutzentra e salada de lentilha repetem o ingrediente. As duas dividem a mesma porção; se quiser simplificar, tire a moutzentra.");
+  $("p-menu").innerHTML=al.map(a=>`<p class="alert">${a}</p>`).join("")+C.map(c=>
+   `<div class="course"><h2>${c.n}${c.m?'<span class="hint">Opcional. Escolha quantos quiser</span>':""}${c.k==="prin"?`<span class="hint">O mesmo prato em duas versões: ${S.f} com salmão e ${S.n-S.f} vegetarianas.</span>`:""}</h2><div role="group" aria-label="${c.n}">`+
+   c.o.map(o=>`<div class="item"><label class="opt"><input type="${c.m?"checkbox":"radio"}" name="${c.k}" value="${o}" ${p[c.k].includes(o)?"checked":""}><span><b>${R[o].n}</b><span class="d">${R[o].d}${p[c.k].includes(o)&&qtd(o)&&gpp(o)?` <b>${g5(gpp(o))} g por pessoa.</b>`:""}${p[c.k].includes(o)&&qtd(o)&&S.conv[o]?` Peça ${pedir(o)}.`:""}</span>${R[o].aviso?`<span class="w">${R[o].aviso}</span>`:""}</span></label><label class="by"><input type="checkbox" data-by-guest="${o}" aria-label="${R[o].n}: feito por convidado" ${S.conv[o]?"checked":""}><span>Feito por convidado</span></label></div>`).join("")+`</div></div>`).join("")+
+   `<div class="foot"><p>A mesa soma ${S.g} g por pessoa, com molhos e sobremesa e sem bebidas. Ao tirar ou incluir um prato, os outros se ajustam. O peso pronto de cada receita é estimativa.</p><p>Preços: atacado da CEAGESP, semana de 21/12, comparado ao esperado para a época.</p><p>Suas conservas de limão e tangerina e o molho de pimenta entram como itens que você já tem.</p></div><div class="bar"><button data-reset>Voltar à sugestão inicial</button></div>`;
+}
+const conv=()=>GS.map(([n,ks])=>[n,pratos().filter(k=>C.some(c=>ks.includes(c.k)&&c.o.includes(k)))]).filter(([n,p])=>p.length||(n==="Para beber"&&S.b));
+const tipo=k=>[G[k][1],S.conv[k]&&"feito por convidado"].filter(Boolean).join(", ");
+const FIM="Tem alergia ou alguma restrição? Me avise antes.";
+function guests(){
+  $("p-conv").innerHTML=`<div class="bar"><button data-copyg>Copiar para enviar</button><span class="sub" id="msgg" aria-live="polite"></span></div>`+
+   conv().map(([n,p])=>`<div class="course"><h2>${n}</h2><div>`+p.map(k=>`<p class="gst"><b>${R[k].n}</b> <span class="sub">${tipo(k)}</span><br>${G[k][0]}${G[k][2]?`<br><span class="sub">Contém ${G[k][2]}.</span>`:""}</p>`).join("")+(n==="Para beber"&&S.b?`<p class="gst"><b>Cerveja gelada</b></p>`:"")+`</div></div>`).join("")+
+   `<p class="gst">${FIM}</p><div class="foot"><p>Só para você, não entra no texto copiado: confira os rótulos do pão, da mostarda e do tofu, e se o coalho do feta não é animal.${deles().length?` Confirme os ingredientes, e se é vegetariano, com quem vai fazer: ${deles().map(k=>R[k].n).join(", ")}.`:""} O texto acompanha os pratos marcados no cardápio.</p></div>`;
+}
+const txtConv=()=>"*Ceia de Ano Novo*\nQuinta, 31 de dezembro\n\n"+conv().map(([n,p])=>`*${n.toUpperCase()}*\n`+p.map(k=>`*${R[k].n}*${tipo(k)?` (${tipo(k)})`:""}\n${G[k][0]}${G[k][2]?` Contém ${G[k][2]}.`:""}`).concat(n==="Para beber"&&S.b?["*Cerveja gelada*"]:[]).join("\n\n")).join("\n\n")+"\n\n"+FIM;
+function rec(){
+  $("p-rec").innerHTML=chosen().map(k=>{const r=R[k],x=scale(k),q=qtd(k);
+   return `<article class="rec"><h2>${r.n}</h2><p class="meta">Para ${q} ${q===1?"pessoa":"pessoas"}${gpp(k)?`, ${g5(gpp(k))} g cada`:""}${k==="caldo"?meus().filter(temCaldo).map(x=>`, ${fmt(2200*scale(x),"ml")} para ${x==="lax"?"o salmão":"a cenoura e o tofu"}`).join(""):""}${r.src?` · ${r.url?`<a href="${r.url}" target="_blank" rel="noopener">${r.src}</a>`:r.src}`:""}</p>${r.aviso?`<p class="warn">${r.aviso}</p>`:""}
+   <div class="cols"><ul>${r.i.map(i=>`<li><span>${i[0]}${i[4]?` <span class="sub">(${i[4]})</span>`:""}</span><span class="q">${fmt(i[1]*x,i[2])}</span></li>`).join("")}</ul><ol>${r.s.map(s=>`<li>${s}</li>`).join("")}</ol></div>${r.a?`<p class="note">${r.a}</p>`:""}</article>`}).join("")+(deles().length?`<div class="rec"><h2>Feitos por convidados</h2><ul>${deles().map(k=>`<li><span>${R[k].n}</span><span class="q">${pedir(k)}</span></li>`).join("")}</ul></div>`:"");
+}
+function list(){
+  const m={},c={};
+  chosen().forEach(k=>R[k].i.forEach(([n,q,u,s,o])=>{
+    if(!s)return;
+    if(s==="C"){(c[n]=c[n]||[]).push(R[k].n);return}
+    const id=n+"|"+u;m[id]=m[id]||{n,u,s,q:0,o:"",r:[]};m[id].q+=q*scale(k);m[id].r.push(R[k].n);if(o)m[id].o=o;
+  }));
+  return{m:Object.values(m),c};
+}
+const drinks=()=>{const d=[];
+  if(S.b)d.push(["Cerveja: pilsner e witbier",`${num(+(S.b*1.3).toFixed(1))} a ${num(+(S.b*2).toFixed(1))} L`]);
+  d.push(["Água",`${Math.ceil(S.n*.9)} L`],["Gelo",`${Math.ceil(S.n*1.5)} kg`]);return d};
+const row=(id,t,q,sm)=>`<label class="check"><input type="checkbox" data-done="${id}" ${S.done[id]?"checked":""}><span class="t">${t}${sm?`<small>${sm}</small>`:""}</span>${q?`<span class="q">${q}</span>`:""}</label>`;
+function buy(){
+  const {m,c}=list();
+  $("p-buy").innerHTML=`<div class="bar"><button data-copy>Copiar o que falta</button><span class="sub" id="msg" aria-live="polite"></span></div>`+
+   SEC.map(([s,l])=>{const it=m.filter(x=>x.s===s).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+    return it.length?`<h3>${l}</h3>`+it.map(x=>row("b:"+x.n,x.n,fmt(x.q,x.u,1),[x.o,x.r.join(", ")].filter(Boolean).join(" · "))).join(""):""}).join("")+
+   `<h3>Bebidas e gelo (estimativa)</h3>`+drinks().map(([n,q])=>row("b:"+n,n,q)).join("")+
+   `<h3>Conferir se tem em casa</h3>`+Object.keys(c).sort((a,b)=>a.localeCompare(b,"pt")).map(n=>row("c:"+n,n,"",[...new Set(c[n])].join(", "))).join("");
+}
+function plan(){
+  const ch=chosen();
+  $("p-plan").innerHTML=DAYS.map(([d,l])=>{
+    let t=ch.flatMap(k=>R[k].t.filter(x=>x[0]===d).map(x=>x[1]));
+    if(d==="28")t.push("Comprar itens de despensa");
+    if(d==="30"){const a=ch.includes("lax"),b=ch.includes("kallveg");
+      t.unshift(...["Comprar ervas e hortifrúti que faltarem",a&&"Comprar o salmão",(a||b)&&"Comprar gelo para esfriar as panelas",b&&"Assar as cenouras com casca no sal grosso, enxaguar e descascar; prensar e dourar o tofu",(a||b)&&"Ferver o caldo do kall"+(a&&b?" e verter primeiro na panela vegetariana, depois no salmão":" e verter na panela"),a&&"Medir o centro do salmão: 63 °C",(a||b)&&"Esfriar o kall sobre gelo e gelar em até 2 horas"].filter(Boolean));
+      t.push("Gelar cerveja e água")}
+    if(d==="30")deles().forEach(k=>t.push(`Combinar com o convidado: ${R[k].n}, ${pedir(k)}`));
+    if(d==="31m")t.push("Comprar gelo");
+    if(d==="31n"&&deles().length)t.unshift("Gelar o que os convidados trouxerem, assim que chegar: "+deles().map(k=>R[k].n).join(", "));
+    if(d==="31n")t.push("Separar travessa e talheres só para o peixe","Montar porções pequenas sobre gelo");
+    if(!S.f)t=t.filter(x=>!x.includes("só para o peixe"));
+    return `<h3>${l}</h3>`+t.map(x=>row("t:"+d+x,x)).join("")}).join("")+
+   `<div class="foot"><p><b>No calor:</b> no máximo 2 horas fora da geladeira, ou 1 hora se passar de 32 °C (<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f" target="_blank" rel="noopener">USDA</a>). Sirva aos poucos e reponha da geladeira.</p></div>`;
+}
+if(location.hostname.endsWith("github.io"))$("caderno").remove();
+function render(){people();tabs();menu();guests();rec();buy();plan();save()}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.st){const k=b.dataset.st,by=+b.dataset.by;
+    S[k]=k==="g"?Math.min(1500,Math.max(400,S.g+by*50)):Math.min(30,Math.max(k==="n"?1:0,S[k]+by));
+    S.f=Math.min(S.f,S.n);S.b=Math.min(S.b,S.n);render();
+    document.querySelector(`[data-st="${k}"][data-by="${by}"]`).focus()}
+  else if(b.dataset.tab){S.tab=b.dataset.tab;tabs();save();window.scrollTo(0,0);document.querySelector(`[data-tab="${S.tab}"]`).focus()}
+  else if("reset" in b.dataset){const t=S.tab,dn=S.done;S=JSON.parse(JSON.stringify(DEF));S.tab=t;S.done=dn;render()}
+  else if("copy" in b.dataset)copy();
+  else if("copyg" in b.dataset)clip(txtConv(),"msgg","Texto copiado. Cole no WhatsApp.");
+});
+document.addEventListener("change",e=>{
+  const i=e.target;
+  if(i.dataset.done){if(i.checked)S.done[i.dataset.done]=1;else delete S.done[i.dataset.done];save();return}
+  if(i.dataset.byGuest){const k=i.dataset.byGuest,s=C.find(c=>c.o.includes(k));
+    if(i.checked){S.conv[k]=1;if(!S.pick[s.k].includes(k))S.pick[s.k]=s.o.filter(o=>o===k||S.pick[s.k].includes(o))}else delete S.conv[k];
+    render();document.querySelector(`[data-by-guest="${k}"]`).focus();return}
+  const c=C.find(c=>c.k===i.name);if(!c)return;
+  S.pick[c.k]=c.m?c.o.filter(o=>o===i.value?i.checked:S.pick[c.k].includes(o)):[i.value];
+  render();const f=document.querySelector(`input[name="${c.k}"][value="${i.value}"]`);if(f)f.focus();
+});
+function copy(){
+  const {m}=list();
+  const txt=SEC.map(([s,l])=>{const it=m.filter(x=>x.s===s&&!S.done["b:"+x.n]);return it.length?l+"\n"+it.map(x=>`- ${x.n}: ${fmt(x.q,x.u,1)}`).join("\n"):""})
+   .concat("Bebidas e gelo\n"+drinks().filter(d=>!S.done["b:"+d[0]]).map(d=>`- ${d[0]}: ${d[1]}`).join("\n")).filter(x=>x&&x.includes("- ")).join("\n\n");
+  clip(txt,"msg","Lista copiada.");
+}
+function clip(txt,id,feito){
+  const ok=()=>$(id).textContent=feito,no=()=>{$(id).textContent="O navegador bloqueou a cópia. Selecione o texto abaixo.";const m=document.createElement("textarea");m.className="manual";m.readOnly=true;m.value=txt;const p=$(id).parentNode,x=p.nextElementSibling;if(x&&x.className==="manual")x.remove();p.after(m);m.select()};
+  const old=()=>{const t=document.createElement("textarea");t.value=txt;document.body.append(t);t.select();let r=false;try{r=document.execCommand("copy")}catch(e){}t.remove();r?ok():no()};
+  navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();
+}
+render();
+</script>
+</body>
+</html>
