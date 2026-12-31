@@ -6,19 +6,25 @@
 <link rel="stylesheet" href="../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro';document.documentElement.dataset.tema=t;})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
 <style>
 .heroi{padding:72px 0 40px}.heroi h1{margin:0 0 16px}.heroi .sub{margin:0}
+.heroi .rotulo{color:var(--mint-ink)}
 .barra{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
 .barra input{font:inherit;font-size:15px;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:10px 12px;min-height:44px;width:min(360px,100%)}
 .contagem{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
-.grade{display:grid;grid-template-columns:1fr;padding:1px 0 0 1px}
+.grade{display:grid;grid-template-columns:1fr;gap:16px}
 @media (min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:980px){.grade{grid-template-columns:repeat(3,1fr)}}
-.card{display:flex;flex-direction:column;min-height:200px;padding:18px 20px;border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--panel);color:inherit;text-decoration:none;transition:background .15s var(--ease)}
-.card:hover{background:var(--surface-2)}.card:hover .abrir{color:var(--accent)}
-.card-topo{display:flex;justify-content:space-between;align-items:baseline}
-.card .rotulo{margin:0;color:var(--mint-ink)}.card .num{font-size:12px;color:var(--fg-3)}
-.card h3{font-size:20px;line-height:1.25;margin:22px 0 8px}
-.card p{font-size:14px;color:var(--fg-3);margin:0 0 18px;flex:1}
-.card-pe{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);letter-spacing:.08em;text-transform:uppercase}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;transition:border-color .15s var(--ease)}
+.card:hover{border-color:var(--fg)}.card:hover .abrir{color:var(--accent)}
+.capa{aspect-ratio:4/3;border-bottom:1px solid var(--line);overflow:hidden}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.capa.vazia{display:flex;align-items:flex-end;padding:16px 18px;
+  background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--mint) 14%,transparent) 0 2px,transparent 2px 14px)}
+.capa.vazia span{font-size:64px;line-height:.9;color:var(--mint-ink)}
+.info{padding:16px 18px;display:flex;flex-direction:column;flex:1}
+.info .rotulo{margin:0;color:var(--mint-ink)}
+.info h3{font-size:19px;line-height:1.25;margin:10px 0 6px}
+.info p{font-size:14px;color:var(--fg-3);margin:0 0 16px;flex:1}
+.card-pe{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);letter-spacing:.06em;text-transform:uppercase}
 .card[hidden]{display:none}
 </style></head>
 <body>
@@ -28,7 +34,7 @@
 <p class="sub">As favoritas da casa: de livros da estante e adaptações próprias, com porções ajustáveis.</p></header>
 <div class="barra"><input id="busca" type="search" placeholder="Buscar receita ou livro" aria-label="Buscar">
 <span class="contagem" id="contagem">03 receitas</span></div>
-<main class="grade"><a class="card" href="stewed-white-beans-in-tomato-sauce-loubia/" data-busca="stewed white beans in tomato sauce (loubia) the north african cookbook (jeff koehler) — morocco"><div class="card-topo"><span class="rotulo">Favorita</span><span class="num">01</span></div><h3>Stewed White Beans in Tomato Sauce (Loubia)</h3><p>The North African Cookbook (Jeff Koehler) — Morocco</p><div class="card-pe"><span>6 passos</span><span class="abrir">Abrir →</span></div></a><a class="card" href="roasted-root-vegetables/" data-busca="roasted root vegetables the nordic cookbook (magnus nilsson, phaidon)"><div class="card-topo"><span class="rotulo">Favorita</span><span class="num">02</span></div><h3>Roasted Root Vegetables</h3><p>The Nordic Cookbook (Magnus Nilsson, Phaidon)</p><div class="card-pe"><span>4 passos</span><span class="abrir">Abrir →</span></div></a><a class="card" href="cernia-alle-olive-cherne-garoupa-com-azeitonas/" data-busca="cernia alle olive (cherne/garoupa com azeitonas) silver spoon (jacques pépin — edição do livro &quot;silver spoon&quot;) — a receita original serve 4 com 4 filés; aqui adaptada para 2 filés."><div class="card-topo"><span class="rotulo">Favorita</span><span class="num">03</span></div><h3>Cernia alle Olive (Cherne/Garoupa com Azeitonas)</h3><p>Silver Spoon (Jacques Pépin — edição do livro "Silver Spoon") — a receita original serve 4 com 4 filés; aqui adaptada para 2 filés.</p><div class="card-pe"><span>7 passos</span><span class="abrir">Abrir →</span></div></a></main>
+<main class="grade"><a class="card" href="stewed-white-beans-in-tomato-sauce-loubia/" data-busca="stewed white beans in tomato sauce (loubia) the north african cookbook (jeff koehler) — morocco"><div class="capa vazia"><span>01</span></div><div class="info"><span class="rotulo">Do livro</span><h3>Stewed White Beans in Tomato Sauce (Loubia)</h3><p>The North African Cookbook</p><div class="card-pe"><span>14 ingredientes · 6 passos</span><span class="abrir">→</span></div></div></a><a class="card" href="roasted-root-vegetables/" data-busca="roasted root vegetables the nordic cookbook (magnus nilsson, phaidon)"><div class="capa vazia"><span>02</span></div><div class="info"><span class="rotulo">Do livro</span><h3>Roasted Root Vegetables</h3><p>The Nordic Cookbook</p><div class="card-pe"><span>3 ingredientes · 4 passos</span><span class="abrir">→</span></div></div></a><a class="card" href="cernia-alle-olive-cherne-garoupa-com-azeitonas/" data-busca="cernia alle olive (cherne/garoupa com azeitonas) silver spoon (jacques pépin — edição do livro &quot;silver spoon&quot;) — a receita original serve 4 com 4 filés; aqui adaptada para 2 filés."><div class="capa vazia"><span>03</span></div><div class="info"><span class="rotulo">Adaptação</span><h3>Cernia alle Olive (Cherne/Garoupa com Azeitonas)</h3><p>Silver Spoon</p><div class="card-pe"><span>9 ingredientes · 7 passos</span><span class="abrir">→</span></div></div></a></main>
 <script>
 document.getElementById('busca').oninput=ev=>{const q=ev.target.value.toLowerCase().trim();let n=0;
 document.querySelectorAll('.card').forEach(c=>{const v=!q||c.dataset.busca.includes(q);c.hidden=!v;n+=v});

@@ -5,8 +5,8 @@ Publica as receitas FAVORITAS:
   - seções `## ...` de `Receitas recorrentes.md` com `**Status:** favorita` (ou "favorita" no título);
   - todo arquivo .md em `receitas/favoritas/`.
 
-Layout: o da aba Receitas da Ceia (ingredientes com quantidade à direita | passos numerados,
-porções ajustáveis) no estilo Quadriculado. Chamado por `publicar.py`; também roda sozinho:
+Layout: inspirado em lemonandolives.com (herói texto | imagem, números da receita, ficha lateral
+fixa com ingredientes e porções ajustáveis, coluna principal com preparo e notas) no estilo Quadriculado. Chamado por `publicar.py`; também roda sozinho:
   python3 publicar_receitas.py          # só gera
 """
 import html
@@ -211,41 +211,84 @@ def favoritas() -> list[dict]:
 # ----------------------------------------------------------------- saída
 
 CSS = """
-.heroi{padding:48px 0 8px}
-.heroi h1{margin:0 0 14px}
-.heroi .sub p{margin:0 0 8px}
-.ficha{display:flex;flex-wrap:wrap;padding:1px 0 0 1px;margin:20px 0 0}
-.ficha div{flex:1 1 170px;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px;background:var(--panel)}
-.ficha dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3)}
-.ficha dd{margin:2px 0 0;color:var(--fg)}
-.ficha .larga{flex-basis:100%}
-.porcoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.porcoes .rotulo{margin:0 8px 0 0}
+/* Layout inspirado em lemonandolives.com: herói dividido (texto | imagem), números da receita,
+   ficha lateral fixa (ingredientes) + coluna principal (preparo e notas). Estilo Quadriculado. */
+.heroi{display:grid;grid-template-columns:1.45fr 1fr;margin:28px 0 0;padding:1px 0 0 1px}
+.heroi > *{border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--panel)}
+.heroi .txt{padding:40px 40px 32px;display:flex;flex-direction:column;gap:22px}
+.heroi .topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.heroi .topo .rotulo{margin:0;color:var(--mint-ink)}
+.heroi h1{margin:0;font-size:clamp(32px,4.6vw,60px)}
+.heroi h1.longo{font-size:clamp(28px,3.4vw,44px)}
+.heroi .lead{font-size:17px;color:var(--fg-2);max-width:56ch}
+.heroi .lead p{margin:0 0 8px}
+.numeros{display:flex;gap:0;padding:1px 0 0 1px;flex-wrap:wrap}
+.numeros div{flex:0 1 140px;min-width:0;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px}\n@media (max-width:820px){.numeros div{flex:1 1 0}}
+.numeros b{display:block;font-size:26px;line-height:1.1;color:var(--fg)}
+.numeros span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.img{position:relative;min-height:360px;overflow:hidden}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img.vazia{background:
+  repeating-linear-gradient(45deg,color-mix(in srgb,var(--mint) 14%,transparent) 0 2px,transparent 2px 14px),var(--panel);
+  display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.img.vazia .nro{font-size:clamp(80px,12vw,160px);line-height:.9;color:var(--mint-ink)}
+.img.vazia ul{list-style:none;margin:0;padding:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-2)}
+.img.vazia li::before{content:"■ ";color:var(--mint-ink)}
+.img.vazia .leg{font-size:11px;color:var(--fg-3);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:820px){.heroi{grid-template-columns:1fr}.heroi .txt{padding:24px 20px}.img{min-height:240px;order:-1}}
+
+.corpo{display:grid;grid-template-columns:minmax(340px,1fr) 1.9fr;gap:28px;margin-top:28px;align-items:start}
+@media (max-width:820px){.corpo{grid-template-columns:1fr}.corpo aside{display:contents}.ficha{order:1}.artigo{order:2}.outras{order:3;margin-top:0}}
+.ficha{position:sticky;top:calc(var(--ha-nav-h,0px) + 16px);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--mint)}
+@media (max-width:820px){.ficha{position:static}}
+.ficha .cab{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ficha .cab .rotulo{margin:0;color:var(--fg)}
+.ficha .cab button{min-height:34px;padding:4px 10px;font-size:11px}
+.ficha .sec{padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.porcoes{display:flex;align-items:center;gap:8px}
+.porcoes .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);flex:1}
 .porcoes button{width:44px;min-height:44px;padding:0;font-size:20px}
-.porcoes output{min-width:44px;text-align:center;font-size:26px;color:var(--fg);font-variant-numeric:tabular-nums}
-.porcoes .volta{width:auto;padding:0 14px;font-size:12px;margin-left:auto}
+.porcoes output{min-width:40px;text-align:center;font-size:24px;color:var(--fg);font-variant-numeric:tabular-nums}
+.porcoes .volta{width:auto;padding:0 10px;font-size:11px;min-height:34px}
 .porcoes .volta[hidden]{display:none}
-.cols{display:grid;grid-template-columns:minmax(240px,2fr) 3fr;gap:40px;margin-top:28px}
-@media (max-width:720px){.cols{grid-template-columns:1fr;gap:28px}}
-.cols h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-3);margin:0 0 10px}
-.cols h2::before{content:"["}.cols h2::after{content:"]"}
-.ing h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:22px 0 4px}
+.ing h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-ink);margin:16px 0 2px}
+.ing h3:first-child{margin-top:0}
 .ing ul{list-style:none;margin:0;padding:0}
-.ing li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line-2)}
-.ing li .q{text-align:right;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+.ing li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.ing li:last-child{border-bottom:0}
+.ing li .q{flex:0 0 auto;max-width:46%;text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
 .ing li .s{display:block;font-size:13px;color:var(--fg-3)}
 .escalado .ing li .s.num{display:none}
+.ficha .tags{padding:14px 18px}
+.outras{margin-top:28px;border:1px solid var(--line);background:var(--panel)}
+.outras .rotulo{display:block;margin:0;padding:12px 18px;border-bottom:1px solid var(--line)}
+.outras a{display:block;padding:12px 18px;border-bottom:1px solid var(--line-2);color:inherit;text-decoration:none}
+.outras a:last-child{border-bottom:0}
+.outras a:hover{background:var(--surface-2)}
+.outras a small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-ink)}
+.outras a span{color:var(--fg)}
+
+.artigo{background:var(--panel);border:1px solid var(--line);padding:32px 40px}
+@media (max-width:820px){.artigo{padding:22px 20px}}
+.artigo h2{font-size:clamp(22px,3vw,30px);text-transform:uppercase;margin:0 0 18px}
+.artigo h2:not(:first-child){margin-top:44px}
 .passos ol{list-style:none;margin:0;padding:0;counter-reset:p}
-.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:0 0 18px}
-.passos li::before{content:counter(p,decimal-leading-zero);color:var(--accent);font-size:13px;padding-top:2px}
-.notas{margin-top:40px;display:grid;gap:0;padding:1px 0 0 1px}
-.notas section{border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--panel);padding:16px 18px}
-.notas h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);margin:0 0 8px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:4px;padding:16px 0;border-top:1px solid var(--line-2);font-size:16px;line-height:1.65;color:var(--fg)}
+.passos li::before{content:counter(p,decimal-leading-zero);font-size:22px;line-height:1.2;color:var(--mint-ink)}
+.notas section{padding:16px 0;border-top:1px solid var(--line-2)}
+.notas h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);margin:0 0 8px}
 .notas p{margin:0 0 8px}.notas ul,.notas ol{margin:0;padding-left:18px}
-.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:40px}
+.fonte-full{font-size:13px;color:var(--fg-3);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
 .fotos img{width:100%;border:1px solid var(--line);display:block}
-.rodape{margin-top:48px;font-size:12px;color:var(--fg-3)}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--fg:#000;--fg-2:#222;--fg-3:#555;--line:#999;--line-2:#ccc;--mint-ink:#16803f;--accent:#0b63c4}
+  html{background:#fff!important}.ha-nav,.img,.outras,.porcoes button,#ir,.ficha .cab button{display:none!important}
+  .heroi,.corpo{display:block}.ficha{position:static;margin:16px 0}
+}
 """
+
 
 JS = r"""
 const F="¼½¾⅓⅔⅛⅜⅝⅞",FV=[.25,.5,.75,1/3,2/3,.125,.375,.625,.875];
@@ -274,17 +317,50 @@ if(base){
 """
 
 
-def pagina_receita(r: dict, tema_js: str, botao_tema: str) -> str:
+def _txt(h: str) -> str:
+    return re.sub(r"<[^>]+>", "", h)
+
+
+def livro_curto(r: dict) -> str:
+    f = _txt(r["fonte"]).strip()
+    return re.split(r"\s*[(—|]", f, 1)[0].strip() if f else ""
+
+
+def tipo(r: dict) -> str:
+    t = (dict(r["meta"]).get("Tipo", "") + " " + r["fonte"]).lower()
+    if "adapta" in t:
+        return "Adaptação"
+    if "própria" in t or "propria" in t or "invenção" in t:
+        return "Da casa"
+    return "Do livro" if r["fonte"] else "Da casa"
+
+
+def placa(r: dict, n: int) -> str:
+    """Imagem do herói: foto própria (-pronto) se houver; senão uma placa tipográfica."""
+    if r["fotos"]:
+        return f'<div class="img"><img src="{html.escape(r["fotos"][0])}" alt="{html.escape(r["titulo"])}"></div>'
+    principais = [_txt(i["nome"]).split(",")[0].split("(")[0].strip() for g in r["grupos"] for i in g["itens"] if i["qtd"]][:5]
+    itens = "".join(f"<li>{html.escape(x)}</li>" for x in principais)
+    return (f'<div class="img vazia" aria-hidden="true"><div class="nro">{n:02d}</div>'
+            f'<ul>{itens}</ul><div class="leg">Sem foto ainda</div></div>')
+
+
+def pagina_receita(r: dict, n: int, outras: list, tema_js: str, botao_tema: str) -> str:
     e = html.escape
-    ficha = "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in r["meta"])
-    if r["fonte"]:
-        ficha = f'<div class="larga"><dt>Fonte</dt><dd>{r["fonte"]}</dd></div>' + ficha
+    n_ing = sum(len(g["itens"]) for g in r["grupos"])
+    numeros = (f'<div><b>{n_ing}</b><span>ingredientes</span></div><div><b>{len(r["passos"])}</b><span>passos</span></div>'
+               + (f'<div><b>{r["base"]}</b><span>{e(r["unidade"])}</span></div>' if r["base"] else ""))
+    tempo = [v for k, v in r["meta"] if re.search(r"preparo|cozimento|tempo|matura", k, re.I)]
+    if tempo and len(tempo) == 1:
+        numeros += f'<div><b>{tempo[0]}</b><span>tempo</span></div>'
+    tags = "".join(f'<span class="chip">{e(t)}</span>' for t in [livro_curto(r)] if t)
+    meta_txt = "".join(f"<p><strong>{e(k)}:</strong> {v}</p>" for k, v in r["meta"] if k != "Tipo")
     porcoes = ""
     if r["base"]:
-        porcoes = (f'<div class="porcoes"><span class="rotulo">{e(r["unidade"].capitalize())}</span>'
+        porcoes = (f'<div class="sec porcoes"><span class="lbl">{e(r["unidade"].capitalize())}</span>'
                    '<button id="menos" aria-label="Menos">−</button><output id="n">'
                    f'{r["base"]}</output><button id="mais" aria-label="Mais">+</button>'
-                   f'<button id="volta" class="volta" hidden>Voltar a {r["base"]}</button></div>')
+                   f'<button id="volta" class="volta" hidden>Voltar</button></div>')
     grupos = ""
     for g in r["grupos"]:
         itens = "".join(
@@ -294,8 +370,10 @@ def pagina_receita(r: dict, tema_js: str, botao_tema: str) -> str:
             for i in g["itens"])
         grupos += (f"<h3>{g['rotulo']}</h3>" if g["rotulo"] else "") + f"<ul>{itens}</ul>"
     passos = "".join(f"<li><span>{p}</span></li>" for p in r["passos"])
-    notas = "".join(f"<section>{f'<h3>{t}</h3>' if t else '<h3>Nota</h3>'}{c}</section>" for t, c in r["notas"])
-    fotos = "".join(f'<img src="{e(f)}" alt="{e(r["titulo"])}" loading="lazy">' for f in r["fotos"])
+    notas = "".join(f"<section><h3>{t or 'Nota'}</h3>{c}</section>" for t, c in r["notas"])
+    fotos = "".join(f'<img src="{e(f)}" alt="{e(r["titulo"])}" loading="lazy">' for f in r["fotos"][1:])
+    lista_outras = "".join(
+        f'<a href="../{o["slug"]}/"><small>{e(tipo(o))}</small><span>{e(o["titulo"])}</span></a>' for o in outras[:4])
     return f"""<!doctype html>
 <html lang="pt-br"><head><meta charset="utf-8">{ESTILO}
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -306,16 +384,37 @@ def pagina_receita(r: dict, tema_js: str, botao_tema: str) -> str:
 <body data-base="{r["base"] or 0}">
 <nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Receitas</a></div>
 <div class="ha-titulo">{e(r["titulo"])}</div><div class="ha-lado">{botao_tema}</div></nav>
-<header class="heroi"><div class="rotulo">Receita · Favorita</div><h1>{e(r["titulo"])}</h1>
-<div class="sub">{r["intro"]}</div><dl class="ficha">{ficha}</dl></header>
-{porcoes}
-<main class="cols">
-<div class="ing"><h2>Ingredientes</h2>{grupos}</div>
-<div class="passos"><h2>Modo de preparo</h2><ol>{passos}</ol></div>
-</main>
-{f'<div class="notas">{notas}</div>' if notas else ""}
-{f'<div class="fotos">{fotos}</div>' if fotos else ""}
-<p class="rodape">Do acervo de receitas favoritas do Pedro. Receitas de livro aparecem com crédito à obra original.</p>
+
+<header class="heroi">
+ <div class="txt">
+  <div class="topo"><span class="rotulo">Receita favorita</span><span class="chip">{e(tipo(r))}</span></div>
+  <h1{' class="longo"' if len(r["titulo"]) > 28 else ""}>{e(r["titulo"])}</h1>
+  {f'<div class="lead">{r["intro"]}</div>' if r["intro"] else ""}
+  <div><a class="botao" id="ir" href="#preparo">Ir para a receita ↘</a></div>
+  <div class="numeros">{numeros}</div>
+  {f'<div class="tags">{tags}</div>' if tags else ""}
+ </div>
+ {placa(r, n)}
+</header>
+
+<div class="corpo">
+ <aside>
+  <div class="ficha">
+   <div class="cab"><span class="rotulo">Ficha da receita</span><button onclick="print()">Imprimir</button></div>
+   {porcoes}
+   <div class="sec ing">{grupos}</div>
+  </div>
+  {f'<nav class="outras"><span class="rotulo">Outras favoritas</span>{lista_outras}</nav>' if lista_outras else ""}
+ </aside>
+ <article class="artigo" id="preparo">
+  <h2>Modo de preparo</h2>
+  <div class="passos"><ol>{passos}</ol></div>
+  {f'<h2>Notas</h2><div class="notas">{notas}</div>' if notas else ""}
+  {f'<div class="fotos">{fotos}</div>' if fotos else ""}
+  <div class="fonte-full">{f"<p><strong>Fonte:</strong> {r['fonte']}</p>" if r["fonte"] else ""}{meta_txt}
+  <p>Do acervo de receitas favoritas do Pedro. Receitas de livro aparecem com crédito à obra original.</p></div>
+ </article>
+</div>
 <script>{JS}</script>
 </body></html>
 """
@@ -323,11 +422,15 @@ def pagina_receita(r: dict, tema_js: str, botao_tema: str) -> str:
 
 def pagina_indice(rs: list[dict], tema_js: str, botao_tema: str) -> str:
     e = html.escape
+    def capa(r, n):
+        if r["fotos"]:
+            return f'<div class="capa"><img src="{e(r["slug"])}/{e(r["fotos"][0])}" alt="" loading="lazy"></div>'
+        return f'<div class="capa vazia"><span>{n:02d}</span></div>'
     cards = "".join(
-        f'<a class="card" href="{r["slug"]}/" data-busca="{e((r["titulo"] + " " + re.sub("<[^>]+>", "", r["fonte"])).lower())}">'
-        f'<div class="card-topo"><span class="rotulo">Favorita</span><span class="num">{n:02d}</span></div>'
-        f'<h3>{e(r["titulo"])}</h3><p>{re.sub("<[^>]+>", "", r["fonte"]) or "Receita da casa"}</p>'
-        f'<div class="card-pe"><span>{len(r["passos"])} passos</span><span class="abrir">Abrir →</span></div></a>'
+        f'<a class="card" href="{r["slug"]}/" data-busca="{e((r["titulo"] + " " + _txt(r["fonte"])).lower())}">'
+        f'{capa(r, n)}<div class="info"><span class="rotulo">{e(tipo(r))}</span>'
+        f'<h3>{e(r["titulo"])}</h3><p>{e(livro_curto(r)) or "Receita da casa"}</p>'
+        f'<div class="card-pe"><span>{sum(len(g["itens"]) for g in r["grupos"])} ingredientes · {len(r["passos"])} passos</span><span class="abrir">→</span></div></div></a>'
         for n, r in enumerate(rs, 1))
     return f"""<!doctype html>
 <html lang="pt-br"><head><meta charset="utf-8">{ESTILO}
@@ -337,19 +440,25 @@ def pagina_indice(rs: list[dict], tema_js: str, botao_tema: str) -> str:
 <link rel="stylesheet" href="../assets/estilo.css">{tema_js}
 <style>
 .heroi{{padding:72px 0 40px}}.heroi h1{{margin:0 0 16px}}.heroi .sub{{margin:0}}
+.heroi .rotulo{{color:var(--mint-ink)}}
 .barra{{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}}
 .barra input{{font:inherit;font-size:15px;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:10px 12px;min-height:44px;width:min(360px,100%)}}
 .contagem{{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}}
-.grade{{display:grid;grid-template-columns:1fr;padding:1px 0 0 1px}}
+.grade{{display:grid;grid-template-columns:1fr;gap:16px}}
 @media (min-width:640px){{.grade{{grid-template-columns:repeat(2,1fr)}}}}
 @media (min-width:980px){{.grade{{grid-template-columns:repeat(3,1fr)}}}}
-.card{{display:flex;flex-direction:column;min-height:200px;padding:18px 20px;border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--panel);color:inherit;text-decoration:none;transition:background .15s var(--ease)}}
-.card:hover{{background:var(--surface-2)}}.card:hover .abrir{{color:var(--accent)}}
-.card-topo{{display:flex;justify-content:space-between;align-items:baseline}}
-.card .rotulo{{margin:0;color:var(--mint-ink)}}.card .num{{font-size:12px;color:var(--fg-3)}}
-.card h3{{font-size:20px;line-height:1.25;margin:22px 0 8px}}
-.card p{{font-size:14px;color:var(--fg-3);margin:0 0 18px;flex:1}}
-.card-pe{{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);letter-spacing:.08em;text-transform:uppercase}}
+.card{{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;transition:border-color .15s var(--ease)}}
+.card:hover{{border-color:var(--fg)}}.card:hover .abrir{{color:var(--accent)}}
+.capa{{aspect-ratio:4/3;border-bottom:1px solid var(--line);overflow:hidden}}
+.capa img{{width:100%;height:100%;object-fit:cover;display:block}}
+.capa.vazia{{display:flex;align-items:flex-end;padding:16px 18px;
+  background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--mint) 14%,transparent) 0 2px,transparent 2px 14px)}}
+.capa.vazia span{{font-size:64px;line-height:.9;color:var(--mint-ink)}}
+.info{{padding:16px 18px;display:flex;flex-direction:column;flex:1}}
+.info .rotulo{{margin:0;color:var(--mint-ink)}}
+.info h3{{font-size:19px;line-height:1.25;margin:10px 0 6px}}
+.info p{{font-size:14px;color:var(--fg-3);margin:0 0 16px;flex:1}}
+.card-pe{{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);letter-spacing:.06em;text-transform:uppercase}}
 .card[hidden]{{display:none}}
 </style></head>
 <body>
@@ -401,7 +510,9 @@ def construir(tema_js: str, botao_tema: str) -> list[dict]:
         d = SAIDA / r["slug"]
         d.mkdir()
         r["fotos"] = [f for f in r["fotos"] if copiar_foto(f, d)]
-        (d / "index.html").write_text(pagina_receita(r, tema_js, botao_tema), encoding="utf-8")
+    for n, r in enumerate(rs, 1):
+        outras = [o for o in rs if o is not r]
+        (SAIDA / r["slug"] / "index.html").write_text(pagina_receita(r, n, outras, tema_js, botao_tema), encoding="utf-8")
     (SAIDA / "index.html").write_text(pagina_indice(rs, tema_js, botao_tema), encoding="utf-8")
     (SAIDA / "receitas.json").write_text(json.dumps(
         [{"slug": r["slug"], "titulo": r["titulo"], "origem": r["origem"]} for r in rs],
