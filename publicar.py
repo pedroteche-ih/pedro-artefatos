@@ -8,7 +8,7 @@ Uso:
       [--categoria Cozinha] [--slug meu-slug] [--push]
 
 Cada artefato vira <slug>/index.html: o HTML original recebe viewport,
-a base.css compartilhada (variáveis de tema iguais às do frame do Hermes)
+a assets/estilo.css (sistema Quadriculado, com aliases das variáveis do frame do Hermes)
 e uma barra de navegação de volta ao índice. O arquivo de origem não é alterado.
 """
 import argparse
@@ -39,26 +39,46 @@ def salvar(itens: list) -> None:
     MANIFESTO.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+TEMA_JS = (
+    "<script>(function(){var t=localStorage.getItem('tema')||'escuro';"
+    "document.documentElement.dataset.tema=t;})();"
+    "function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';"
+    "r.dataset.tema=t;localStorage.setItem('tema',t);}</script>"
+)
+BOTAO_TEMA = (
+    '<button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema">'
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+    '<path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button>'
+)
+
+
 def injetar(fonte: str, titulo: str) -> str:
     if MARCA in fonte:
         return fonte
     cabeca = (
         f'{MARCA}<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<link rel="stylesheet" href="../assets/base.css">'
+        '<link rel="preload" href="../assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>'
+        '<link rel="stylesheet" href="../assets/estilo.css">' + TEMA_JS
     )
     nav = (
-        '<nav class="ha-nav"><a href="../">← Artefatos</a>'
-        f"<span>{html.escape(titulo)}</span></nav>"
+        '<nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Artefatos</a></div>'
+        f'<div class="ha-titulo">{html.escape(titulo)}</div>'
+        f'<div class="ha-lado">{BOTAO_TEMA}</div></nav>'
     )
     if re.search(r"<head[^>]*>", fonte, re.I):
-        fonte = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + cabeca, fonte, count=1, flags=re.I)
-        # viewport duplicado não quebra, mas evita se já existir
+        # charset precisa vir primeiro: injeta logo depois dele se existir
+        m = re.search(r"<meta[^>]+charset[^>]*>", fonte, re.I)
+        if m:
+            fonte = fonte[: m.end()] + cabeca + fonte[m.end():]
+        else:
+            fonte = re.sub(r"(<head[^>]*>)", lambda mm: mm.group(1) + cabeca, fonte, count=1, flags=re.I)
         if fonte.lower().count('name="viewport"') > 1:
             fonte = fonte.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', "", 1)
     else:
-        fonte = f"<!doctype html><html><head><meta charset='utf-8'>{cabeca}<title>{html.escape(titulo)}</title></head><body>{fonte}</body></html>"
+        fonte = (f"<!doctype html><html><head><meta charset='utf-8'>{cabeca}"
+                 f"<title>{html.escape(titulo)}</title></head><body>{fonte}</body></html>")
     if re.search(r"<body[^>]*>", fonte, re.I):
-        fonte = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + nav, fonte, count=1, flags=re.I)
+        fonte = re.sub(r"(<body[^>]*>)", lambda mm: mm.group(1) + nav, fonte, count=1, flags=re.I)
     return fonte
 
 
@@ -74,13 +94,14 @@ def construir_artefato(item: dict) -> None:
 def construir_indice(itens: list) -> None:
     cats = sorted({i.get("categoria", "Outros") for i in itens})
     cards = []
-    for i in sorted(itens, key=lambda x: x.get("atualizado", ""), reverse=True):
+    for n, i in enumerate(sorted(itens, key=lambda x: x.get("atualizado", ""), reverse=True), 1):
+        cat = html.escape(i.get("categoria", "Outros"))
         cards.append(
-            f'<a class="card" href="{i["slug"]}/" data-cat="{html.escape(i.get("categoria", "Outros"))}">'
-            f'<span class="cat">{html.escape(i.get("categoria", "Outros"))}</span>'
-            f'<h2>{html.escape(i["titulo"])}</h2>'
+            f'<a class="card" href="{i["slug"]}/" data-cat="{cat}">'
+            f'<div class="card-topo"><span class="rotulo">{cat}</span><span class="num">{n:02d}</span></div>'
+            f'<h3>{html.escape(i["titulo"])}</h3>'
             f'<p>{html.escape(i.get("descricao", ""))}</p>'
-            f'<time>{html.escape(i.get("atualizado", ""))}</time></a>'
+            f'<div class="card-pe"><time>{html.escape(i.get("atualizado", ""))}</time><span class="abrir">Abrir →</span></div></a>'
         )
     filtros = "".join(
         f'<button data-f="{html.escape(c)}">{html.escape(c)}</button>' for c in cats
@@ -89,35 +110,56 @@ def construir_indice(itens: list) -> None:
 <html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Artefatos</title>
-<link rel="stylesheet" href="assets/base.css">
+<link rel="preload" href="assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css">
+{TEMA_JS}
 <style>
-header h1{{font-size:24px;margin:8px 0 4px}}
-header p{{margin:0 0 16px;color:var(--muted-foreground);font-size:14px}}
-.filtros{{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}}
-.filtros button{{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;
-  border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}}
-.filtros button.on{{background:var(--accent);border-color:var(--accent);color:#fff}}
-.grade{{display:grid;gap:12px;grid-template-columns:1fr}}
-@media (min-width:600px){{.grade{{grid-template-columns:repeat(2,1fr)}}}}
-@media (min-width:960px){{.grade{{grid-template-columns:repeat(3,1fr)}}}}
-.card{{display:block;padding:16px;border:1px solid var(--border);border-radius:12px;
-  background:var(--card);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}}
-.card:hover{{border-color:var(--accent);transform:translateY(-2px)}}
-.card .cat{{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600}}
-.card h2{{font-size:17px;margin:6px 0}}
-.card p{{font-size:14px;margin:0 0 10px;color:var(--muted-foreground);line-height:1.45}}
-.card time{{font-size:12px;color:var(--muted-foreground)}}
+.heroi{{padding:72px 0 40px}}
+.heroi h1{{margin:0 0 16px}}
+.heroi .sub{{margin:0}}
+.barra-filtros{{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}}
+.filtros{{display:flex;gap:8px;flex-wrap:wrap}}
+.contagem{{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}}
+.grade{{display:grid;gap:0;grid-template-columns:1fr;padding:1px 0 0 1px}}
+@media (min-width:640px){{.grade{{grid-template-columns:repeat(2,1fr)}}}}
+@media (min-width:980px){{.grade{{grid-template-columns:repeat(3,1fr)}}}}
+.card{{display:flex;flex-direction:column;min-height:220px;padding:18px 20px;
+  border:1px solid var(--line);margin:-1px 0 0 -1px;
+  background:var(--panel);color:inherit;text-decoration:none;
+  transition:background .15s var(--ease)}}
+.card:hover{{background:var(--surface-2)}}
+.card:hover .abrir{{color:var(--accent)}}
+.card-topo{{display:flex;justify-content:space-between;align-items:baseline}}
+.card .rotulo{{margin:0;color:var(--accent)}}
+.card .num{{font-size:12px;color:var(--fg-3)}}
+.card h3{{font-size:20px;line-height:1.25;margin:22px 0 8px}}
+.card p{{font-size:14px;color:var(--fg-3);margin:0 0 18px;flex:1}}
+.card-pe{{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);letter-spacing:.08em;text-transform:uppercase}}
+.card[hidden]{{display:none}}
+footer{{margin-top:48px;font-size:12px;color:var(--fg-3)}}
 </style></head>
 <body>
-<header><h1>Artefatos</h1><p>Coisas feitas com o Hermes: cozinha, casa, música.</p></header>
+<nav class="ha-nav"><div class="ha-lado"><a class="ha-logo" href="./"><i></i>Pedro</a></div>
+<div class="ha-titulo">Artefatos</div><div class="ha-lado">{BOTAO_TEMA}</div></nav>
+<header class="heroi">
+<div class="rotulo">Feito com o Hermes</div>
+<h1>Artefatos</h1>
+<p class="sub">Calendários, cadernos e ferramentas da cozinha, da casa e do estúdio.</p>
+</header>
+<div class="barra-filtros">
 <div class="filtros"><button class="on" data-f="*">Todos</button>{filtros}</div>
+<span class="contagem" id="contagem">{len(itens):02d} itens</span>
+</div>
 <main class="grade">
 {chr(10).join(cards)}
 </main>
+<footer>Fonte: Departure Mono (Helena Zhang, OFL). Estilo inspirado em honcho.dev.</footer>
 <script>
 document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{{
   document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='*'||c.dataset.cat===b.dataset.f));
+  let n=0;document.querySelectorAll('.card').forEach(c=>{{const v=b.dataset.f==='*'||c.dataset.cat===b.dataset.f;c.hidden=!v;n+=v}});
+  document.getElementById('contagem').textContent=String(n).padStart(2,'0')+' itens';
 }});
 </script>
 </body></html>
