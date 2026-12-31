@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><!-- pedro-artefatos --><link rel="preload" href="../assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro';document.documentElement.dataset.tema=t;})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Caderno de técnicas da ceia</title>
+<style>
+:root{--c-bg:var(--bg,#1a1a1a);--c-panel:var(--panel,#141414);--c-line:var(--line,rgba(227,227,227,.42));--c-ink:var(--fg,#e3e3e3);--c-ink2:var(--fg-2,rgba(227,227,227,.78));--c-dim:var(--fg-3,rgba(227,227,227,.58));--c-teal:var(--sky-ink,#B5DAFE);--c-teal-bg:color-mix(in srgb,var(--c-teal) 8%,transparent);--c-warn:var(--orange-ink,#FFAB70);--c-serif:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--c-sans:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background-color:var(--c-bg)}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:16px/1.55 var(--c-sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 72px}
+h1{font:400 32px/1.15 var(--c-serif);margin:0 0 6px}
+h2{font:400 24px/1.25 var(--c-serif);margin:34px 0 6px}
+h3{font:600 14px/1.4 var(--c-sans);color:var(--c-dim);margin:20px 0 4px}
+p{margin:0 0 8px}
+a{color:var(--c-teal)}
+.dim{color:var(--c-dim)}.warn{color:var(--c-warn)}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--c-line);border-radius:6px;cursor:pointer;min-height:44px;padding:0 14px}
+button:hover{border-color:var(--c-teal)}
+:focus-visible{outline:2px solid var(--c-teal);outline-offset:2px}
+.tabs{display:flex;border-bottom:1px solid var(--c-line);position:sticky;top:0;background:var(--c-bg);z-index:5;margin-top:16px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--c-dim)}
+.tabs button[aria-selected=true]{color:var(--c-ink);border-color:var(--c-teal)}
+section[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 4px}
+.filters button[aria-pressed=true]{background:var(--c-teal-bg);border-color:var(--c-teal)}
+input[type=search]{flex:1 1 220px;min-height:44px;background:var(--c-panel);border:1px solid var(--c-line);border-radius:6px;padding:0 12px}
+details.tec{border-bottom:1px solid var(--c-line)}
+details.tec>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 16px}
+details.tec>summary::-webkit-details-marker{display:none}
+summary b{font:400 19px/1.3 var(--c-serif)}
+summary:hover b{color:var(--c-teal)}
+summary .d{grid-column:1/-1;color:var(--c-dim);font-size:15px}
+summary .pz{font-size:14px;color:var(--c-dim);text-align:right;padding-top:4px}
+summary .pz.corre,summary .pz.depois{color:var(--c-warn)}
+.body{padding:0 0 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+ul{margin:0;padding:0 0 0 18px}li{padding:2px 0}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--c-line);font-weight:400}
+th{color:var(--c-dim);font-size:14px}
+.q{color:var(--c-teal)}
+.dots{white-space:nowrap;letter-spacing:1px;color:var(--c-teal)}
+textarea{width:100%;min-height:70px;background:var(--c-panel);border:1px solid var(--c-line);border-radius:6px;padding:10px 12px;margin-top:4px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.row button[aria-pressed=true]{background:var(--c-teal-bg);border-color:var(--c-teal)}
+.scroll{overflow-x:auto;margin-top:10px}
+.mx{min-width:780px}
+.mx th,.mx td{padding:0 10px 0 0;height:46px;vertical-align:middle}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:var(--c-bg);z-index:1;min-width:142px}
+.mx td button{border:0;padding:0;text-align:left;color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-line);text-underline-offset:4px}
+.mx th button{border:0;padding:0;color:var(--c-dim);font-size:14px;text-align:left;line-height:1.25}
+.mx th button[aria-pressed=true]{color:var(--c-teal)}
+.mx tr.sel td{background:var(--c-teal-bg)}
+.fish{background:var(--c-panel);border-radius:6px;padding:16px 18px;margin-top:14px}
+.fish h2{margin:0 0 6px}
+.src{font-size:15px}
+@media(max-width:640px){.two{grid-template-columns:1fr}h1{font-size:27px}details.tec>summary{grid-template-columns:1fr}summary .pz{text-align:left;padding:0}.tabs button{flex:1;padding:0 6px}}
+@media print{:root{--c-bg:#fff;--c-panel:#fff;--c-ink:#111;--c-dim:#444;--c-line:#bbb;--c-teal:#1d5f59;--c-teal-bg:#fff;--c-warn:#6b4513}.tabs,.filters,.row,textarea{display:none}}
+/* quadriculado */
+html{background-color:var(--c-bg)}
+body{margin:0 auto;background:transparent;color:var(--c-ink2);font-size:15px;line-height:1.6}
+body:has(.ha-nav) .wrap{padding-left:0;padding-right:0}
+*,*::before,*::after{border-radius:0!important}
+h1{font:400 clamp(30px,7vw,56px)/1.05 var(--c-serif);text-transform:uppercase;letter-spacing:.01em;color:var(--c-ink);margin:8px 0 14px;text-wrap:balance}
+h2{font-family:var(--c-serif);font-weight:400;color:var(--c-ink);text-wrap:balance}
+h3{font:400 11px/1.4 var(--c-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c-dim)}
+b,strong{font-weight:400!important;color:var(--c-ink)}
+.item .opt:has(input:checked){background:none}
+a{text-underline-offset:3px}
+.rotulo{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--c-dim);margin-top:32px}
+.rotulo::before{content:"["}.rotulo::after{content:"]"}
+button{border-style:dashed;letter-spacing:.04em;justify-content:center}
+button:hover{border-style:solid;border-color:var(--c-ink)}
+button[aria-pressed=true]{border-style:solid}
+.tabs{top:var(--ha-nav-h,0px)}
+.tabs button{border-bottom-style:solid;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.tabs button:hover{color:var(--c-ink)}
+@media (max-width:640px){.tabs button{font-size:12px;letter-spacing:.02em;padding-left:4px;padding-right:4px;flex:1 1 auto}}
+input[type=search],textarea{border-style:solid}
+</style>
+</head>
+<body><nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Artefatos</a></div><div class="ha-titulo">Caderno de técnicas da ceia</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav><div class="wrap">
+<header>
+<div class="rotulo">Cozinha · Ceia 2026</div>
+<h1>Caderno de técnicas da ceia</h1>
+<p class="dim">Cada ficha explica por que a técnica funciona, o que o ingrediente precisa ter e o que muda em cada troca. As receitas entram como prova das proporções.</p>
+<p><a href="../ceia-de-ano-novo-2026/">Abrir o cardápio com compras e cronograma</a></p>
+</header>
+<nav class="tabs" role="tablist"><button role="tab" data-tab="tec">Técnicas</button><button role="tab" data-tab="pei">Peixes</button><button role="tab" data-tab="pra">Prazos e segurança</button></nav>
+<section id="tec" role="tabpanel"></section>
+<section id="pei" role="tabpanel" hidden></section>
+<section id="pra" role="tabpanel" hidden></section>
+</div>
+<script>
+const B={peixe:"Peixe",veg:"Principal vegetariano",grao:"Grãos e saladas",molho:"Molhos, picles e petiscos",doce:"Sobremesas e bebidas"};
+const NOTA=["evitar","com ajuste","bom","ótimo"];
+// r proporção | t trocas [por, nota 0-3, ajuste, 1=vem de fonte] | v variações | x erros | f fontes [nome, url, 1=reaberta na conferência]
+const T=[
+{id:"kall",b:"peixe",n:"Peixe cozido e resfriado em caldo ácido",tr:"kall inkokt lax (Suécia), court-bouillon (França)",z:["ok","Fazer em 30/12"],
+i:"O peixe cozinha em água com vinagre, sal e aromáticos, e é servido frio com molho à parte.",
+p:"A água transfere calor de forma uniforme e nunca passa de 100 °C. O sal entra na carne, o vinagre firma a superfície e contrasta com a gordura. Frio, quem mantém a sensação úmida é a gordura do próprio peixe. Por isso o salmão funciona tão bem e o peixe magro precisa de molho gordo.",
+q:["Gordura média ou alta, ou um molho gordo ao lado","Lasca larga que não desmancha ao tirar do caldo","Espessura uniforme, de 3 cm ou mais"],
+e:["Filé fino, que passa do ponto em minutos","Peixe magro e frágil","Caldo fervendo forte"],
+r:[["Água","1 a 2,5 L por kg de peixe, até cobrir"],["Vinagre de 4%","75 a 275 ml por litro de caldo pronto, descontados da água"],["Acidez final","0,3 a 1,1% de ácido acético, calculada das receitas"],["Sal","10 a 30 g por litro"],["Aromáticos","cebola, cenoura, louro, pimenta em grão, endro"]],
+t:[["Truta grande",3,"Mesma família do salmão. Peça mais fina: comece a medir com um terço do tempo a menos."],["Olhete ou olho-de-boi",3,"Firme e de gordura média. Corte em cubos ou postas e não passe do ponto."],["Cavalinha ou cavala",2,"Há receita sueca com cavala: postas de 4 a 5 cm, só 2 a 3 minutos de fervura branda. Sabor forte.",1],["Namorado",2,"Segura a forma, mas é magro. Sirva com hovmästarsås ou maionese de endro."],["Robalo, corvina ou pirarucu",1,"Magros: postas grossas com pele, menos vinagre e molho gordo obrigatório."],["Tilápia ou sardinha",0,"Desmancham. Vá para o escabeche."]],
+v:[["Cítrica","Troque metade do vinagre por limão e junte casca de limão em conserva no fim. Boa para peixe branco."],["Com vinho","De um terço a metade da água vira vinho branco seco, com menos vinagre. É o court-bouillon clássico."],["Com cerveja","Lager clara ou witbier no lugar de um terço da água, sem ferver muito. Experimento: não achei proporção publicada."],["Peixe inteiro","2 a 2,4 kg entram no caldo frio e sobem devagar, cerca de 5 minutos por 500 g depois de tremer."]],
+x:[["Pontos brancos saindo da carne","O caldo ferveu. Deixe só tremer."],["Sem gosto por dentro","Caldo pouco salgado. Ele deve parecer salgado demais para tomar."],["Cubos esfarelados","Cubos de 4 cm, e só mexa depois de frio."]],
+s:"O mínimo oficial é 63 °C no centro. As receitas param antes: 46 °C na ICA, 55 a 60 °C na Fish Society. A tradição manda esfriar no caldo, mas panela grande demora horas. Ponha a panela em água com gelo e leve à geladeira em até 2 horas.",
+k:"300 g em cubos de 4 cm com 700 ml de caldo. Prove no dia seguinte.",
+f:[["ICA, lado inteiro de salmão","https://www.ica.se/recept/inkokt-lax-med-rodlok-2232/",1],["Köket, cubos de 4 cm","https://www.koket.se/inkokt-lax-med-dillmajonnas",1],["Receptfavoriter, resfriamento em água","https://receptfavoriter.se/recept/inkokt-lax.html",1],["Fiskskaldjur, com cavala","https://fiskskaldjur.se/pages/recept-inkokt-makrill",1],["The Fish Society, peixe inteiro","https://www.thefishsociety.co.uk/pages/how-to-poach-a-whole-salmon",1]],
+l:"The Nordic Cookbook: inkokt fisk. The Silver Spoon: pesce lesso."},
+{id:"escabeche",b:"peixe",n:"Peixe frito e depois marinado",tr:"escabeche, sarde in saor (Veneza), stekt inlagd strömming (Suécia), savoro (Grécia)",z:["ok","Fazer em 29 ou 30/12"],
+i:"O peixe é frito ou selado, coberto por marinada quente de vinagre e cebola, e descansa até o dia seguinte.",
+p:"É uma marinada ao contrário: o ácido chega depois do calor, então tempera sem deixar a carne farinhenta. A farinha da fritura absorve o líquido. A cebola suada devagar dá o doce que equilibra o vinagre.",
+q:["Sabor que aguente vinagre","Peça pequena ou posta de 2 a 3 cm","Pele, que segura a peça"],e:["Filé fino e delicado sem farinha","Empanado grosso"],
+r:[["Veneziana, por 1 kg de peixe","1 kg de cebola, 120 g de vinagre de vinho branco, 20 g de açúcar, 40 g de passas, 40 g de pinhão, 4 folhas de louro"],["Espanhola","partes iguais de vinagre, vinho e azeite, com alho e páprica"],["Sueca, já em vinagre de 4%","300 ml de vinagre, 200 ml de açúcar, 100 ml de água"]],
+t:[["Sardinha",3,"É a original. Frite 1 minuto. Em defeso até 28/2: só congelada ou de estoque declarado.",1],["Anchova ou cavalinha",3,"Retire a faixa escura e marine por 24 horas."],["Olhete ou pirarucu",2,"Cubos ou postas de 3 cm, selados."],["Tilápia",2,"Enfarinhe, frite rápido e marine no máximo 12 horas."],["Tofu ou cogumelo",3,"Versão vegetariana, com ficha própria."]],
+v:[["Norte-africana","Saem passas e pinhão. Entram cominho, páprica, casca de laranja e azeitona."],["Com suas conservas","Limão em conserva no lugar de parte do vinagre e do sal. Tangerina picada no lugar das passas."]],
+x:[["Só gosto de vinagre","Sue a cebola por 20 minutos, sem dourar, e prove no dia seguinte antes de corrigir."],["Marinada turva","Use farinha fina e não mexa nas camadas."]],
+s:"Frite até 63 °C. A tradição de guardar fora da geladeira não vale para Campinas em dezembro.",k:"300 g de tilápia ou sardinha, uma noite de geladeira.",
+f:[["La Cucina Italiana, sarde in saor","https://www.lacucinaitaliana.it/ricetta/antipasti/sarde-in-saor/",1],["ICA, stekt inlagd strömming","https://www.ica.se/recept/stekt-inlagd-stromming-728920/"],["Saveur, escabeche espanhol","https://www.saveur.com/story/food/spanish-escabeche-vinegar-fish/"]],
+l:"The Silver Spoon: saor e carpione. Vefa's Kitchen: savoro."},
+{id:"confit",b:"peixe",n:"Peixe cozido devagar em azeite",tr:"confit, tonno sott'olio",z:["ok","Fazer em 29 ou 30/12"],
+i:"Peixe submerso em azeite morno, longe da fritura. Fica sedoso e é servido em lascas.",
+p:"O azeite cozinha mais devagar que a água na mesma temperatura, e a umidade do peixe tem dificuldade de sair. Em teste da America's Test Kitchen, o peixe perdeu 14% do peso em azeite e 24% em água. É a técnica que mais ajuda peixe magro.",
+q:["Peça de 3 a 4 cm","Carne densa","Azeite suave: o amargo aumenta com o calor"],e:["Filé fino","Panela larga, que gasta azeite à toa"],
+r:[["Peixe","700 g em pedaços de 4 cm"],["Azeite","cerca de 600 ml, até cobrir"],["Sal","1% do peso, 20 minutos antes"],["Temperatura do azeite","65 a 70 °C com o peixe dentro"],["Aromáticos","louro, casca de limão, pimenta em grão, alho"]],
+t:[["Atum, bonito ou albacora",3,"É a receita original.",1],["Olhete ou olho-de-boi",3,"Mesmo método."],["Namorado ou pirarucu",3,"O azeite repõe a gordura que falta."],["Dourado-do-mar",3,"Muito magro: é a técnica que mais o favorece."],["Truta",2,"Mais frágil. Comece a medir aos 6 minutos."],["Pescada-amarela",1,"Sirva já desfiada, em salada."]],
+v:[["Sobre feijão-branco","Lascas com feijão, salsinha e limão."],["Norte-africana","Cominho e páprica no azeite, servido com a salada de laranja."],["Em frigideira","4 filés em 180 ml de azeite, com meia cebola para ocupar espaço e forno baixo para estabilizar."]],
+x:[["Peixe pesado e oleoso","O azeite passou de 90 °C."],["Peixe seco","Azeite não protege do excesso de tempo. Meça o centro."]],
+s:"As receitas param entre 54 e 57 °C, abaixo dos 63 °C oficiais. A receita original fala em 2 semanas de geladeira, mas alho em óleo sem acidificar tem limite de 4 dias. Siga os 4 dias.",k:"300 g em 400 ml de azeite, numa panela pequena. Prove frio.",
+f:[["America's Test Kitchen","https://www.americastestkitchen.com/articles/7747-how-to-poach-fish-in-olive-oil-for-ultra-silky-texture",1],["Samin Nosrat, atum confitado","https://tastecooking.com/recipes/the-best-confit-is-tuna-confit/"],["Univ. do Missouri, alho em óleo","https://extension.missouri.edu/publications/n5001",1]],
+l:"The Silver Spoon: tonno sott'olio."},
+{id:"fornobaixo",b:"peixe",n:"Peixe assado em forno baixo",tr:"slow-roasted fish",z:["ok","Assar em 30/12 ou na manhã de 31"],
+i:"Uma peça grande assa a 120 °C e é servida em lascas, com molho ácido por cima.",
+p:"No forno baixo, o intervalo entre cru e seco passa de poucos minutos para muitos. A carne contrai pouco e perde pouca água, então continua macia depois de fria.",
+q:["Peça grande e uniforme","Gordura média ou alta","Pele por baixo"],e:["Filés finos na mesma assadeira que grossos","Ácido antes de assar"],
+r:[["Peixe","1 a 1,4 kg para 8 porções de bufê"],["Forno","120 °C, 20 a 25 minutos para 4 cm de espessura"],["Sal","cerca de 1% do peso"],["Molho por cima","laranja, azeitona, salsinha, cebola roxa e 1 colher de sopa de limão em conserva para 4 porções"]],
+t:[["Truta salmonada",3,"Mais fina: comece a medir aos 12 minutos."],["Olhete",3,"Lombo de 4 a 5 cm, cerca de 30 minutos."],["Robalo inteiro",2,"1,5 kg a 140 °C. Meça junto à espinha."],["Namorado ou pirarucu",2,"Em papelote e com bastante azeite."],["Tilápia ou sardinha",0,"Finas demais para o método."]],
+v:[["Norte-africana","Cominho e páprica na peça, chermoula ou o molho de laranja por cima."],["Nórdica","Endro e limão no papelote. Creme azedo com raiz-forte ou hovmästarsås."]],
+x:[["Bordas secas","Dobre a ponta fina por baixo."],["Peixe aguado","O molho foi cedo demais. Ponha na hora."]],
+s:"Receitas miram 46 a 52 °C. Para uma mesa a 30 °C, vá a 63 °C.",k:"Um filé de 400 g, medindo aos 15, 18 e 21 minutos. Prove também frio.",
+f:[["Food & Wine, com limão em conserva","https://www.foodandwine.com/roast-salmon-fillet-8421237",1],["Serious Eats","https://www.seriouseats.com/slow-roasted-salmon-with-tartar-sauce-recipe-12037639"],["Williams Sonoma","https://www.williams-sonoma.com/m/recipe/slow-roasted-salmon.html"]],l:"The Nordic Cookbook: salmão assado e molhos frios."},
+{id:"pasta",b:"peixe",n:"Peixe selado com pasta de ervas",tr:"chermoula (Magreb), salsa verde (Itália)",z:["ok","Pasta em 30/12, peixe em 30 ou 31"],
+i:"Metade da pasta tempera o peixe antes do fogo. A outra metade vai crua por cima, na mesa.",
+p:"No fogo, a especiaria tosta e perfuma. Depois de frio, quase todo esse aroma some. A pasta crua reservada devolve alho, ácido e erva.",
+q:["Carne firme","Peça de 2 a 3 cm ou peixe inteiro com cortes","Sabor que aguente cominho"],e:["Muitas horas no limão","Fogo alto com muita páprica, que amarga"],
+r:[["Para 4 filés","75 g de coentro, 25 g de salsinha, 3 dentes de alho"],["Especiarias","1 colher de chá de cominho, ½ de páprica doce, ½ de picante"],["Líquidos","suco de 1 limão e azeite até soltar"],["Fogo","2 a 4 minutos por lado"]],
+t:[["Cavalinha, anchova ou sardinha",3,"Peixe inteiro, com pasta nos cortes.",1],["Olhete",3,"Postas de 2,5 cm."],["Robalo",3,"Filé, sem ajuste na pasta.",1],["Namorado",2,"Use a pasta mais como molho do que como marinada."],["Couve-flor, abóbora ou cenoura",3,"Mesma pasta, versão vegetariana."]],
+v:[["Com limão em conserva","1 unidade picada e metade do sal."],["Mais salsinha","Inverta a proporção: o coentro está 84% acima do esperado."],["Amarela","Cúrcuma e gengibre no lugar da páprica."]],
+x:[["Pasta queimada","Raspe o excesso antes do fogo."],["Peixe esbranquiçado cru","Marinada longa demais. Fique em 1 a 2 horas."]],
+s:"Separe a pasta da mesa antes de encostar no peixe cru. Com alho cru em azeite, use em até 4 dias, sempre na geladeira. A receita fala em uma semana, mas a orientação técnica é mais curta.",k:"Dois filés: um marinado por 1 hora e outro só pincelado. Prove quente e frio.",
+f:[["Felicity Cloake, The Guardian","https://www.theguardian.com/food/article/2024/aug/14/how-to-make-the-perfect-chermoula-fish-recipe-felicity-cloake",1],["Taste of Maroc","https://tasteofmaroc.com/moroccan-chermoula-recipe/"]],l:"The North African Cookbook: a chermoula que você já registrou."},
+{id:"cura",b:"peixe",n:"Peixe curado com sal e açúcar",tr:"gravlax, rimmad lax",z:["corre","Começar até 29/12, com peixe de origem confirmada"],
+i:"Sal e açúcar firmam o filé cru em cerca de dois dias. Servido em fatias finas.",
+p:"O sal tira água e muda a proteína, que fica firme e translúcida. O açúcar equilibra e mantém a cura macia. Nada disso cozinha: o peixe continua cru.",
+q:["Filé gordo do centro","Espessura uniforme","Origem ou congelamento comprovados"],e:["Peixe magro, que vira borracha","Peixe fresco sem procedência"],
+r:[["Salmão","1 kg com pele"],["Sal","4 colheres de sopa"],["Açúcar","6 colheres de sopa"],["Pimenta-branca","2 colheres de chá"],["Endro","100 ml picado"],["Tempo","48 horas, virando algumas vezes"]],
+t:[["Truta grande",3,"Filé mais fino: 24 a 36 horas. Água doce exige congelamento."],["Olhete",2,"Menos gordo. Prove antes, com 24 horas."],["Cavalinha",1,"Cura curta e sabor forte."],["Tilápia, namorado ou dourado",0,"Sem gordura, a cura endurece."],["Cenoura ou beterraba assada",2,"Mesma cura por fora, versão vegetariana. Experimento."]],
+v:[["Beterraba e aquavit","100 g de beterraba ralada e 50 ml de aquavit por lado de salmão."],["Cítrica","Raspas de limão e laranja no lugar de metade do endro."],["Curta (rimmad)","De 4 a 12 horas. Fica entre o cru e o curado."]],
+x:[["Salgado demais","Fatias por 10 minutos em água gelada. Na próxima, menos tempo."],["Centro mole","Mais 12 horas, com peso."]],
+s:"Sal não elimina parasita. O FDA Food Code pede -20 °C por 7 dias, prazo que não cabe mais em casa. Isenta salmão de cultivo com ração sem parasita vivo. Não sirva a gestantes, crianças pequenas, idosos ou imunossuprimidos.",k:"300 g já bastam para calibrar sal e tempo.",
+f:[["ICA, gravad lax","https://www.ica.se/recept/gravad-lax-2562/",1],["Amuse, com molho de mostarda","https://amuse-media.com/en/recipes/gravad-lax-recipe-dill-mustard-sauce",1],["Hørup, beterraba e aquavit","https://hoerup.dk/en/recipes/gravad-laks-cured-salmon-with-beetroot-and-aquavit"],["FDA Food Code","https://www.fda.gov/media/110822/download",1]],l:"The Nordic Cookbook: gravad lax."},
+{id:"cru",b:"peixe",n:"Peixe cru marinado em ácido",tr:"boquerones en vinagre, ceviche, tiradito",z:["depois","Fica para depois da ceia"],
+i:"O ácido deixa o peixe branco e firme em minutos ou horas, sem calor.",
+p:"O ácido muda a proteína como o calor faria, mas só isso. Ele não mata parasitas e não elimina as bactérias que o cozimento eliminaria.",
+q:["Peixe congelado antes, no prazo certo","Corte pequeno e uniforme","Frio o tempo todo"],e:["Preparar com horas de antecedência","Peixe sem procedência"],
+r:[["Boquerones, 800 g","250 ml de vinagre e 50 ml de água, 3 a 4 horas"],["Ceviche, 450 g","160 ml de limão, cubos de 1,3 cm, poucos minutos"]],
+t:[["Robalo ou namorado",1,"Boa textura. Congele antes."],["Olhete",1,"Lâminas finas, com molho na hora. Congele antes."],["Truta ou tilápia",1,"Água doce: congelamento sem exceção."],["Pupunha, manga verde ou cogumelo",3,"Ceviche vegetariano, sem a questão do parasita."]],
+v:[["Nórdica","Limão, endro, pepino e creme azedo."],["Com pimenta fermentada","Seu molho no lugar do ají."]],
+x:[["Textura de borracha","Tempo demais no ácido."],["Peixe mole no dia seguinte","Escorra depois da marinada."]],
+s:"Mesma regra de congelamento da cura: 7 dias a -20 °C. Por isso não cabe até 31/12. Olhete, cavalinha e sardinha somam o risco de histamina.",k:"Faça em janeiro, com o freezer medido por termômetro.",
+f:[["Condado de Peoria, regras para ceviche","https://www.pcchd.org/DocumentCenter/View/2438/Ceviche-HACCP-2022"],["AESAN, anisakis","https://www.aesan.gob.es/actualidad/campanyas-seguridad-alimentaria/anisakis"],["Bon Viveur, boquerones","https://bonviveur.com/es/recetas/boquerones-vinagre"]],l:"The Silver Spoon: alici marinate."},
+{id:"defumado",b:"peixe",n:"Peixe defumado a quente",tr:"varmrökt lax",z:["ok","Fazer em 30/12"],
+i:"Salga, secagem e fumaça com calor. Servido frio, em lascas ou patê.",
+p:"O sal tira água e a secagem cria uma película pegajosa, onde a fumaça gruda. O calor cozinha. A fumaça dá aroma, mas quase não conserva.",
+q:["Peixe gordo","Superfície seca e pegajosa antes da fumaça","Madeira de fruteira"],e:["Peixe magro","Madeira resinosa","Peça úmida"],
+r:[["Salmoura","50 g de sal em 500 ml de água, 8 horas, para 500 g"],["Secagem","2 a 3 horas na geladeira, sobre grade"],["Calor","cerca de 130 °C por 25 a 30 minutos"]],
+t:[["Truta, cavalinha ou anchova",3,"Clássicas. Menos tempo: comece a medir aos 10 minutos.",1],["Tainha",3,"Aberta, com pele."],["Olhete",2,"Postas de 3 cm. Seca mais rápido."],["Tilápia ou pescada",0,"Magras demais.",1],["Peixe já defumado",3,"Compre pronto e faça patê com creme azedo, limão e endro."]],
+v:[["Na panela","Lascas sobre papel-alumínio, grade, tampa e exaustor. Perfuma a casa toda."],["Fumaça líquida","Algumas gotas no molho do peixe assado em forno baixo. Atalho meu."]],
+x:[["Pouca fumaça","Faltou secar."],["Amargo","Fumaça branca e densa, ou madeira errada."]],
+s:"Para comer em seguida, 63 °C no centro. Para guardar, a orientação universitária é 71 °C por 30 minutos e sal suficiente, sempre abaixo de 3 °C.",k:"300 g de truta: 1 hora de salmoura, 2 de secagem, 15 minutos de fumaça.",
+f:[["Nordic Kitchen Stories","https://www.nordickitchenstories.co.uk/2020/06/12/barbecued-hot-smoked-salmon-recipe/"],["Oregon State, PNW 238","https://agsci.oregonstate.edu/sites/agscid7/files/snic/smoking-fish-at-home-safely.pdf"]],l:"The Nordic Cookbook: varmrökt fisk."},
+
+{id:"pithivier",b:"veg",n:"Recheio seco dentro de massa folhada",tr:"pithivier, Wellington, tourte",z:["ok","Recheio em 29 ou 30/12, forno em 31"],
+i:"Um recheio intenso e bem reduzido, fechado em dois discos de massa.",
+p:"A massa sobe com o vapor da própria água. Se o recheio soltar mais água, o fundo cozinha em vez de assar. Por isso o recheio entra seco e frio.",
+q:["Sabor forte depois de perder água","Pedaços com mordida","Uma liga: creme reduzido, noz ou farinha de rosca"],e:["Recheio morno","Tomate ou abobrinha crus"],
+r:[["Massa","900 g, discos de 27 e 29 cm"],["Cogumelos","650 g"],["Cebola pequena","400 g, bem dourada"],["Caldo de legumes","300 ml, reduzido a um terço"],["Creme azedo","200 g"],["Forno","200 °C por 35 minutos"]],
+t:[["Eryngii e shimeji",3,"Doure em levas, até a panela secar."],["Abóbora assada com nozes",3,"Asse em pedaços e deixe secar."],["Berinjela assada",2,"Escorra depois de assar. A comum está cara."],["Creme de castanha-de-caju",1,"Versão vegana, com um pouco de missô e panko."],["Massa filo com azeite",2,"5 a 6 folhas por lado."]],
+v:[["Norte-africana","Cominho, páprica, amêndoa e limão em conserva no lugar do estragão."],["Nórdica","Mostarda em grão e cebola muito tostada."],["Individuais","Discos de 12 cm, 20 a 25 minutos."]],
+x:[["Fundo pálido","Asse na grade de baixo, sobre assadeira já quente."],["Recheio vazando","2 cm de borda livre e um furo no centro."]],
+s:"Confira no rótulo se a massa não leva banha.",k:"Um de 12 cm com um quarto do recheio. Corte frio e olhe o fundo.",
+f:[["Ottolenghi, The Guardian","https://www.theguardian.com/lifeandstyle/2009/dec/12/mushroom-tarragon-pithivier-recipe",1],["Serious Eats, Wellington vegano","https://www.seriouseats.com/vegetables-wellington-the-ultimate-plant-based-vegan-holiday-roast-recipe"],["Great British Chefs, versão vegana","https://www.greatbritishchefs.com/recipes/vegan-mushroom-chestnut-pithivier-recipe"]],l:"The Silver Spoon: tortas salgadas."},
+{id:"filo",b:"veg",n:"Massa filo em camadas com azeite",tr:"spanakopita (Grécia), börek (Turquia), bastilla (Marrocos)",z:["ok","Montar em 30/12, assar em 31"],
+i:"Folhas finas pinceladas com azeite, com verdura espremida e queijo no meio.",
+p:"Cada folha doura no próprio azeite e se separa da vizinha. Manteiga tem de 16 a 18% de água. O azeite não tem, e por isso a torta fica crocante por mais tempo.",
+q:["Verdura muito bem espremida","Azeite em toda a folha","Recheio salgado e com erva"],e:["Filo exposta ao ar","Recheio úmido"],
+r:[["Forma de 25 x 38 cm","12 folhas, 6 embaixo e 6 em cima"],["Verdura","1 kg crua, ou 450 g congelada, espremida"],["Queijo tipo feta","280 a 340 g"],["Ovos","2"],["Forno","180 °C por cerca de 40 minutos"]],
+t:[["Couve, acelga ou folha de beterraba",3,"Pique fino e refogue até secar."],["Abóbora com amêndoa e canela",2,"Perfil de bastilla. Seque bem."],["Tofu firme com missô e limão",2,"250 a 300 g no lugar do queijo."],["Ricota",1,"Escorra por 1 hora e salgue. Pode ter coalho animal."],["Massa de pastel fina",1,"3 a 4 camadas. Fica mais pesada."]],
+v:[["Triângulos","20 a 25 minutos. Come-se em pé, com cerveja."],["Enrolada","Rolos sanfonados na forma, mais crocantes."]],
+x:[["Base molhada","Verdura mal espremida."],["Folha quebrando","Descongele na geladeira e cubra com pano úmido."]],
+s:"Leva ovo e queijo: 71 °C no centro e no máximo 2 horas na mesa.",k:"Forma de 20 cm, 4 folhas de cada lado.",
+f:[["OliveTomato, spanakopita","https://www.olivetomato.com/greek-spinach-and-feta-pie-spanakopita/"],["Felicity Cloake, börek","https://www.theguardian.com/food/2025/mar/19/how-to-make-the-perfect-spinach-and-cheese-borek-recipe-felicity-cloake"]],l:"Vefa's Kitchen: pites. The North African Cookbook: bastilla."},
+{id:"torta",b:"veg",n:"Creme de ovos e queijo em massa pré-assada",tr:"Västerbottensostpaj (Suécia), quiche",z:["ok","Fazer em 30/12"],
+i:"Torta de queijo curado que se come fria ou em temperatura ambiente.",
+p:"O ovo firma o creme numa rede. Mais creme deixa macio, mais queijo deixa firme. Calor demais aperta a rede e solta água.",
+q:["Queijo curado de sabor forte","Massa já assada antes do recheio"],e:["Forno quente demais","Cortar ainda quente"],
+r:[["Forma de 24 cm","300 g de queijo, 3 ovos, 200 ml de creme"],["Massa","125 g de manteiga, 300 ml de farinha, 1 colher de sopa de água"],["Regra","1 ovo para 65 a 90 ml de creme e 75 a 100 g de queijo"]],
+t:[["Cheddar forte",3,"Escolha com coagulante não animal.",1],["Leite no lugar de parte do creme",2,"Até um terço do líquido.",1],["Cebola bem tostada",3,"Camada seca no fundo."],["Tofu macio com amido",1,"400 g e 2 colheres de sopa de amido. Estimativa."],["Parmesão ou canastra",0,"Em geral levam coalho animal. Não servem para vegetariano estrito."]],
+v:[["Mediterrânea","Azeitona preta, tomilho e limão em conserva."],["Forminhas","10 cm. Esfriam rápido e servem em pé."]],
+x:[["Água no fundo","Passou do ponto. Tire com o centro ainda tremendo."],["Massa crua","Asse a base antes e pincele com ovo."]],
+s:"71 °C no centro. Tire da geladeira 30 minutos antes.",k:"Metade, em forma de 18 cm. Corte no dia seguinte.",
+f:[["Västerbottensost, receita oficial","https://vasterbottensost.com/recept/vasterbottensostpaj/"],["ICA, versão com leite","https://www.ica.se/recept/klassisk-vasterbottenpaj-725368/"],["Vogue Scandinavia, troca por cheddar","https://www.voguescandinavia.com/articles/elsa-hosk-vasterbotten-pie",1]],l:"The Nordic Cookbook: tortas de queijo."},
+{id:"recheados",b:"veg",n:"Legume recheado com arroz cru e azeite",tr:"yemista (Grécia), dolma",z:["ok","Fazer em 30/12"],
+i:"O arroz cozinha dentro do legume, absorvendo o que ele solta. Feito para comer em temperatura ambiente.",
+p:"O arroz cru suga a água e o sabor do legume. O azeite, em boa quantidade, leva calor e evita que resseque. O prato melhora de um dia para o outro.",
+q:["Legume que solte água, ou recheio bem úmido","Arroz de grão curto","Espaço para o arroz crescer"],e:["Encher até a borda","Economizar no azeite"],
+r:[["Arroz cru","130 a 160 g para cerca de 10 legumes grandes"],["Azeite","cerca de 360 ml, dentro e por cima"],["Recheio","até três quartos do legume"],["Forno","200 °C por 20 minutos, depois 160 a 170 °C por 1 h 30"]],
+t:[["Abobrinha",3,"Cozinha mais rápido que tomate."],["Chuchu",2,"Cozinhe até ficar macio antes e deixe o recheio mais úmido. Está barato."],["Folha de couve ou repolho",3,"Rolinhos na panela, com peso e rodelas de limão, 30 a 40 minutos."],["Carne por nozes e passas",3,"Dá corpo ao recheio."]],
+v:[["Norte-africana","Cominho, canela, passas e limão em conserva."],["Sem tomate","Limão e um pouco de pimenta fermentada dão a acidez."]],
+x:[["Arroz duro","Recheio seco. Ele deve entrar com caldo."],["Legume rachado","Cheio demais."]],
+s:"Arroz cozido: leve à geladeira em porções rasas, em até 2 horas. Tire só 30 minutos antes de servir.",k:"Duas abobrinhas e dois chuchus. Prove no dia seguinte.",
+f:[["OliveTomato, gemista","https://www.olivetomato.com/a-nutritionists-favorite-mediterranean-summer-dish-greek-stuffed-tomatoes-gemista/"],["Argiro Barbarigou","https://www.argiro.gr/en/recipe/stuffed-vegetables/"],["Felicity Cloake, rolinhos de repolho","https://www.theguardian.com/food/2024/jan/05/how-to-make-the-perfect-greek-stuffed-cabbage-rolls-or-lahanodolmades-recipe"]],l:"Vefa's Kitchen: yemista e dolmades."},
+{id:"crosta",b:"veg",n:"Arroz moldado com crosta dourada",tr:"tahchin (Irã), maqluba (Levante)",z:["ok","Montar em 30/12, assar em 31"],
+i:"Arroz com iogurte e gema, assado até criar casca e virado no prato.",
+p:"O arroz meio cozido ainda tem amido para grudar. Iogurte, ovo e gordura fritam contra a forma e viram crosta.",
+q:["Arroz escorrido ainda firme","Forma antiaderente bem untada","Descanso antes de virar"],e:["Arroz já cozido demais","Virar quente do forno"],
+r:[["Arroz basmati cru","360 g"],["Iogurte","250 g"],["Óleo","125 ml"],["Gemas","3"],["Forno","200 °C por 60 a 80 minutos, coberto"],["Descanso","10 minutos"]],
+t:[["Cúrcuma e páprica por açafrão",1,"Dá cor, com outro perfume."],["Romã fresca por zereshk",3,"Só na hora de servir. Está barata."],["Cogumelo ou abóbora no meio",3,"Doure antes para não soltar água."],["Iogurte vegetal com amido",1,"Vegano. Crosta mais frágil. Estimativa."]],
+v:[["Maqluba","Camadas de legumes e arroz na panela, com caldo, 40 minutos."],["Norte-africana","Cominho, canela, cebola tostada e amêndoa."]],
+x:[["Gruda na forma","Mais gordura e 10 minutos de descanso."],["Crosta pálida","Faltou tempo. Olhe a base em forma de vidro."]],
+s:"Arroz e ovo: no máximo 2 horas fora da geladeira, ou 1 hora acima de 32 °C. Reaquecer não destrói a toxina do arroz mal resfriado.",k:"Metade, em forma de 18 cm. O que importa testar é o desenforme.",
+f:[["RecipeTin Eats, tachin","https://www.recipetineats.com/persian-saffron-rice-tachin/"],["The Caspian Chef","https://thecaspianchef.com/2019/08/tahchin-savory-rice-cake/"],["Karoon, maqluba vegetariana","https://karoon.se/en/recipes/vegetarian-maqluba"]],l:"In Bibi's Kitchen: arrozes de festa."},
+{id:"terrina",b:"veg",n:"Terrina de legumes sem gelatina",tr:"terrine, nut roast",z:["ok","Fazer em 30/12"],
+i:"Legumes prensados a frio, ou massa de castanhas e leguminosa assada, cortados em fatias.",
+p:"Sem gelatina, há dois jeitos de a fatia ficar em pé: peso e frio, ou ovo com farinha de rosca. Nos dois, água é o problema.",
+q:["Legume comprido e macio, para prensar","Leguminosa seca, para assar"],e:["Fatia fina","Legume mal escorrido"],
+r:[["Prensada","1 kg de alho-poró, 150 g de queijo tipo feta, 2 horas com peso"],["Assada","1 ovo para cada 100 g de farinha de rosca, com 250 g de castanhas"],["Fatia","3 cm, faca serrilhada"]],
+t:[["Abobrinha e pimentão assados",2,"No lugar do alho-poró, que está caro. Escorra cada camada."],["Feijão de lata seco no forno",3,"175 °C até firmar.",1],["Nozes e caju",3,"No lugar de avelã e castanha portuguesa."],["Linhaça hidratada por ovo",1,"Vegano, mais frágil. Estimativa."]],
+v:[["Forrada com couve","Folhas branqueadas por fora."],["Norte-africana","Cominho, páprica e limão em conserva, com molho de iogurte."]],
+x:[["Esfarela","Corte só depois de fria."],["Poça no prato","Seque mais o recheio."]],
+s:"A versão com ovo precisa chegar a 71 °C.",k:"Uma forminha de cada. Veja qual fica em pé.",
+f:[["Hugh Fearnley-Whittingstall","https://www.theguardian.com/lifeandstyle/2009/oct/10/vegetable-fish-cheese-terrines-hugh-fearnley-whittingstall"],["Felicity Cloake, nut roast","https://www.theguardian.com/food/2022/dec/07/how-to-make-nut-roast-recipe-felicity-cloake-masterclass"]],l:"The Silver Spoon: sformati."},
+{id:"cogescabeche",b:"veg",n:"Cogumelo ou tofu em escabeche",tr:"escabeche de champiñones",z:["ok","Fazer em 29 ou 30/12"],
+i:"O par vegetariano do peixe marinado. Pode ir à mesa ao lado dele, em travessa própria.",
+p:"O cogumelo perde a própria água na frigideira e depois absorve o líquido ácido como esponja. O tofu precisa de crosta para segurar o tempero.",
+q:["Superfície bem dourada","Cebola doce para equilibrar"],e:["Cogumelo pálido e aguado","Vinagre sem reduzir"],
+r:[["Cogumelo","500 g"],["Azeite","100 ml"],["Vinagre de vinho branco","60 ml"],["Base","1 cebola, 1 cenoura, 3 a 4 dentes de alho, louro, páprica"]],
+t:[["Eryngii",3,"Rodelas grossas, como vieira."],["Tofu firme",2,"Prense por 30 minutos e doure todos os lados."],["Palmito pupunha",2,"Sele rápido."],["Berinjela para conserva",2,"Está barata, ao contrário da comum."]],
+v:[["Norte-africana","Cominho, coentro em grão e limão em conserva."],["Sobre lentilha","Vira prato principal com proteína."]],
+x:[["Aguado","Doure em levas."],["Ácido demais","Reduza o vinagre com a cebola."]],
+s:"Há receita que fala em 2 a 3 semanas sob azeite. Com alho em óleo, fique em 4 dias de geladeira.",k:"250 g, 25 minutos. Prove no dia seguinte.",
+f:[["El Comidista, versão rápida","https://elpais.com/gastronomia/el-comidista/2023-11-14/champinones-al-aroma-de-escabeche.html"],["El invitado de invierno, versão longa","https://invitadoinvierno.com/escabeche-de-champinones/"],["Penn State, óleos infundidos","https://extension.psu.edu/how-to-safely-make-infused-oils"]],l:"The Silver Spoon: funghi sott'olio."},
+{id:"inteiro",b:"veg",n:"Legume inteiro assado com molho forte",tr:"couve-flor assada inteira",z:["ok","Branquear em 30/12, assar em 31"],
+i:"A peça inteira vai à mesa, muito dourada, com molho frio.",
+p:"Por fora queima antes de o centro amaciar. Ferver antes resolve o miolo. Depois, forno baixo, gordura e tempo concentram o doce.",
+q:["Peça densa","Gordura para regar","Molho ácido e frio"],e:["Forno alto do começo ao fim"],
+r:[["1 couve-flor grande","6 minutos em água salgada, 10 escorrendo"],["Gordura","70 g de manteiga e 3 colheres de sopa de azeite"],["Forno","170 °C por 1 h 30 a 2 h, regando 5 a 6 vezes"],["Molho","150 g de creme azedo e 1 colher de sopa de limão"]],
+t:[["Abóbora seca em gomos",3,"Sem ferver, forno mais alto. A couve-flor está cerca de 50% mais cara."],["Repolho em gomos",2,"Cubra na primeira metade."],["Azeite por manteiga",3,"Mesma quantidade.",1],["Iogurte com tahine",3,"No lugar do creme azedo."]],
+v:[["Com sua pimenta fermentada","Reduza com extrato de tomate e alho, no lugar da harissa."],["Com lentilha","A peça assada sobre leguminosa vira principal."]],
+x:[["Talo cru","Faltou ferver."],["Seco","Regue mais vezes."]],
+s:"",k:"Meia peça. Prove morna e 2 horas depois.",
+f:[["Ottolenghi, couve-flor inteira","https://www.theguardian.com/lifeandstyle/2015/feb/20/cauliflower-recipes-yotam-ottolenghi"],["Ottolenghi, manteiga de pimenta","https://www.irishexaminer.com/recipes/recipe-4124.html"]],l:"Noma Guide to Building Flavour: gorduras e pimentas."},
+
+{id:"mouz",b:"grao",n:"Lentilha, grão e cebola muito tostada",tr:"fakes moutzentra (Chipre), mujaddara, mejadra",z:["ok","Fazer em 30/12, cebola por último"],
+i:"Sua receita recorrente, vista como estrutura: leguminosa, grão e cebola no óleo dela.",
+p:"A cebola escura dá o sabor, e o óleo em que ela fritou é o tempero. O amido absorve esse óleo enquanto está quente. Por isso o prato fica bom frio.",
+q:["Lentilha que segura a forma","Cebola em quantidade","Óleo da fritura de volta ao prato"],e:["Lentilha vermelha","Fritar toda a cebola de uma vez"],
+r:[["Lentilha e grão","de 1 para 1 até 3 para 1, em peso"],["Cebola","de 300 g a 1 kg por 500 g de secos"],["Lentilha","12 a 15 minutos antes de juntar o arroz"]],
+t:[["Trigo grosso por arroz",3,"Mesmo tempo, mais mordida.",1],["Feijão-fradinho",2,"25 a 45 minutos, sem demolho. Cozinhe separado."],["Lentilha pardina",3,"Menos tempo: prove aos 7 minutos."],["Arroz integral",1,"Cozinhe separado."]],
+v:[["Mejadra","Cominho e coentro em grão, canela, pimenta-da-jamaica."],["Koshari","Com macarrão curto e molho de tomate com vinagre à parte."],["Norte-africana","Páprica, pimenta fermentada e limão em conserva."]],
+x:[["Pastoso","Lentilha cozida demais antes do arroz."],["Amargo","Cebola queimada, não tostada. Tire um pouco antes."]],
+s:"Espalhe em assadeira e resfrie: até 21 °C em 2 horas e até 5 °C em mais 4.",k:"125 g de lentilha. Prove no dia seguinte, antes de fechar o tempero.",
+f:[["Ottolenghi, mejadra","https://www.theguardian.com/lifeandstyle/2010/oct/09/mejadra-recipe-yotam-ottolenghi"],["Maureen Abood, mujadara","https://maureenabood.com/lebanese-mujadara/"],["FDA, resfriamento","https://www.fda.gov/media/181882/download"]],l:"Vefa's Kitchen, p. 251."},
+{id:"morna",b:"grao",n:"Leguminosa temperada ainda morna",tr:"piyaz (Turquia), loubia fria, salada de lentilha",z:["ok","Fazer em 30/12"],
+i:"O grão é temperado logo depois de escorrer e absorve o molho enquanto esfria.",
+p:"Quente, o grão puxa líquido para dentro. Frio, o molho escorre. O frio reduz aroma e doce, mas quase não muda sal e ácido. Se parecer apagado gelado, junte erva e limão antes de pôr mais sal.",
+q:["Grão inteiro e macio","Molho pronto antes de escorrer"],e:["Temperar frio","Erva fresca na véspera"],
+r:[["Por 1 kg cozido","150 a 200 ml de azeite, 100 a 150 ml de limão ou vinagre"],["Cebola roxa","150 a 200 g, curtida 20 minutos em limão e sal"],["Ervas","80 a 120 g, só depois de frio"]],
+t:[["Feijão-fradinho seco",3,"Dispensa demolho.",1],["Feijão-de-corda fresco",3,"Menos tempo e molho mais ácido."],["Feijão-branco de lata",3,"Sem demolho. Enxágue e aqueça antes de temperar."],["Grão-de-bico seco",0,"Pede demolho. Use de lata."]],
+v:[["Piyaz de Antália","Tahine, limão e alho no molho."],["Loubia fria","Cominho, páprica e tomate reduzido, na linha da sua favorita."],["Nórdica","Vinagre, endro, mostarda e pepino."]],
+x:[["Molho no fundo","Temperou frio."],["Aguada","Legume úmido só na hora."]],
+s:"Mesmo cuidado de resfriamento do arroz.",k:"150 g de lentilha: metade temperada morna, metade fria. Compare.",
+f:[["Serious Eats, salada de lentilha","https://www.seriouseats.com/lentil-avocado-salad-12023940"],["Ozlem Warren, piyaz","https://ozlemsturkishtable.com/2010/07/fasulye-piyazi-turkish-bean-salad-with-vegetables/"],["Green e Frankmann, frio e sabor","https://academic.oup.com/chemse/article-abstract/12/4/609/340752"]],l:"The North African Cookbook: loubia."},
+{id:"erva",b:"grao",n:"Salada em que a erva é a base",tr:"tabule (Líbano)",z:["ok","Cortar em 30/12, montar em 31"],
+i:"Muita salsinha e pouco grão, com limão e azeite.",
+p:"A erva dá volume e frescor. O grão só absorve o molho. Faca afiada evita esmagar a folha, que escurece e amarga.",
+q:["Erva muito seca","Grão bem escorrido"],e:["Processador","Montar na véspera"],
+r:[["Para 4","175 g de salsinha, 45 g de hortelã, 30 g de trigo fino"],["Líquido","400 g de tomate, suco de 1½ limão, 80 ml de azeite"]],
+t:[["Pepino e romã por tomate",2,"Tomate está muito caro. Salgue o pepino antes."],["Cevada por trigo",3,"30 a 35 minutos em água.",1],["Quinoa",1,"Escorra bem e use mais limão."],["Cuscuz marroquino",0,"Vira papa."]],
+v:[["Com cevada e queijo","Za'atar, castanha-de-caju e queijo marinado."],["Norte-africana","Cominho, azeitona e limão em conserva."]],
+x:[["Escura e amarga","Erva triturada."],["Aguada","Drene o tomate ou o pepino."]],
+s:"",k:"Meia receita. Prove aos 20 minutos e depois de 3 horas.",
+f:[["Felicity Cloake, tabbouleh","https://www.theguardian.com/lifeandstyle/wordofmouth/2013/jul/17/how-to-make-perfect-tabbouleh"],["Anissa Helou","https://www.davidlebovitz.com/tabbouleh-recipe-anissa-helou/"],["Ottolenghi, com cevada","https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe"]],l:"The North African Cookbook: saladas de grão."},
+{id:"citrica",b:"grao",n:"Fruta cítrica com azeitona e especiaria",tr:"salada marroquina de laranja",z:["ok","Montar em 31/12"],
+i:"A fruta traz suco, doce e ácido. A azeitona traz o sal.",
+p:"O suco da laranja já é metade do molho. Falta gordura, sal e um toque de especiaria.",
+q:["Laranja sem nenhuma parte branca","Azeitona saborosa"],e:["Montar mais de 30 minutos antes"],
+r:[["Para 6","4 laranjas, 1 punhado de azeitonas, suco de 1 limão"],["Molho","3 colheres de sopa de azeite, cominho e páprica"]],
+t:[["Laranja e melão gália",2,"Mantenha metade de cítrico."],["Laranja e toranja",3,"1 toranja para 4 laranjas.",1],["Tangerina",1,"Mais limão no molho."],["Cebolinha por cebola roxa",3,"Mais suave e mais barata."]],
+v:[["Limão em conserva e hortelã","A conserva substitui sal e limão."],["Romã e nozes","As duas estão baratas."],["Grega","Orégano e azeitona Kalamata."]],
+x:[["Amarga","Sobrou parte branca."],["Alagada","Escorra o suco e sirva à parte."]],
+s:"",k:"Duas laranjas, dois molhos: cominho em um, canela no outro.",
+f:[["Claudia Roden, com alho","https://www.wildwoodgroves.com/salade-doranges-aux-olives-orange-salad-with-olives/",1],["Claudia Roden, Arabesque","https://www.epicurious.com/recipes/food/views/orange-olive-and-onion-salad-372964"],["Joan Nathan, com toranja","https://www.epicurious.com/recipes/food/views/salade-d-oranges-et-d-olives-noires-373953"]],l:"The North African Cookbook: saladas de laranja."},
+{id:"prensada",b:"grao",n:"Salada crua salgada e prensada",tr:"pressgurka, coleslaw prensado",z:["ok","Fazer em 30/12"],
+i:"Sal e peso tiram a água antes do tempero. A salada chega firme ao dia seguinte.",
+p:"O sal puxa a água livre. Com menos água, o legume absorve o molho em vez de diluí-lo.",
+q:["Fatias de 1 a 2 mm","Tempo de sal e peso"],e:["Temperar sem escorrer"],
+r:[["Por 1 kg","10 a 15 g de sal, 1 a 2 kg de peso, 30 a 60 minutos"],["Molho com vinagre de 4%","80 a 120 ml, com 40 a 60 g de açúcar"]],
+t:[["Chuchu",2,"Sem miolo, 45 a 60 minutos de sal."],["Repolho",3,"Até 2 horas de sal."],["Rabanete ou nabo",2,"20 a 30 minutos."],["Abobrinha",1,"No máximo 20 minutos."]],
+v:[["Mediterrânea","Limão, azeite, hortelã e azeitona no lugar de açúcar e vinagre."],["Com pimenta fermentada","Um pouco da salmoura no lugar do vinagre, com gengibre."]],
+x:[["Salgada demais","Enxágue rápido e não salgue o molho."]],
+s:"",k:"Dois pepinos, um com sal e um sem. Compare após 12 horas.",
+f:[["Serious Eats, pepino","https://www.seriouseats.com/cucumber-trick-12012077"],["196 flavors, pressgurka","https://www.196flavors.com/sweden-pressgurka/"]],l:"The Nordic Cookbook: pressgurka."},
+{id:"grecque",b:"grao",n:"Legume cozido e marinado no próprio caldo",tr:"à la grecque (França), khizzou mchermel e zaalouk (Marrocos)",z:["ok","Fazer em 29 ou 30/12"],
+i:"Legumes cozidos com azeite, ácido e especiaria inteira, frios no caldo reduzido.",
+p:"O cozimento abre o legume, e ele absorve o caldo enquanto esfria. É o equivalente vegetal do peixe em caldo ácido.",
+q:["Legume firme","Caldo reduzido quase a xarope"],e:["Cozinhar até amolecer"],
+r:[["Para 450 g","60 ml de vinho branco, 60 ml de água, 2 colheres de sopa de azeite"],["Tempero","1 colher de chá de coentro em grão, 1 de limão"],["Tempo","cerca de 12 minutos"]],
+t:[["Cenoura",3,"Com chermoula. Limão só depois de fria.",1],["Chuchu",2,"8 a 10 minutos e mais especiaria."],["Funcho ou couve-flor",3,"Cozinhe por levas."],["Pimentão assado",3,"Em tiras, com alho e vinagre."]],
+v:[["Marroquina","Cominho, páprica e limão em conserva."],["Nórdica","Mostarda em grão, endro e vinagre."]],
+x:[["Mole","Tire com mordida: ainda amolece no caldo."],["Ralo","Retire o legume e reduza o caldo."]],
+s:"Geladeira por até 3 dias. Não é conserva de armário.",k:"400 g de cenoura e 200 g de chuchu.",
+f:[["Los Angeles Times, à la grecque","https://www.latimes.com/archives/la-xpm-2008-jan-02-fo-grecque2-story.html"],["Taste of Maroc, cenoura","https://tasteofmaroc.com/moroccan-carrot-salad-with-chermoula/"]],l:"The North African Cookbook: saladas cozidas."},
+{id:"raiz",b:"grao",n:"Batata ou beterraba com molho ácido",tr:"potatissallad (Suécia), rosolli (Finlândia)",z:["ok","Fazer em 30/12"],
+i:"Raiz temperada quente com vinagrete e finalizada fria com creme.",
+p:"Batata quente absorve o vinagrete. O creme entra depois, frio, só para envolver.",
+q:["Batata firme, cozida com casca","Um elemento ácido e crocante"],e:["Batata farinhenta misturada com força"],
+r:[["Por 1 kg","60 a 90 ml de azeite e 25 a 35 ml de vinagre, na batata quente"],["Creme","150 a 250 g de creme azedo ou maionese, frio"]],
+t:[["Beterraba e cenoura",3,"Cubos iguais, cozidos separados."],["Só azeite e limão",3,"Mais leve para o calor."],["Alcaparra ou pepino por arenque",3,"Mantém vegetariano."]],
+v:[["Rosolli","Batata, cenoura, beterraba e pepino, com creme rosado à parte."],["Mediterrânea","Azeitona, orégano e cebolinha."]],
+x:[["Sem gosto","Temperou fria."]],
+s:"Use maionese industrializada. Sirva em porções pequenas, sobre gelo.",k:"400 g: metade temperada quente, metade fria.",
+f:[["Felicity Cloake, salada de batata","https://www.theguardian.com/lifeandstyle/wordofmouth/2012/apr/19/how-to-make-perfect-potato-salad"],["finland.fi, rosolli","https://finland.fi/christmas/christmas-cookbook/"]],l:"The Nordic Cookbook: saladas de raiz."},
+{id:"pao",b:"grao",n:"Pão seco hidratado pelo molho",tr:"fattoush, dakos (Creta), panzanella",z:["ok","Torrar em 30/12, montar em 31"],
+i:"O pão velho absorve o suco da salada sem desmanchar.",
+p:"O pão seco tem estrutura para receber líquido. O fresco vira papa. O tempo decide entre crocante e macio.",
+q:["Pão bem seco","Legume suculento"],e:["Pão fresco","Montar horas antes"],
+r:[["Panzanella","200 g de pão, 8 tomates, 4 colheres de sopa de vinagre"],["Torra","200 °C por cerca de 15 minutos"]],
+t:[["Pepino por parte do tomate",2,"Compense com azeitona e sumagre."],["Pão de centeio",1,"Metade do vinagre."],["Torrada dura integral",3,"Faz o papel do biscoito de Creta."]],
+v:[["Dakos","Montado um a um: resolve a noite quente."],["Fattoush","Pão no último minuto, com sumagre."]],
+x:[["Papa","Montada cedo demais."]],
+s:"",k:"Duas tigelas: pão úmido com descanso, e crocante na hora.",
+f:[["Felicity Cloake, fattoush","https://www.theguardian.com/lifeandstyle/2016/jul/21/how-to-make-the-perfect-fattoush"],["Felicity Cloake, panzanella","https://www.theguardian.com/lifeandstyle/wordofmouth/2013/aug/15/how-make-perfect-panzanella-recipe"],["My Greek Dish, dakos","https://www.mygreekdish.com/recipe/ntakos-rusks-with-tomatoes-and-feta-cheese/"]],l:"Vefa's Kitchen: dakos."},
+
+{id:"emulsao",b:"molho",n:"Emulsão de mostarda sem ovo",tr:"hovmästarsås (Suécia)",z:["ok","Fazer em 29/12"],
+i:"Óleo em fio batido na mostarda. Cremoso, sem ovo e sem leite.",
+p:"Só a mostarda segura o óleo. Por isso ele precisa entrar devagar no começo.",
+q:["Mostarda cremosa","Óleo neutro"],e:["Azeite forte batido"],
+r:[["Para 200 ml de óleo","3 colheres de sopa de mostarda, 1 de açúcar, 1 de vinagre"],["Endro","1 maço pequeno"]],
+t:[["Estragão por endro",3,"Metade da quantidade. Está barato."],["Dijon com mel",2,"No lugar da mostarda doce sueca."],["Tahine",2,"Em parte do óleo, com um pouco de água."]],
+v:[["Com tangerina em conserva","Casca picada no lugar do sal."],["Norte-africana","Cominho, páprica e limão em conserva, para legume assado."]],
+x:[["Talhou","Recomece com 1 colher de mostarda e junte o molho aos poucos."]],
+s:"Sem alho cru, dura de 5 a 6 dias na geladeira, segundo a ICA.",k:"100 ml de óleo, 10 minutos.",
+f:[["ICA","https://www.ica.se/recept/hovmastarsas-4382/",1],["Tommy Myllymäki, Köket","https://www.koket.se/klassisk-hovmastarsas-tommy-myllymakis-recept"]],l:"The Nordic Cookbook: molhos de mostarda."},
+{id:"iogurte",b:"molho",n:"Iogurte com pepino espremido",tr:"tzatziki, cacık, tarator",z:["ok","Base em 30/12, alho em 31"],
+i:"Iogurte escorrido e pepino sem água. Grosso vira molho, diluído vira sopa fria.",
+p:"O pepino solta água e desfaz o iogurte. Salgar e espremer antes resolve.",
+q:["Iogurte integral","Pepino bem espremido"],e:["Alho cru na véspera, que amarga"],
+r:[["Iogurte","500 g, escorrido"],["Pepino","250 a 300 g, com 1% de sal"],["Azeite","30 a 45 ml"]],
+t:[["Chuchu ralado",1,"Mais erva e raspas de limão."],["Melão gália firme",2,"No mesmo dia."],["Hortelã seca por endro",3,"10 minutos para hidratar."]],
+v:[["Sopa fria em copinho","200 ml de água gelada."],["Tarator","50 g de nozes moídas."],["Para peixe","Endro, raiz-forte e raspas de limão, sem alho."]],
+x:[["Poça de soro","Esprema mais o pepino."]],
+s:"Tigela sobre gelo, em porções pequenas.",k:"200 g de iogurte.",
+f:[["Vidar Bergum, cacık","https://vidarbergum.com/recipe/cacik-turkish-tzatziki/"],["Diane Kochilas, tzatziki","https://www.dianekochilas.com/tzatziki-with-a-twist/"]],l:"Vefa's Kitchen: tzatziki."},
+{id:"skordalia",b:"molho",n:"Pasta de alho com batata ou pão",tr:"skordalia (Grécia)",z:["ok","Fazer em 31/12"],
+i:"Purê frio de alho, azeite e vinagre. Vai com peixe e com beterraba.",
+p:"O amido absorve o azeite. Trabalhar demais solta esse amido e vira cola.",
+q:["Batata passada quente no espremedor","Mão leve"],e:["Processador com batata"],
+r:[["Batata","500 g"],["Azeite","150 ml"],["Alho","4 a 6 dentes"],["Vinagre","2 colheres de sopa"]],
+t:[["Pão duro",3,"150 g no lugar da batata."],["Nozes ou amêndoas",3,"Um terço a menos de azeite."],["Mandioca",1,"Mexa o mínimo."]],
+v:[["Com limão em conserva","No lugar do vinagre, com menos sal."]],
+x:[["Elástica","Não tem conserto. Use espremedor."]],
+s:"Alho cru em azeite: só geladeira, até 4 dias.",k:"Um quarto da receita.",
+f:[["Diane Kochilas","https://www.dianekochilas.com/skordalia-the-greek-garlic-dip/"],["Thymelia, duas versões","https://thymelia.com/recipes/skordalia/"]],l:"Vefa's Kitchen: skordalia."},
+{id:"noz",b:"molho",n:"Pasta de nozes com ácido",tr:"muhammara (Síria), tarator de nozes (Turquia)",z:["ok","Fazer em 29 ou 30/12"],
+i:"Nozes, pão, alho e um ácido concentrado. Não leva leite e aguenta o calor.",
+p:"A noz moída solta óleo e o pão segura a água. Não é emulsão, então não talha.",
+q:["Noz fresca e tostada","Ácido forte em pouco volume"],e:["Noz rançosa","Pasta lisa demais"],
+r:[["Tarator","150 g de nozes, 30 g de pão, 2 a 3 colheres de sopa de vinagre, 6 a 10 de água"],["Muhammara","100 g de nozes, 100 g de farinha de rosca, pimentão assado, melado de romã"]],
+t:[["Cenoura ou abóbora por pimentão",2,"Mais ácido e páprica defumada."],["Suco de romã reduzido",2,"300 ml até cerca de 60 ml, com limão."],["Amêndoa ou caju",2,"Um terço a menos de pão."]],
+v:[["Com pimenta fermentada","1 colher de chá por 100 g de nozes."],["Fina","Mais água, para regar legume."]],
+x:[["Amarga","Escalde e tire a pele da noz."]],
+s:"Com alho cru, até 4 dias de geladeira.",k:"100 g de nozes. Prove no segundo dia.",
+f:[["Anissa Helou, muhammara","https://anissas.com/muhammara-a-spicy-walnut-dip/"],["Moro, tarator","https://ifthatsdinnerivehadit.com/tarator/"]],l:"In Bibi's Kitchen: pastas de castanha."},
+{id:"verde",b:"molho",n:"Molho verde de erva em azeite",tr:"chermoula, zhoug (Iêmen), salsa verde",z:["ok","Fazer em 30/12, ácido em 31"],
+i:"Erva crua, alho, azeite e um pouco de ácido, usados como molho de mesa.",
+p:"O azeite carrega o aroma e protege a cor. O ácido escurece a erva com o tempo, então entra no fim.",
+q:["Erva seca","Corte à faca antes do pilão"],e:["Bater até esquentar"],
+r:[["Erva","100 g de folhas"],["Azeite","60 a 125 ml"],["Ácido","1 a 3 colheres de sopa, na hora"]],
+t:[["Salsinha e hortelã por coentro",2,"Com coentro em grão tostado."],["Alcaparra por anchova",3,"Salsa verde vegetariana."],["Malagueta ou sua pimenta fermentada",3,"Dedo-de-moça está três vezes o preço esperado."]],
+v:[["Zhoug","Cardamomo, coentro em grão e bastante pimenta."],["Nórdica","Endro, alcaparra e mostarda, para peixe frio."]],
+x:[["Marrom","Ácido cedo ou processador quente."]],
+s:"Alho cru em azeite: geladeira e até 4 dias, ou congele em cubos.",k:"25 g de erva, com e sem alho.",
+f:[["Taste of Maroc, chermoula","https://tasteofmaroc.com/moroccan-chermoula-recipe/"],["Nigel Slater, salsa verde","https://www.theguardian.com/lifeandstyle/2011/sep/25/nigel-slater-classic-salsa-verde"],["Univ. da Califórnia, alho","https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/250352.pdf"]],l:"The North African Cookbook. Fiery Ferments: pastas."},
+{id:"picles",b:"molho",n:"Picles rápido 1-2-3",tr:"pressgurka, 1-2-3-lag (Suécia)",z:["ok","Fazer em 30/12"],
+i:"A calda sueca que se decora: 1 de ättika, 2 de açúcar, 3 de água.",
+p:"A calda entra no legume por difusão. Com o vinagre daqui, que é três vezes mais fraco, a conta se inverte.",
+q:["Fatia fina","Calda já fria"],e:["Calda quente sobre legume cru"],
+r:[["Original","1 ättika 12%, 2 açúcar, 3 água"],["Com vinagre de 4%","3 vinagre, 2 açúcar, 1 água"],["Exemplo","150 ml, 100 ml e 50 ml"]],
+t:[["Cebola roxa",3,"Sem prensar.",1],["Chuchu",3,"Pelo menos 1 hora."],["Ameixa firme ou melão",2,"Metade do açúcar."]],
+v:[["Menos doce","1 de açúcar em vez de 2, como faz a ICA."],["Norte-africana","Cominho e coentro em grão."]],
+x:[["Fraco","Faltou escorrer o legume."]],
+s:"É salada temperada, não conserva: 3 a 5 dias de geladeira.",k:"Meio pepino, 1 hora.",
+f:[["Uplifting, 1-2-3","https://uplifting.se/2017/09/pressgurka-i-1-2-3-lag/",1],["Arla","https://www.arla.se/recept/pressgurka/"],["ICA","https://www.ica.se/recept/pressgurka-5070/"]],l:"The Nordic Cookbook: inlagd gurka."},
+{id:"lactica",b:"molho",n:"Fermentação láctica curta",tr:"half-sour, picles lacto",z:["corre","Começar hoje, 28/12"],
+i:"Legume em salmoura por 2 a 3 dias. Pouco ácido, muito crocante.",
+p:"O sal segura as bactérias ruins e deixa as lácticas acidificarem. Calor acelera, mas também amolece: as universidades americanas pedem menos de 26 °C.",
+q:["Legume firme","Tudo submerso","O canto mais fresco da casa"],e:["Pepino inteiro no calor","Pote fechado sem alívio"],
+r:[["Salmoura","30 a 50 g de sal por litro de água"],["Repolho ralado","20 a 30 g de sal por kg, sem água"]],
+t:[["Cenoura em bastões",3,"Mais segura que pepino para não amolecer."],["Pepino em rodelas grossas",2,"Corte a ponta da flor e use 5% de sal."],["Rabanete ou nabo",2,"Pronto cedo."],["Repolho roxo com cenoura",3,"Salga seca, 3 dias."]],
+v:[["Com iniciador","Um pouco de salmoura de um fermento seu, ainda ativo."],["Salmoura como tempero","No lugar de parte do vinagre."]],
+x:[["Mole","Calor demais. Descarte se estiver viscoso."],["Película branca","Retire e submerja. Mofo colorido: descarte tudo."]],
+s:"O que dá segurança é o pH de 4,6 ou menos, não o número de dias. Sem fita de pH, trate como salada fresca: geladeira e consumo no dia.",k:"200 g de cenoura em pote de 500 ml.",
+f:[["Univ. de Minnesota","https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/fermentation",1],["NCHFP, guia 6","https://nchfp.uga.edu/papers/guide/GUIDE06_HomeCan_rev0715.pdf"]],l:"The Art of Fermentation: salmouras. Seu calendário."},
+{id:"conserva",b:"molho",n:"Conserva cítrica como tempero",tr:"hamd markad (Marrocos)",z:["ok","Já está pronta"],
+i:"Seu limão e sua tangerina como fonte de sal, perfume e amargor.",
+p:"A cura amacia a casca e muda o amargor. Ela não substitui a acidez do limão fresco, e sim o sal.",
+q:["Casca enxaguada e bem picada","Sal do prato só no fim"],e:["Usar sem enxaguar","Pôr a mão no pote"],
+r:[["Molho frio","1 a 2 colheres de chá por 300 g"],["Manteiga","1 colher de sopa por 100 g"],["Legume assado","½ limão por kg, no fim"],["Bebida","1 colher de chá de salmoura por 300 ml"]],
+t:[["Tangerina por limão",2,"Mais ácido fresco no prato. Boa com cenoura, abóbora e estragão."],["Conserva por sal",3,"1 colher de sopa vale cerca de ¼ de colher de chá de sal. Estimativa."]],
+v:[["Manteiga composta","Com endro ou estragão."],["Refresco salgado","Na bebida de ameixa."]],
+x:[["Salgado demais","Enxágue e desconte o sal."]],
+s:"Colher limpa e gomos sempre submersos.",k:"100 g de iogurte com ½ e com 1 colher de chá.",
+f:[["Paula Wolfert","https://leitesculinaria.com/7073/recipes-preserved-lemons.html"],["Washington Post, usos","https://www.smh.com.au/goodfood/tips-and-advice/how-to-use-preserved-lemons-20190719-h1gcth.html"]],l:"The North African Cookbook: limão em conserva."},
+{id:"crocante",b:"molho",n:"Pão chato assado até secar",tr:"knäckebröd (Suécia)",z:["ok","Fazer em 28 ou 29/12"],
+i:"Base crocante que não depende de gelo e segura as pastas a noite toda.",
+p:"Massa fina em forno muito quente perde a água depressa. Os furos evitam bolhas moles.",
+q:["Massa quase transparente","Assadeira já quente"],e:["Guardar morno"],
+r:[["12 discos","115 g de centeio, 125 g de trigo, 140 g de água, 35 g de óleo, 7 g de fermento seco"],["Forno","250 °C por cerca de 4 minutos"]],
+t:[["Pão de centeio comprado",2,"Fatias finas a 150 °C, até secar."],["Integral por centeio",1,"10% menos água."]],
+v:[["Com sementes","Gergelim, girassol e cominho."],["Disco grande","Cada um quebra o seu na mesa."]],
+x:[["Amoleceu","5 minutos a 150 °C e esfrie na grade."]],
+s:"",k:"6 discos, cerca de 1 hora.",
+f:[["John Duxbury, The Local","https://www.thelocal.se/20180216/swedish-recipe-how-to-make-super-thin-rye-crispbread"],["Arla","https://www.arla.se/recept/knackebrod/"]],l:"The Nordic Cookbook: knäckebröd."},
+
+{id:"amido",b:"doce",n:"Creme de leite e amido, gelado",tr:"muhallebi (Turquia), manjar branco",z:["ok","Fazer em 29 ou 30/12"],
+i:"Leite engrossado com amido, perfumado e servido bem frio.",
+p:"O amido incha e prende o leite, e firma na geladeira. Ácido no fogo ou fervura longa desfazem essa rede.",
+q:["Amido dissolvido no leite frio","Mexer sem parar"],e:["Limão durante a fervura"],
+r:[["Leite integral","1 L"],["Amido de milho","45 g para colher, 70 g para firme"],["Açúcar","80 a 100 g"],["Fervura","3 a 4 minutos depois de engrossar"]],
+t:[["Leite de coco em parte",3,"Aproxima do manjar."],["Farinha de arroz",1,"Cerca de 30% a mais, textura mais mole."],["Nozes por pistache",3,"Estão baratas."],["Araruta",0,"Fica viscosa com leite.",1]],
+v:[["Cardamomo e romã","A do cardápio."],["Flor de laranjeira e tâmara","Perfil de Chipre e do Magreb."],["Com ameixa","Calda fria por cima."]],
+x:[["Grumos","Passe na peneira ainda quente."],["Aguou","Ferveu demais."]],
+s:"Potes pequenos, direto da geladeira.",k:"250 ml de leite.",
+f:[["Vidar Bergum","https://vidarbergum.com/recipe/muhallebi-mahalabia/",1],["Panelinha, manjar","https://panelinha.com.br/receita/manjar-branco"]],l:"Vefa's Kitchen: cremes de leite. India Cookbook: phirni."},
+{id:"arroz",b:"doce",n:"Arroz-doce frio com creme batido",tr:"risalamande (Dinamarca), rizogalo (Grécia)",z:["ok","Arroz em 29 ou 30/12, creme depois"],
+i:"Papa de arroz gelada, aerada com creme e servida com calda.",
+p:"O amido do arroz engrossa o leite. O creme batido devolve ar ao que ficou pesado.",
+q:["Arroz de grão curto","Papa totalmente fria"],e:["Creme batido demais"],
+r:[["Papa","1 L de leite e 210 g de arroz, 40 minutos"],["Creme","500 ml, batido mole"],["Amêndoas","150 g"]],
+t:[["Ameixa por cereja",3,"Calda fria. Muito mais barata."],["Iogurte escorrido em parte",1,"Até metade do creme."],["Nozes",2,"Combinam com ameixa."]],
+v:[["Rizogalo","Sem creme, com limão e canela. Mais leve."],["Amêndoa escondida","Quem achar ganha um presente."]],
+x:[["Desandou","A papa ainda estava morna."]],
+s:"Arroz cozido e creme: geladeira logo e até 30 minutos na mesa.",k:"250 ml de leite e 50 g de arroz.",
+f:[["Denmark.dk","https://denmark.dk/people-and-culture/christmas-recipes/risalamande",1],["Diane Kochilas, rizogalo","https://www.dianekochilas.com/traditional-greek-rice-pudding-rizogalo/"]],l:"The Nordic Cookbook. Vefa's Kitchen: rizogalo."},
+{id:"macerada",b:"doce",n:"Fruta crua macerada",tr:"laranja com canela (Marrocos)",z:["ok","Fazer em 31/12"],
+i:"A fruta faz a própria calda com um pouco de açúcar ou sal.",
+p:"Açúcar e sal puxam o suco. Sal e ácido aumentam a percepção do doce e do aroma.",
+q:["Fruta madura","Corte fino"],e:["Horas demais de descanso","Água de flor em excesso"],
+r:[["6 laranjas","4 colheres de chá de água de flor, 4 a 6 de açúcar, 1 de canela"],["Descanso","gelar bem antes de servir"]],
+t:[["Melão gália",3,"Limão, hortelã e flor de sal."],["Ameixa",3,"Cardamomo e 20 minutos de açúcar."],["Cereja e romã",3,"Juntas, só com limão."]],
+v:[["Com tâmaras","Mais farta."],["Nórdica","Ameixa, cardamomo e creme azedo."]],
+x:[["Amarga","Sobrou parte branca."],["Aguada","Reduza a calda por 2 minutos e esfrie."]],
+s:"",k:"Duas laranjas e meio melão.",
+f:[["Darina Allen, Irish Examiner","https://www.irishexaminer.com/opinion/columnists/arid-20393157.html",1],["Claudia Roden","https://www.epicurious.com/recipes/food/views/orange-salad-with-orange-blossom-water-and-cinnamon-373664"]],l:"The North African Cookbook: sobremesas de laranja."},
+{id:"escalfada",b:"doce",n:"Fruta cozida em calda e gelada",tr:"kompost, doce de colher (Grécia)",z:["ok","Fazer em 29/12"],
+i:"Fruta em calda perfumada, melhor no segundo dia.",
+p:"O açúcar entra e firma a fruta enquanto ela amacia. O descanso na calda completa o sabor.",
+q:["Fruta madura e firme","Calda só tremendo"],e:["Fervura forte","Fruta passada"],
+r:[["Por 1 kg","600 a 700 ml de água, 200 a 400 g de açúcar"],["Tempo","cerca de 20 minutos para ameixa"]],
+t:[["Cereja",3,"Só 5 minutos."],["Ameixa seca",3,"25 minutos.",1],["Chá-preto por parte da água",2,"Menos doce, mais estrutura."]],
+v:[["Com cerveja escura","Um pouco na redução da calda. Experimento."],["Flor de laranjeira e amêndoa","Perfil do Magreb."]],
+x:[["Desmanchou","Peneire e use como calda."],["Rala","Retire a fruta e reduza."]],
+s:"Até 5 dias de geladeira.",k:"6 ameixas. Prove aos 12 e aos 25 minutos.",
+f:[["Food52, ameixa e cardamomo","https://food52.com/recipes/6110-poached-plums-with-cardamom-and-cassis"],["Panelinha, calda de ameixa","https://panelinha.com.br/receita/manjar-branco"]],l:"Vefa's Kitchen: doces de colher."},
+{id:"gelado",b:"doce",n:"Gelado sem máquina",tr:"granita e semifreddo (Itália)",z:["ok","Fazer em 29 ou 30/12"],
+i:"Raspas de gelo de fruta, ou espuma de ovo e creme congelada.",
+p:"Sem máquina, a água vira cristal grande. A granita aceita e raspa. O semifreddo separa os cristais com ar e gordura.",
+q:["Açúcar na medida","Forma rasa para granita"],e:["Álcool demais, que impede congelar"],
+r:[["Granita","450 g de fruta, 240 ml de líquido, 100 g de açúcar"],["Semifreddo","4 ovos, 125 g de mel, 225 g de creme, 8 horas de freezer"]],
+t:[["Ameixa ou melão",3,"Bata e peneire."],["Laranja",3,"Só suco: menos água na calda."],["Creme de coco por ovo",1,"Vegano. Teste antes."]],
+v:[["Laranja e canela","Pau de canela na calda quente."],["Com cerveja witbier","Parte do líquido da granita. Experimento."]],
+x:[["Não congela","Açúcar ou álcool demais. Dilua."],["Bloco duro","Raspe mais cedo e mais vezes."]],
+s:"No semifreddo, aqueça os ovos a 74 °C em banho-maria.",k:"Meia granita de ameixa.",
+f:[["America's Test Kitchen, granita","https://www.americastestkitchen.com/articles/7410-granita-is-the-easiest-frozen-dessert",1],["Serious Eats, semifreddo","https://www.seriouseats.com/honey-semifreddo-frozen-italian-dessert"]],l:"The Silver Spoon: semifreddi e granite."},
+{id:"acido",b:"doce",n:"Creme firmado com limão, ou iogurte coado",tr:"posset (Inglaterra), giaourti me meli, skyr",z:["ok","Fazer em 30/12"],
+i:"Dois ingredientes e um ácido viram creme, sem ovo, amido ou gelatina.",
+p:"O limão aproxima as proteínas do creme fervido, e a gordura mantém liso. No iogurte coado, só sai o soro.",
+q:["Creme de leite fresco, 35% de gordura","Iogurte sem amido nem goma"],e:["Creme de caixinha"],
+r:[["Posset","425 ml de creme, 125 g de açúcar, 2 limões"],["Iogurte","1 kg rende 500 a 600 g em 12 horas"]],
+t:[["Laranja ou tangerina",1,"Menos ácidas: junte limão."],["Iogurte por creme",3,"Mais leve para o calor."],["Calda de ameixa por mel",3,"Fria e grossa."]],
+v:[["Grega","Mel, nozes e fruta em calda."],["Nórdica","Fruta macerada e um fio de creme."]],
+x:[["Não firmou","Pouca gordura ou pouco ácido."]],
+s:"Coe o iogurte na geladeira, nunca na pia.",k:"200 ml de creme.",
+f:[["Felicity Cloake, posset","https://www.theguardian.com/lifeandstyle/wordofmouth/2013/sep/19/how-to-make-perfect-lemon-posset",1],["Livro North, skyr","https://tastecooking.com/recipes/skyr-blueberries-cream/"]],l:"The Nordic Cookbook: skyr e filmjölk."},
+{id:"concentrado",b:"doce",n:"Concentrado de fruta para diluir",tr:"saft (Suécia, Noruega), shrub",z:["ok","Saft em 29/12. Shrub fica para depois"],
+i:"Xarope ácido servido com água com gás. Cada um monta o seu copo.",
+p:"Açúcar e ácido conservam e concentram. O gás e a diluição devolvem a leveza.",
+q:["Fruta de sabor forte","Acidez de verdade"],e:["Diluir demais"],
+r:[["Saft","1 kg de fruta, cerca de 540 ml de água, 300 g de açúcar, 1 limão"],["Para servir","1 parte para 4 de água"],["Shrub","partes iguais de fruta, açúcar e vinagre"]],
+t:[["Ameixa",3,"200 g de açúcar para começar e mais limão."],["Romã",2,"Só espremer e coar."],["Laranja com canela",2,"Reduza o suco e use raspas."]],
+v:[["Com gengibre","Está barato."],["Com salmoura de limão","1 colher de chá no copo."]],
+x:[["Sem sabor","Fruta pouco cozida ou diluição alta."]],
+s:"Geladeira. O shrub pede cerca de 10 dias para integrar, então não cabe.",k:"500 g de ameixa.",
+f:[["North Wild Kitchen, saft","https://northwildkitchen.com/homemade-rhubarb-cordial-rabarbrasaft/"],["Univ. da Califórnia, shrubs","https://ucanr.edu/sites/default/files/2023-10/389540.pdf"]],l:"The Nordic Cookbook: saft. The Wildcrafting Brewer."},
+{id:"fermentado",b:"doce",n:"Bebida fermentada de poucos dias",tr:"tepache (México), aluá (Brasil), kvass (Rússia)",z:["corre","Começar hoje, 28/12"],
+i:"Casca de fruta ou pão, açúcar e água. Leve, ácida e com um pouco de gás.",
+p:"Leveduras da casca transformam açúcar em gás, ácido e álcool. O calor encurta o prazo. Passado o ponto, vira vinagre.",
+q:["Abacaxi bem maduro","Água sem cloro","Tudo submerso"],e:["Garrafa fechada fora da geladeira"],
+r:[["Tepache","1,4 L de água, 1 xícara de açúcar mascavo, cascas de 1 abacaxi grande"],["Tempo","2 a 3 dias entre 24 e 29 °C, 5 a 7 em clima frio"]],
+t:[["Rapadura por piloncillo",3,"Raspe antes."],["Pão de centeio (kvass)",2,"Precisa de fermento."],["Gengibre",3,"Acelera um pouco."]],
+v:[["Aluá","Só casca e água, 2 dias. Especiaria depois de coar."],["Com cerveja","Metade tepache, metade lager, no copo."]],
+x:[["Sem espuma","Água com cloro ou fruta verde."],["Avinagrou","Use em molho ou picles."]],
+s:"Tem um pouco de álcool: avise crianças, gestantes e quem dirige. Pressão pode estourar vidro.",k:"Prove duas vezes por dia, a partir de 30/12.",
+f:[["NYT Cooking, cópia arquivada","https://web.archive.org/web/20251121201558/https://cooking.nytimes.com/recipes/1026429-tepache-fizzy-fermented-pineapple-drink",1],["Rick Bayless","https://www.rickbayless.com/recipe/tepache/"],["Nourished Kitchen, kvass","https://nourishedkitchen.com/bread-kvass/"]],l:"Fermentação à Brasileira: aluá. The Wildcrafting Brewer."}
+];
+const COL=[["kall","Caldo ácido"],["escabeche","Escabeche"],["confit","Azeite"],["fornobaixo","Forno baixo"],["pasta","Pasta de ervas"],["cura","Cura"],["cru","Cru no ácido"],["defumado","Defumado"]];
+// nome, gordura, firmeza, notas nas 8 colunas, no kall, compra, alerta de histamina
+const F=[
+["Salmão de cultivo","gordo","média",[3,2,3,3,2,3,1,3],"É a referência.","Importado, o ano todo.",0],
+["Truta","gorda","delicada",[3,2,3,3,2,3,1,3],"A troca mais direta. Peça menor: comece a medir com um terço do tempo a menos.","Cultivo na Mantiqueira e no Sul de Minas, o ano todo.",0],
+["Olhete","médio","firme",[3,2,3,3,3,2,1,2],"A melhor troca de mar. Não desmancha, mas resseca se passar do ponto.","Sem defeso na lista do Ibama. Oferta irregular.",1],
+["Olho-de-boi","médio","firme",[3,2,3,3,3,2,0,2],"Como o olhete, em postas maiores.","Sem defeso na lista do Ibama. A FDA também marca ciguatera, toxina de peixes grandes de recife.",1],
+["Cavalinha","gorda","média",[2,3,3,2,3,1,0,3],"Há tradição sueca com cavala. Postas de 4 a 5 cm, 2 a 3 minutos. Tire a faixa escura.","Sem defeso na lista do Ibama. Costuma ser barata.",1],
+["Anchova","média","média",[1,3,2,2,3,1,0,3],"Sabor forte. Tire a faixa escura e sirva com mostarda ou raiz-forte.","Defeso só em PR, SC e RS. Em dezembro a oferta é fraca.",1],
+["Sardinha","gorda","delicada",[0,3,3,0,3,1,1,2],"Desmancha. Prefira o saor.","Em defeso até 28/2. Só congelada ou de estoque declarado.",1],
+["Tainha","gorda","média",[1,2,2,2,2,1,0,3],"Gordura certa, sabor marcante. Mais louro, limão e pimenta.","Safra de maio a julho. Em dezembro, cultivo ou congelada.",0],
+["Namorado","magro","firme",[2,2,3,2,2,0,1,1],"Segura muito bem a forma. Pede molho gordo.","Sem defeso na lista do Ibama. Preço alto.",0],
+["Cherne","médio","firme",[2,2,3,2,2,0,1,2],"Ótima textura, mas é espécie vulnerável.","Cherne-verdadeiro ameaçado e garoupa-verdadeira em defeso até 28/2. Prefira namorado.",0],
+["Robalo","magro","média",[1,1,2,2,3,1,1,1],"Postas grossas com pele, vinagre no mínimo e molho gordo.","Sem defeso em SP nesta data. Há de cultivo.",0],
+["Corvina","magra","média",[1,2,2,2,2,1,1,1],"Posta com pele e espinha, sem mexer até esfriar.","Sem defeso em SP. Costuma ser barata.",0],
+["Pescada-amarela","média","delicada",[1,1,1,1,1,0,1,0],"Lasca bonita, mas solta. Só em posta, com cuidado.","Sem defeso na lista do Ibama.",0],
+["Dourado-do-mar","muito magro","firme",[1,2,3,2,2,0,0,0],"Resseca frio. Muito melhor no azeite.","Sem defeso na lista do Ibama. Safra de verão.",1],
+["Pirarucu","magro","firme",[1,2,3,2,2,1,0,1],"Postas de 3 cm e bastante molho.","Cultivo ou manejo legalizado.",0],
+["Tambaqui","magro no lombo, gordo na costela","média",[1,2,2,2,2,1,0,2],"Só a costela. O lombo tem espinha em Y.","Compre de piscicultura.",0],
+["Tilápia","magra","delicada",[0,2,1,0,1,0,0,0],"Não serve: fina e magra demais.","Cultivo, o ano todo.",0]
+];
+const KEY="caderno-ceia-2026";
+let S={tab:"tec",b:"",cabe:0,star:0,fish:"Truta",col:0,mark:{},note:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const dots=n=>`<span class="dots" role="img" aria-label="${NOTA[n]}" title="${NOTA[n]}">${n?"●".repeat(n):"–"}</span>`;
+const li=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const pares=a=>"<ul>"+a.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join("")+"</ul>";
+T.forEach(t=>t.busca=norm(JSON.stringify([t.n,t.tr,t.i,t.q,t.r,t.t,t.v,t.l])));
+
+function ficha(t){
+ const m=!!S.mark[t.id];
+ return `<details class="tec" id="t-${t.id}"><summary><b>${t.n}</b><span class="pz ${t.z[0]}">${t.z[1]}</span><span class="d">${t.i}</span></summary><div class="body">
+ <p class="dim">Nas tradições: ${t.tr}.</p>
+ <h3>Por que funciona</h3><p>${t.p}</p>
+ <div class="two"><div><h3>O que precisa ter</h3>${li(t.q)}</div><div><h3>O que dá errado</h3>${li(t.e)}</div></div>
+ <h3>Proporções</h3><table>${t.r.map(r=>`<tr><td>${r[0]}</td><td class="q">${r[1]}</td></tr>`).join("")}</table>
+ <h3>Trocas</h3><table>${t.t.map(r=>`<tr><td>${r[0]}</td><td>${dots(r[1])}</td><td>${r[2]}${r[3]?' <span class="dim">(tem fonte)</span>':""}</td></tr>`).join("")}</table>
+ ${t.b==="peixe"?`<p style="margin-top:10px"><button data-peixe="${t.id}">Comparar os 17 peixes nesta técnica</button></p>`:""}
+ <div class="two"><div><h3>Variações</h3>${pares(t.v)}</div><div><h3>Erros e correção</h3>${pares(t.x)}</div></div>
+ ${t.s?`<h3>Segurança</h3><p>${t.s}</p>`:""}
+ <h3>Teste pequeno</h3><p>${t.k}</p>
+ <h3>Fontes</h3><p class="src">${t.f.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>${f[2]?" ✓":""}`).join(" · ")}</p>
+ <p class="dim src">Na sua estante, procure em: ${t.l}</p>
+ <div class="row"><button data-mark="${t.id}" aria-pressed="${m}">${m?"Marcada para testar":"Marcar para testar"}</button></div>
+ <h3><label for="n-${t.id}">Minhas notas</label></h3><textarea id="n-${t.id}" data-note="${t.id}">${esc(S.note[t.id]||"")}</textarea></div></details>`;
+}
+function tecnicas(){
+ $("tec").innerHTML=`<div class="filters"><input type="search" id="q" placeholder="Buscar ingrediente ou técnica" aria-label="Buscar"></div>
+ <div class="filters" style="padding-top:4px"><button data-b="">Todas</button>${Object.entries(B).map(([k,v])=>`<button data-b="${k}">${v}</button>`).join("")}<button data-cabe>Cabe até 31/12</button><button data-star>Marcadas</button></div>
+ <p class="dim" id="conta" aria-live="polite"></p>
+ ${Object.entries(B).map(([k,v])=>`<div data-bloco="${k}"><h2>${v}</h2>${T.filter(t=>t.b===k).map(ficha).join("")}</div>`).join("")}
+ <div class="row"><button data-copy>Copiar marcadas e notas</button><span id="msg" class="dim" aria-live="polite"></span></div>
+ <p class="dim" style="margin-top:22px">●●● ótimo, ●● bom, ● com ajuste, – evitar. Trocas sem indicação de fonte são dedução a partir das características do ingrediente. ✓ marca as fontes que reabri na conferência; as demais foram lidas pelos sub-agentes. Os livros são sugestão de busca, sem confirmação do conteúdo.</p>`;
+ filtra();
+}
+function filtra(){
+ const q=norm($("q").value.trim());let n=0;
+ T.forEach(t=>{const ok=(!S.b||t.b===S.b)&&(!S.cabe||t.z[0]!=="depois")&&(!S.star||S.mark[t.id])&&(!q||t.busca.includes(q));$("t-"+t.id).hidden=!ok;n+=ok});
+ document.querySelectorAll("[data-bloco]").forEach(b=>b.hidden=!b.querySelector("details:not([hidden])"));
+ document.querySelectorAll("[data-b]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===S.b));
+ document.querySelector("[data-cabe]").setAttribute("aria-pressed",!!S.cabe);document.querySelector("[data-star]").setAttribute("aria-pressed",!!S.star);
+ $("conta").textContent=n?n+(n===1?" técnica":" técnicas"):"Nenhuma técnica com esses filtros.";
+}
+function peixes(){
+ const f=F.find(x=>x[0]===S.fish)||F[1],l=F.slice().sort((a,b)=>b[3][S.col]-a[3][S.col]);
+ $("pei").innerHTML=`<h2>Qual peixe serve no lugar do salmão</h2>
+ <p>O que o salmão traz ao kall é gordura, lasca larga e firmeza. Troque pensando nesses três pontos:</p>
+ <ul><li><b>Gordo e parecido:</b> truta. Quase a mesma receita, com menos tempo.</li><li><b>Médio e firme:</b> olhete ou olho-de-boi. Mesmo caldo, com atenção ao ponto.</li><li><b>Gordo e forte:</b> cavalinha. Vira outro prato, também tradicional.</li><li><b>Magro e firme:</b> namorado ou pirarucu. Funcionam com molho gordo.</li><li><b>Fino e delicado:</b> tilápia ou sardinha. Mude de técnica.</li></ul>
+ <p class="dim" style="margin-top:12px">Toque numa técnica para ordenar a tabela, ou num peixe para ver o ajuste.</p>
+ <div class="scroll" tabindex="0" aria-label="Tabela de peixes"><table class="mx"><tr><th>Peixe</th>${COL.map((c,i)=>`<th><button data-col="${i}" aria-pressed="${i===S.col}">${c[1]}</button></th>`).join("")}</tr>
+ ${l.map(x=>`<tr class="${x===f?"sel":""}"><td><button data-fish="${x[0]}">${x[0]}</button></td>${x[3].map(n=>`<td>${dots(n)}</td>`).join("")}</tr>`).join("")}</table></div>
+ <div class="fish" aria-live="polite"><h2>${f[0]}</h2><p class="dim">Gordura: ${f[1]}. Firmeza: ${f[2]}.</p><p><b>No kall:</b> ${f[4]}</p><p><b>Compra:</b> ${f[5]}</p>${f[6]?'<p class="warn"><b>Histamina:</b> compre no gelo, leve em bolsa térmica e não deixe esquentar. O cozimento não elimina.</p>':""}</div>
+ <p class="dim" style="margin-top:16px">As notas são avaliação culinária, não medição, e só a cavala no caldo ácido, o robalo e os peixes azuis com chermoula, e alguns defumados têm receita publicada por trás. Cura e cru deixam o peixe cru: valem as regras de congelamento. Gordura baseada em TACO, USDA e artigos brasileiros; faltou medida própria para olho-de-boi e pescada-amarela.</p>
+ <p class="src">Fontes: <a href="https://www.gov.br/ibama/pt-br/assuntos/biodiversidade/biodiversidade-aquatica/periodos-de-defeso/defesos-marinhos" target="_blank" rel="noopener">Ibama, defesos marinhos</a> ✓ · <a href="https://www.fda.gov/media/80248/download" target="_blank" rel="noopener">FDA, histamina</a> ✓ · <a href="https://www.fda.gov/media/80748/download" target="_blank" rel="noopener">FDA, perigos por espécie</a> · <a href="https://www.pesca.sp.gov.br/blog/sala-de-imprensa-18/periodo-de-defeso-da-piracema-tem-inicio-em-1o-de-novembro-no-estado-de-sao-paulo-9311" target="_blank" rel="noopener">Instituto de Pesca, piracema</a> ✓</p>`;
+}
+function prazos(){
+ const D=[["Hoje, 28/12",["lactica","fermentado","crocante"]],["29/12",["cura","escabeche","confit","emulsao","noz","cogescabeche","grecque","escalfada","concentrado","gelado"]],["30/12",["kall","fornobaixo","defumado","pasta","pithivier","torta","recheados","terrina","mouz","morna","prensada","raiz","picles","verde","amido","arroz","acido"]],["31/12",["filo","crosta","inteiro","erva","citrica","pao","iogurte","skordalia","macerada"]],["Depois da ceia",["cru"]]];
+ $("pra").innerHTML=`<h2>Quando cada técnica entra</h2><p class="dim">Dia do preparo principal, ou o último dia para começar.</p>
+ ${D.map(([d,a])=>`<h3>${d}</h3><p>${a.map(k=>`<a href="#t-${k}" data-ir="${k}">${T.find(t=>t.id===k).n}</a>`).join(" · ")}</p>`).join("")}
+ <h2>Regras que valem para tudo</h2><ul>
+ <li><b>Na mesa:</b> até 2 horas fora da geladeira, ou 1 hora acima de 32 °C. <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f" target="_blank" rel="noopener">USDA</a> ✓</li>
+ <li><b>Temperatura no centro:</b> peixe a 63 °C, prato com ovo a 71 °C. <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" target="_blank" rel="noopener">FoodSafety.gov</a> ✓</li>
+ <li><b>Peixe cru ou curado:</b> 7 dias a -20 °C antes, ou cultivo com ração controlada. <a href="https://www.fda.gov/media/110822/download" target="_blank" rel="noopener">FDA Food Code</a> ✓</li>
+ <li><b>Alho em azeite:</b> geladeira na hora e até 4 dias. <a href="https://extension.missouri.edu/publications/n5001" target="_blank" rel="noopener">Univ. do Missouri</a> ✓</li>
+ <li><b>Arroz, grão e leguminosa:</b> resfriar em camada rasa, até 21 °C em 2 horas e até 5 °C em mais 4. <a href="https://www.fda.gov/media/181882/download" target="_blank" rel="noopener">FDA</a></li>
+ <li><b>Vinagre:</b> ättika tem 12%. Com vinagre de 4%, use três vezes o volume e desconte da água.</li></ul>
+ <h2>Cerveja</h2><ul>
+ <li><b>Pilsner ou lager clara:</b> peixe em caldo ácido, picles, salada de laranja.</li>
+ <li><b>Witbier:</b> os mesmos pratos, com o eco de coentro e laranja.</li>
+ <li><b>Weissbier:</b> peixe curado, massa folhada, torta de queijo.</li>
+ <li><b>Saison:</b> lentilha, cogumelo e conservas.</li>
+ <li><b>Brown ale ou dunkel:</b> cebola tostada e cogumelo dourado.</li>
+ <li><b>Sour de fruta ou kriek:</b> cremes de leite e fruta em calda.</li></ul><p class="dim">Combinações sugeridas a partir do guia da CraftBeer.com e de dedução. Prove antes.</p>`;
+}
+function aba(t,top){S.tab=t;["tec","pei","pra"].forEach(k=>$(k).hidden=k!==t);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));save();if(top)window.scrollTo(0,0)}
+function ir(id){S.b="";S.cabe=0;S.star=0;$("q").value="";filtra();aba("tec");const d=$("t-"+id);d.open=true;window.scrollTo(0,d.getBoundingClientRect().top+scrollY-60);d.querySelector("summary").focus({preventScroll:true})}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-ir]");if(a){e.preventDefault();ir(a.dataset.ir);return}
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tab)aba(d.tab,1);
+ else if("b" in d){S.b=d.b;filtra();save()}
+ else if("cabe" in d){S.cabe=S.cabe?0:1;filtra();save()}
+ else if("star" in d){S.star=S.star?0:1;filtra();save()}
+ else if(d.mark){S.mark[d.mark]?delete S.mark[d.mark]:S.mark[d.mark]=1;const m=!!S.mark[d.mark];b.setAttribute("aria-pressed",m);b.textContent=m?"Marcada para testar":"Marcar para testar";save()}
+ else if(d.peixe){S.col=COL.findIndex(c=>c[0]===d.peixe);peixes();aba("pei",1)}
+ else if(d.col||d.fish){const x=document.querySelector(".scroll").scrollLeft;if(d.col)S.col=+d.col;else S.fish=d.fish;peixes();save();document.querySelector(".scroll").scrollLeft=x;document.querySelector(d.col?`[data-col="${d.col}"]`:`[data-fish="${d.fish}"]`).focus({preventScroll:true})}
+ else if("copy" in d){
+  const l=T.filter(t=>S.mark[t.id]||S.note[t.id]);if(!l.length){$("msg").textContent="Marque uma técnica ou escreva uma nota primeiro.";return}
+  const x=l.map(t=>`${t.n}\n${t.z[1]}\nTeste: ${t.k}${S.note[t.id]?"\nNotas: "+S.note[t.id]:""}`).join("\n\n");
+  const ok=()=>$("msg").textContent="Copiado.",old=()=>{const a=document.createElement("textarea");a.value=x;document.body.append(a);a.select();let r=0;try{r=document.execCommand("copy")}catch(e){}a.remove();r?ok():$("msg").textContent="Não foi possível copiar neste navegador."};
+  navigator.clipboard?navigator.clipboard.writeText(x).then(ok,old):old()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q")filtra();else if(e.target.dataset.note){S.note[e.target.dataset.note]=e.target.value;if(!e.target.value)delete S.note[e.target.dataset.note];save()}});
+tecnicas();peixes();prazos();aba(S.tab);
+</script>
+</body></html>

@@ -20,6 +20,7 @@ import subprocess
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent
 MANIFESTO = RAIZ / "artefatos.json"
@@ -82,13 +83,24 @@ def injetar(fonte: str, titulo: str) -> str:
     return fonte
 
 
-def construir_artefato(item: dict) -> None:
+def religar(fonte: str, itens: list) -> str:
+    """Links entre artefatos apontam para o arquivo local (ex.: "Caderno%20de%20...html").
+    No site, cada um vive em ../<slug>/: reescreve os hrefs dos que estão publicados."""
+    for outro in itens:
+        nome = Path(outro["origem"]).expanduser().name
+        for forma in {nome, quote(nome), quote(nome, safe="")}:
+            fonte = fonte.replace(f'href="{forma}"', f'href="../{outro["slug"]}/"')
+    return fonte
+
+
+def construir_artefato(item: dict, itens: list) -> None:
     origem = Path(item["origem"]).expanduser()
     if not origem.exists():
         sys.exit(f"Origem não encontrada: {origem}")
     destino = RAIZ / item["slug"] / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(injetar(origem.read_text(encoding="utf-8"), item["titulo"]), encoding="utf-8")
+    html_ = religar(injetar(origem.read_text(encoding="utf-8"), item["titulo"]), itens)
+    destino.write_text(html_, encoding="utf-8")
 
 
 def construir_indice(itens: list) -> None:
@@ -206,7 +218,7 @@ def main() -> None:
         salvar(itens)
         msg = f"Publica {a.titulo}"
     for i in itens:
-        construir_artefato(i)
+        construir_artefato(i, itens)
     construir_indice(itens)
     print(f"{len(itens)} artefato(s) construído(s) em {RAIZ}")
     if a.push:

@@ -6,69 +6,64 @@
 <meta name="color-scheme" content="dark">
 <title>Ceia de Ano Novo 2026</title>
 <style>
-:root{
-  --bg:#12191a; --panel:#182122; --line:#2b3839; --ink:#c3cdca; --dim:#8b9a97;
-  --teal:#5fa8a1; --teal-bg:#1b302f; --warn:#c79d6b;
-  --serif:"Iowan Old Style","Palatino Nova",Palatino,Georgia,serif;
-  --sans:"Avenir Next",Avenir,"Segoe UI",sans-serif;
-}
+:root{--c-bg:var(--bg,#1a1a1a);--c-panel:var(--panel,#141414);--c-line:var(--line,rgba(227,227,227,.42));--c-ink:var(--fg,#e3e3e3);--c-ink2:var(--fg-2,rgba(227,227,227,.78));--c-dim:var(--fg-3,rgba(227,227,227,.58));--c-teal:var(--sky-ink,#B5DAFE);--c-teal-bg:color-mix(in srgb,var(--c-teal) 8%,transparent);--c-warn:var(--orange-ink,#FFAB70);--c-serif:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--c-sans:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+html{background-color:var(--c-bg)}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:16px/1.5 var(--c-sans)}
 .wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-h1{font:400 32px/1.15 var(--serif);margin:0 0 4px}
-h2{font:400 23px/1.25 var(--serif);margin:0}
-h3{font:600 14px/1.4 var(--sans);color:var(--dim);margin:22px 0 6px}
+h1{font:400 32px/1.15 var(--c-serif);margin:0 0 4px}
+h2{font:400 23px/1.25 var(--c-serif);margin:0}
+h3{font:600 14px/1.4 var(--c-sans);color:var(--c-dim);margin:22px 0 6px}
 p{margin:0}
-a{color:var(--teal)}
-.sub{color:var(--dim)}
-button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;cursor:pointer;min-height:44px;padding:0 14px}
-button:hover{border-color:var(--teal)}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+a{color:var(--c-teal)}
+.sub{color:var(--c-dim)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--c-line);border-radius:6px;cursor:pointer;min-height:44px;padding:0 14px}
+button:hover{border-color:var(--c-teal)}
+:focus-visible{outline:2px solid var(--c-teal);outline-offset:2px}
 
-.people{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0;margin-top:18px;border-top:1px solid var(--line)}
+.people{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0;margin-top:18px;border-top:1px solid var(--c-line)}
 .step{display:flex;align-items:center;gap:8px}
-.step .lab{min-width:92px;color:var(--dim)}
+.step .lab{min-width:92px;color:var(--c-dim)}
 .step button{width:44px;padding:0;font-size:20px}
-.step output{min-width:28px;text-align:center;font:400 22px var(--serif);font-variant-numeric:tabular-nums}
+.step output{min-width:28px;text-align:center;font:400 22px var(--c-serif);font-variant-numeric:tabular-nums}
 
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2;overflow-x:auto}
-.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--dim);white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--c-line);position:sticky;top:0;background:var(--c-bg);z-index:2;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--c-dim);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--c-ink);border-color:var(--c-teal)}
 section[hidden]{display:none}
 
-.course{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.course{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--c-line)}
 .course h2{font-size:19px;padding-top:9px}
-.course .hint{display:block;font:13px/1.4 var(--sans);color:var(--dim)}
+.course .hint{display:block;font:13px/1.4 var(--c-sans);color:var(--c-dim)}
 .opt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px}
-.opt:hover{background:var(--panel)}
-.opt:has(input:checked){background:var(--teal-bg)}
-.opt input,.check input{accent-color:var(--teal);width:18px;height:18px;margin:3px 0 0}
+.opt:hover{background:var(--c-panel)}
+.opt:has(input:checked){background:var(--c-teal-bg)}
+.opt input,.check input{accent-color:var(--c-teal);width:18px;height:18px;margin:3px 0 0}
 .opt b{font-weight:600}
-.opt span.d{display:block;color:var(--dim);font-size:15px}
-.opt span.w,.warn{color:var(--warn);font-size:15px}
+.opt span.d{display:block;color:var(--c-dim);font-size:15px}
+.opt span.w,.warn{color:var(--c-warn);font-size:15px}
 .opt span.w{display:block}
-.alert{color:var(--warn);padding:16px 0 0}
+.alert{color:var(--c-warn);padding:16px 0 0}
 
-.rec{padding:26px 0;border-bottom:1px solid var(--line)}
-.rec .meta{color:var(--dim);font-size:15px;margin-top:2px}
+.rec{padding:26px 0;border-bottom:1px solid var(--c-line)}
+.rec .meta{color:var(--c-dim);font-size:15px;margin-top:2px}
 .rec .cols{display:grid;grid-template-columns:minmax(210px,2fr) 3fr;gap:28px;margin-top:14px}
 .rec ul,.rec ol{margin:0;padding:0 0 0 20px}
 .rec ul{list-style:none;padding:0}
-.rec ul li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}
+.rec ul li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--c-line)}
 .rec ul .q{text-align:right;white-space:nowrap}
 .rec ol li{padding:3px 0 7px 4px}
-.q{color:var(--teal);font-variant-numeric:tabular-nums}
-.note{margin-top:12px;font-size:15px;color:var(--dim)}
-.note b{color:var(--ink);font-weight:600}
+.q{color:var(--c-teal);font-variant-numeric:tabular-nums}
+.note{margin-top:12px;font-size:15px;color:var(--c-dim)}
+.note b{color:var(--c-ink);font-weight:600}
 
-.check{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
-.check:has(input:checked) .t{color:var(--dim);text-decoration:line-through}
+.check{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--c-line);cursor:pointer;min-height:44px}
+.check:has(input:checked) .t{color:var(--c-dim);text-decoration:line-through}
 .check input{flex:none}
 .check .q{margin-left:auto;text-align:right;white-space:nowrap}
-.check small{display:block;color:var(--dim);font-size:14px}
+.check small{display:block;color:var(--c-dim);font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 0 0}
-.foot{margin-top:28px;color:var(--dim);font-size:15px}
+.foot{margin-top:28px;color:var(--c-dim);font-size:15px}
 .foot p{margin-bottom:8px}
 
 @media (max-width:620px){
@@ -82,28 +77,49 @@ section[hidden]{display:none}
   h1{font-size:27px}
 }
 @media print{
-  :root{--bg:#fff;--panel:#fff;--ink:#111;--dim:#444;--line:#bbb;--teal:#1d5f59;--teal-bg:#fff;--warn:#6b4513}
+  :root{--c-bg:#fff;--c-panel:#fff;--c-ink:#111;--c-dim:#444;--c-line:#bbb;--c-teal:#1d5f59;--c-teal-bg:#fff;--c-warn:#6b4513}
   .tabs,.people button,.bar{display:none}
   .rec{break-inside:avoid}
 }
 @media(max-width:640px){.tabs{justify-content:space-between}.tabs button{padding-left:2px;padding-right:2px}}
-.manual{width:100%;min-height:180px;margin-top:10px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}
+.manual{width:100%;min-height:180px;margin-top:10px;background:var(--c-panel);color:inherit;border:1px solid var(--c-line);border-radius:6px;padding:10px;font:inherit}
 .item{display:grid;grid-template-columns:1fr auto;align-items:start;border-radius:6px}
-.item:has(.opt input:checked){background:var(--teal-bg)}
-.by{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);font-size:14px;cursor:pointer}
-.by:has(input:checked){color:var(--ink)}
-.by input{accent-color:var(--teal);width:18px;height:18px;margin:0}
+.item:has(.opt input:checked){background:var(--c-teal-bg)}
+.by{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;color:var(--c-dim);font-size:14px;cursor:pointer}
+.by:has(input:checked){color:var(--c-ink)}
+.by input{accent-color:var(--c-teal);width:18px;height:18px;margin:0}
 @media(max-width:640px){.item{grid-template-columns:1fr}.by{padding:0 12px 6px 46px}}
-.ha-nav{--accent:var(--teal);--border:var(--line);--muted-foreground:var(--dim);padding:12px 20px}
 .gst{margin:12px 0;max-width:62ch}
+/* quadriculado */
+html{background-color:var(--c-bg)}
+body{margin:0 auto;background:transparent;color:var(--c-ink2);font-size:15px;line-height:1.6}
+body:has(.ha-nav) .wrap{padding-left:0;padding-right:0}
+*,*::before,*::after{border-radius:0!important}
+h1{font:400 clamp(30px,7vw,56px)/1.05 var(--c-serif);text-transform:uppercase;letter-spacing:.01em;color:var(--c-ink);margin:8px 0 14px;text-wrap:balance}
+h2{font-family:var(--c-serif);font-weight:400;color:var(--c-ink);text-wrap:balance}
+h3{font:400 11px/1.4 var(--c-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c-dim)}
+b,strong{font-weight:400!important;color:var(--c-ink)}
+.item .opt:has(input:checked){background:none}
+a{text-underline-offset:3px}
+.rotulo{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--c-dim);margin-top:32px}
+.rotulo::before{content:"["}.rotulo::after{content:"]"}
+button{border-style:dashed;letter-spacing:.04em;justify-content:center}
+button:hover{border-style:solid;border-color:var(--c-ink)}
+button[aria-pressed=true]{border-style:solid}
+.tabs{top:var(--ha-nav-h,0px)}
+.tabs button{border-bottom-style:solid;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.tabs button:hover{color:var(--c-ink)}
+@media (max-width:640px){.tabs button{font-size:12px;letter-spacing:.02em;padding-left:4px;padding-right:4px;flex:1 1 auto}}
+input[type=search],textarea{border-style:solid}
 </style>
 </head>
 <body><nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Artefatos</a></div><div class="ha-titulo">Ceia de Ano Novo 2026</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
 <div class="wrap">
   <header>
-    <h1>Ceia de Ano Novo</h1>
+    <div class="rotulo">Cozinha · 31/12/2026</div>
+<h1>Ceia de Ano Novo</h1>
     <p class="sub">Quinta, 31 de dezembro de 2026. Campinas: máxima prevista de 35 °C, cerca de 30 °C às 20h (previsão de 30/12).</p>
-    <p id="caderno"><a href="Caderno%20de%20T%C3%A9cnicas%20-%20Ceia%202026.html">Abrir o caderno de técnicas e trocas</a></p>
+    <p id="caderno"><a href="../caderno-tecnicas-ceia-2026/">Abrir o caderno de técnicas e trocas</a></p>
     <div class="people" id="people"></div>
   </header>
   <nav class="tabs" role="tablist" id="tabs"></nav>
