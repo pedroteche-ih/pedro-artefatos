@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 
 MARCA = "/* quadriculado */"
+META = '<meta name="estilo" content="quadriculado">'
 TOKENS = ["teal-bg", "teal", "bg", "panel", "line", "ink", "dim", "warn", "serif", "sans"]
 MONO = '"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
 
@@ -50,12 +51,19 @@ input[type=search],textarea{border-style:solid}
 """
 
 
-def converter(caminho: Path, rotulo: str | None) -> None:
+def usa_tokens_cozinha(s: str) -> bool:
+    """O conversor só sabe lidar com o vocabulário de tokens dos artefatos da cozinha."""
+    return all(re.search(r"--" + t + r"\s*:", s) for t in ("bg", "ink", "dim", "line"))
+
+
+def converter(caminho: Path, rotulo: str | None = None) -> None:
     s = caminho.read_text(encoding="utf-8")
     if MARCA in s:
         # reaplica só o bloco de ajustes e o mapeamento (permite evoluir o estilo)
         s = re.sub(re.escape(MARCA) + r".*?(?=</style>)", lambda m: AJUSTES, s, count=1, flags=re.S)
         s = re.sub(r":root\{--c-bg:[^}]*\}", lambda m: ROOT, s, count=1)
+        if META not in s:
+            s = re.sub(r"(<meta[^>]+charset[^>]*>)", lambda m: m.group(1) + META, s, count=1, flags=re.I)
         caminho.write_text(s, encoding="utf-8")
         print(f"atualizado: {caminho.name}")
         return
@@ -69,6 +77,7 @@ def converter(caminho: Path, rotulo: str | None) -> None:
     # override antigo da barra do site, de quando o artefato foi publicado com base.css
     s = re.sub(r"\.ha-nav\{[^}]*\}\s*", "", s)
     s = s.replace("</style>", AJUSTES + "</style>", 1)
+    s = re.sub(r"(<meta[^>]+charset[^>]*>)", lambda m: m.group(1) + META, s, count=1, flags=re.I)
     if rotulo:
         s = re.sub(r"(<header>\s*)(<h1>)", lambda m: f'{m.group(1)}<div class="rotulo">{rotulo}</div>\n{m.group(2)}', s, count=1)
     caminho.write_text(s, encoding="utf-8")

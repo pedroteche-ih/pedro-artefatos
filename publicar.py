@@ -23,8 +23,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent
+sys.path.insert(0, str(RAIZ))
 MANIFESTO = RAIZ / "artefatos.json"
 MARCA = "<!-- pedro-artefatos -->"
+ESTILO = '<meta name="estilo" content="quadriculado">'  # todo artefato publicado precisa declarar
 
 
 def slugify(texto: str) -> str:
@@ -93,10 +95,41 @@ def religar(fonte: str, itens: list) -> str:
     return fonte
 
 
+def garantir_estilo(origem: Path, item: dict) -> None:
+    """Regra do site: todo artefato publicado segue o estilo Quadriculado.
+    Converte automaticamente quando o artefato usa os tokens da cozinha;
+    caso contrário recusa a publicação."""
+    fonte = origem.read_text(encoding="utf-8")
+    if ESTILO in fonte:
+        return
+    import quadricular
+    if quadricular.usa_tokens_cozinha(fonte):
+        print(f"[estilo] {origem.name} não estava no Quadriculado: convertendo (backup .bak-quadriculado)")
+        quadricular.converter(origem, f'{item.get("categoria", "Artefato")}')
+        return
+    sys.exit(
+        f"[estilo] {origem.name} não segue o estilo Quadriculado e não dá para converter automaticamente.\n"
+        "Refaça o artefato seguindo ESTILO.md (use as variáveis de assets/estilo.css e declare "
+        f"{ESTILO} no <head>) e publique de novo."
+    )
+
+
+def avisos(fonte: str, nome: str) -> None:
+    visivel = re.sub(r"<script.*?</script>", "", fonte, flags=re.S | re.I)  # dados no JS podem ter emoji filtrado
+    emoji = set(re.findall(r"[\U0001F300-\U0001FAFF]", visivel))
+    if emoji:
+        print(f"[aviso] {nome}: emoji usado como sinal visual ({''.join(sorted(emoji))}); prefira quadradinhos coloridos.")
+    for m in set(re.findall(r"font-family\s*:\s*([^;}\"]+)", fonte)):
+        if "var(" not in m and "Departure" not in m and "mono" not in m.lower():
+            print(f"[aviso] {nome}: fonte fora do sistema: {m.strip()[:60]}")
+
+
 def construir_artefato(item: dict, itens: list) -> None:
     origem = Path(item["origem"]).expanduser()
     if not origem.exists():
         sys.exit(f"Origem não encontrada: {origem}")
+    garantir_estilo(origem, item)
+    avisos(origem.read_text(encoding="utf-8"), origem.name)
     destino = RAIZ / item["slug"] / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     html_ = religar(injetar(origem.read_text(encoding="utf-8"), item["titulo"]), itens)
@@ -215,6 +248,7 @@ def main() -> None:
             "atualizado": hoje,
         }
         itens = [i for i in itens if i["slug"] != slug] + [novo]
+        garantir_estilo(Path(a.arquivo).expanduser(), novo)  # antes de salvar: não suja o manifesto
         salvar(itens)
         msg = f"Publica {a.titulo}"
     for i in itens:
