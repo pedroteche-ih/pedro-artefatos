@@ -136,9 +136,19 @@ def construir_artefato(item: dict, itens: list) -> None:
     destino.write_text(html_, encoding="utf-8")
 
 
-def construir_indice(itens: list) -> None:
-    cats = sorted({i.get("categoria", "Outros") for i in itens})
+def construir_indice(itens: list, secoes: list | None = None) -> None:
+    secoes = secoes or []
+    cats = sorted({i.get("categoria", "Outros") for i in itens + secoes})
     cards = []
+    for s_ in secoes:  # seções (ex.: /receitas/) vêm primeiro, com destaque
+        cat = html.escape(s_.get("categoria", "Outros"))
+        cards.append(
+            f'<a class="card secao" href="{s_["slug"]}/" data-cat="{cat}">'
+            f'<div class="card-topo"><span class="rotulo">Seção · {cat}</span></div>'
+            f'<h3>{html.escape(s_["titulo"])}</h3>'
+            f'<p>{html.escape(s_.get("descricao", ""))}</p>'
+            f'<div class="card-pe"><span>{s_["n"]} receitas</span><span class="abrir">Abrir →</span></div></a>'
+        )
     for n, i in enumerate(sorted(itens, key=lambda x: x.get("atualizado", ""), reverse=True), 1):
         cat = html.escape(i.get("categoria", "Outros"))
         cards.append(
@@ -182,6 +192,8 @@ def construir_indice(itens: list) -> None:
 .card p{{font-size:14px;color:var(--fg-3);margin:0 0 18px;flex:1}}
 .card-pe{{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);letter-spacing:.08em;text-transform:uppercase}}
 .card[hidden]{{display:none}}
+.card.secao{{background:color-mix(in srgb,var(--mint) 7%,var(--panel))}}
+.card.secao .rotulo{{color:var(--mint-ink)}}
 footer{{margin-top:48px;font-size:12px;color:var(--fg-3)}}
 </style></head>
 <body>
@@ -194,7 +206,7 @@ footer{{margin-top:48px;font-size:12px;color:var(--fg-3)}}
 </header>
 <div class="barra-filtros">
 <div class="filtros"><button class="on" data-f="*">Todos</button>{filtros}</div>
-<span class="contagem" id="contagem">{len(itens):02d} itens</span>
+<span class="contagem" id="contagem">{len(itens)+len(secoes):02d} itens</span>
 </div>
 <main class="grade">
 {chr(10).join(cards)}
@@ -253,7 +265,11 @@ def main() -> None:
         msg = f"Publica {a.titulo}"
     for i in itens:
         construir_artefato(i, itens)
-    construir_indice(itens)
+    import publicar_receitas
+    rs = publicar_receitas.construir(TEMA_JS.replace("../", "../../"), BOTAO_TEMA)
+    secoes = [{"slug": "receitas", "titulo": "Receitas", "categoria": "Cozinha", "n": len(rs),
+               "descricao": "As favoritas da casa, com porções ajustáveis.", "atualizado": hoje}] if rs else []
+    construir_indice(itens, secoes)
     print(f"{len(itens)} artefato(s) construído(s) em {RAIZ}")
     if a.push:
         git_push(msg)

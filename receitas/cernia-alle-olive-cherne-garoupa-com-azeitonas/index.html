@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="estilo" content="quadriculado">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cernia alle Olive (Cherne/Garoupa com Azeitonas) · Receitas</title>
+<link rel="preload" href="../../assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro';document.documentElement.dataset.tema=t;})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
+<style>
+.heroi{padding:48px 0 8px}
+.heroi h1{margin:0 0 14px}
+.heroi .sub p{margin:0 0 8px}
+.ficha{display:flex;flex-wrap:wrap;padding:1px 0 0 1px;margin:20px 0 0}
+.ficha div{flex:1 1 170px;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px;background:var(--panel)}
+.ficha dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3)}
+.ficha dd{margin:2px 0 0;color:var(--fg)}
+.ficha .larga{flex-basis:100%}
+.porcoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.porcoes .rotulo{margin:0 8px 0 0}
+.porcoes button{width:44px;min-height:44px;padding:0;font-size:20px}
+.porcoes output{min-width:44px;text-align:center;font-size:26px;color:var(--fg);font-variant-numeric:tabular-nums}
+.porcoes .volta{width:auto;padding:0 14px;font-size:12px;margin-left:auto}
+.porcoes .volta[hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(240px,2fr) 3fr;gap:40px;margin-top:28px}
+@media (max-width:720px){.cols{grid-template-columns:1fr;gap:28px}}
+.cols h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-3);margin:0 0 10px}
+.cols h2::before{content:"["}.cols h2::after{content:"]"}
+.ing h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:22px 0 4px}
+.ing ul{list-style:none;margin:0;padding:0}
+.ing li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line-2)}
+.ing li .q{text-align:right;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+.ing li .s{display:block;font-size:13px;color:var(--fg-3)}
+.escalado .ing li .s.num{display:none}
+.passos ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:0 0 18px}
+.passos li::before{content:counter(p,decimal-leading-zero);color:var(--accent);font-size:13px;padding-top:2px}
+.notas{margin-top:40px;display:grid;gap:0;padding:1px 0 0 1px}
+.notas section{border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--panel);padding:16px 18px}
+.notas h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);margin:0 0 8px}
+.notas p{margin:0 0 8px}.notas ul,.notas ol{margin:0;padding-left:18px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:40px}
+.fotos img{width:100%;border:1px solid var(--line);display:block}
+.rodape{margin-top:48px;font-size:12px;color:var(--fg-3)}
+</style></head>
+<body data-base="2">
+<nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Receitas</a></div>
+<div class="ha-titulo">Cernia alle Olive (Cherne/Garoupa com Azeitonas)</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
+<header class="heroi"><div class="rotulo">Receita · Favorita</div><h1>Cernia alle Olive (Cherne/Garoupa com Azeitonas)</h1>
+<div class="sub"><p># Cernia alle Olive (Cherne/Garoupa com Azeitonas)</p></div><dl class="ficha"><div class="larga"><dt>Fonte</dt><dd><em>Silver Spoon</em> (Jacques Pépin — edição do livro "Silver Spoon") — a receita original serve 4 com 4 filés; aqui adaptada para 2 filés.</dd></div><div><dt>Tipo</dt><dd>adaptação da receita do livro, feita por Pedro para o olhete</dd></div></dl></header>
+<div class="porcoes"><span class="rotulo">Filés</span><button id="menos" aria-label="Menos">−</button><output id="n">2</output><button id="mais" aria-label="Mais">+</button><button id="volta" class="volta" hidden>Voltar a 2</button></div>
+<main class="cols">
+<div class="ing"><h2>Ingredientes</h2><ul><li><span>Cherne/garoupa (ou olhete, que é o que o Pedro tem)</span><span class="q" data-q="2 filés">2 filés</span></li><li><span>Farinha de trigo, para polvilhar</span><span class="q" data-q=""></span></li><li><span>Azeite</span><span class="q" data-q="1 colher de sopa">1 colher de sopa</span></li><li><span>Cebola, picada fina</span><span class="q" data-q="½">½</span></li><li><span>Tomate pelado maduro, sem pele e picado<span class="s num">7 oz</span></span><span class="q" data-q="200 g">200 g</span></li><li><span>Água quente</span><span class="q" data-q=""></span></li><li><span>Sal e pimenta</span><span class="q" data-q=""></span></li><li><span>Azeitonas verdes ou pretas, sem caroço (≈150 ml — pode arredondar para ⅔ xícara)</span><span class="q" data-q="⅝ xícara">⅝ xícara</span></li><li><span>Sal e pimenta a gosto</span><span class="q" data-q=""></span></li></ul></div>
+<div class="passos"><h2>Modo de preparo</h2><ol><li><span>Polvilhe os filés levemente com farinha.</span></li><li><span>Aqueça o azeite numa panela, em fogo baixo. Adicione a cebola e refogue mexendo de vez em quando, por 2–3 minutos (metade do tempo original).</span></li><li><span>Misture o tomate e cozinhe por 5 minutos.</span></li><li><span>Adicione o peixe, 1 colher de sopa de água quente e as azeitonas. Tempere com sal e pimenta a gosto.</span></li><li><span>Tampe e cozinhe em fogo brando por cerca de 15 minutos (metade do tempo original). Como o filé é grosso, cheque se está opaco por dentro perto dos 12–15 min — pode precisar de mais.</span></li><li><span>Remova a tampa e, se o caldo estiver muito ralo, aumente o fogo para médio-alto e cozinhe mais alguns minutos até os sucos engrossarem.</span></li><li><span>Transfira o peixe e o molho para um prato de servir aquecido.</span></li></ol></div>
+</main>
+<div class="notas"><section><h3>Por que esta versão</h3><p>O filé de olhete é grosso (cerca de 2 dedos), mais grosso e mais "pegajoso" que uma posta fina de garoupa. Então o tempo de cozimento não deve ser cortado cegamente no meio: vale checar o ponto por volta dos 12–15 min, em vez de apostar que 15 minutos batem sempre. O molho de tomate com azeitona combina bem com a gordura do olhete.</p></section><section><h3>Notas</h3><ul><li>A cebola é refogada só 2–3 min porque é meia cebola e meia dosagem: o original leva 4 cebolas para 4 filés.</li><li>Não há manteiga no original — o azeite é a única gordura.</li><li>O "1 colher de sopa de água quente" ajuda a soltar os pedaços de tomate e criar a base do molho; não pule.</li></ul></section></div>
+
+<p class="rodape">Do acervo de receitas favoritas do Pedro. Receitas de livro aparecem com crédito à obra original.</p>
+<script>
+const F="¼½¾⅓⅔⅛⅜⅝⅞",FV=[.25,.5,.75,1/3,2/3,.125,.375,.625,.875];
+const NUM=new RegExp(`(\\d+(?:[.,]\\d+)?)\\s?([${F}])?|([${F}])`,"g");
+function val(a,b,c){let v=a?parseFloat(a.replace(",",".")):0;const fr=b||c;if(fr)v+=FV[F.indexOf(fr)];return v}
+function fmt(v,u){
+  if(/^(g|ml|mg)$/i.test(u)&&v>=20)return String(Math.round(v/5)*5);
+  if(/^(kg|l)$/i.test(u))return (Math.round(v*10)/10).toString().replace(".",",");
+  const w=Math.floor(v+1e-9),r=v-w,opts=[[0,""],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,""]];
+  let best=opts[0];for(const o of opts)if(Math.abs(o[0]-r)<Math.abs(best[0]-r))best=o;
+  const W=best[0]===1?w+1:w;return (W?String(W):"")+best[1]||"0";
+}
+function escala(q,f){const u=(q.match(/[a-zA-Zçá]+/)||[""])[0];return q.replace(NUM,(m,a,b,c)=>fmt(val(a,b,c)*f,u)+(a&&!b&&/\s$/.test(m)?" ":""))}
+const base=+document.body.dataset.base;let n=base;
+function aplica(){
+  const f=n/base;document.getElementById("n").textContent=n;
+  document.body.classList.toggle("escalado",f!==1);
+  document.getElementById("volta").hidden=f===1;
+  document.querySelectorAll(".q[data-q]").forEach(e=>e.textContent=f===1?e.dataset.q:escala(e.dataset.q,f));
+}
+if(base){
+  document.getElementById("menos").onclick=()=>{if(n>1){n--;aplica()}};
+  document.getElementById("mais").onclick=()=>{if(n<48){n++;aplica()}};
+  document.getElementById("volta").onclick=()=>{n=base;aplica()};
+}
+</script>
+</body></html>
