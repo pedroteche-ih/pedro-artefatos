@@ -59,7 +59,7 @@ body{font-family:var(--mono,ui-monospace,Menlo,monospace);color:var(--fg-2,rgba(
 2. Escolha o tipo de tela antes de desenhar (explorar com filtros, consultar, planejar,
    comparar). Composição primeiro, decoração depois.
 3. Celular primeiro: 390px sem rolagem horizontal, alvos de toque de 44px ou mais.
-4. Publique: `python3 publicar.py add ARQ.html --titulo "…" --descricao "…" --categoria Cozinha --push`.
+4. Publique: `python3 publicar.py add ARQ.html --titulo "…" --descricao "…" --categoria Fermentação --push` (categorias em `homepage.CATEGORIAS`: Receitas, Fermentação, Cardápios, Técnicas, Casa, Estúdio). O item vira um artigo interativo na homepage, com capa tirada automaticamente.
 
 Artefatos antigos com os tokens da cozinha (`--bg --ink --dim --line --teal …`) são
 convertidos por `quadricular.py` (o `publicar.py` chama sozinho).

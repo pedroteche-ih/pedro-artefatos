@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Receitas</title>
 <link rel="preload" href="../assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro';document.documentElement.dataset.tema=t;})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
+<link rel="stylesheet" href="../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro',r=document.documentElement;r.dataset.tema=t;if(location.hash==='#capa')r.classList.add('modo-capa');})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
 <style>
 .heroi{padding:72px 0 40px}.heroi h1{margin:0 0 16px}.heroi .sub{margin:0}
 .heroi .rotulo{color:var(--mint-ink)}
@@ -28,7 +28,7 @@
 .card[hidden]{display:none}
 </style></head>
 <body>
-<nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Artefatos</a></div>
+<nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Início</a></div>
 <div class="ha-titulo">Receitas</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
 <header class="heroi"><div class="rotulo">Cozinha</div><h1>Receitas</h1>
 <p class="sub">As favoritas da casa: de livros da estante e adaptações próprias, com porções ajustáveis.</p></header>

@@ -462,7 +462,7 @@ def pagina_indice(rs: list[dict], tema_js: str, botao_tema: str) -> str:
 .card[hidden]{{display:none}}
 </style></head>
 <body>
-<nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Artefatos</a></div>
+<nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../">← Início</a></div>
 <div class="ha-titulo">Receitas</div><div class="ha-lado">{botao_tema}</div></nav>
 <header class="heroi"><div class="rotulo">Cozinha</div><h1>Receitas</h1>
 <p class="sub">As favoritas da casa: de livros da estante e adaptações próprias, com porções ajustáveis.</p></header>
@@ -524,4 +524,4 @@ def construir(tema_js: str, botao_tema: str) -> list[dict]:
 if __name__ == "__main__":
     sys.path.insert(0, str(RAIZ))
     from publicar import TEMA_JS, BOTAO_TEMA
-    construir(TEMA_JS.replace("../", ""), BOTAO_TEMA)
+    construir(TEMA_JS, BOTAO_TEMA)

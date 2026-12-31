@@ -3,15 +3,16 @@
     "slug": "calendario-fermentacao",
     "titulo": "Calendário de fermentação",
     "descricao": "O que fermentar em cada mês, com base na sazonalidade do CEAGESP e no clima de Campinas.",
-    "categoria": "Cozinha",
+    "categoria": "Fermentação",
     "origem": "~/Documents/Cozinha/Calendário de fermentação.html",
-    "atualizado": "2026-12-30"
+    "atualizado": "2026-12-30",
+    "destaque": true
   },
   {
     "slug": "ceia-de-ano-novo-2026",
     "titulo": "Ceia de Ano Novo 2026",
     "descricao": "Cardápio frio para uma noite de verão: receitas, compras e plano que se ajustam ao número de pessoas.",
-    "categoria": "Cozinha",
+    "categoria": "Cardápios",
     "origem": "~/Documents/Cozinha/Ceia de Ano Novo 2026.html",
     "atualizado": "2026-12-30"
   },
@@ -19,7 +20,7 @@
     "slug": "caderno-tecnicas-ceia-2026",
     "titulo": "Caderno de técnicas da ceia",
     "descricao": "Por que cada técnica da ceia funciona, que trocas de ingrediente dão certo, peixes da estação e prazos de segurança.",
-    "categoria": "Cozinha",
+    "categoria": "Técnicas",
     "origem": "~/Documents/Cozinha/Caderno de Técnicas - Ceia 2026.html",
     "atualizado": "2026-12-31"
   }
