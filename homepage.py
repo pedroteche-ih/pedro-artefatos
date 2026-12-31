@@ -159,10 +159,10 @@ def construir(itens: list, receitas: list, tema_js: str, botao_tema: str) -> Non
             cards = "".join(
                 card(f'receitas/{r["slug"]}/', "Receita favorita", r["titulo"],
                      re.split(r"\s*[(—|]", re.sub("<[^>]+>", "", r["fonte"]), 1)[0].strip() or "Receita da casa",
-                     f'{sum(len(g["itens"]) for g in r["grupos"])} ingredientes',
+                     __import__("publicar_receitas").resumo(r),
                      (f'<div class="capa"><img src="receitas/{r["slug"]}/{e(r["fotos"][0])}" alt="" loading="lazy"></div>'
                       if r["fotos"] else f'<div class="capa vazia"><span>{k:02d}</span></div>'))
-                for k, r in enumerate(receitas[:3], 1))
+                for k, r in enumerate(receitas[:6], 1))
             botao = f'<a class="botao" href="receitas/">Todas as {len(receitas)} receitas →</a>'
             classe = " receitas"
         else:

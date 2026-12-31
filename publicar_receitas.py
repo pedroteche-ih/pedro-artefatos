@@ -223,8 +223,8 @@ CSS = """
 .heroi .lead{font-size:17px;color:var(--fg-2);max-width:56ch}
 .heroi .lead p{margin:0 0 8px}
 .numeros{display:flex;gap:0;padding:1px 0 0 1px;flex-wrap:wrap}
-.numeros div{flex:0 1 140px;min-width:0;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px}\n@media (max-width:820px){.numeros div{flex:1 1 0}}
-.numeros b{display:block;font-size:26px;line-height:1.1;color:var(--fg)}
+.numeros div{flex:0 1 auto;min-width:120px;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px}\n@media (max-width:820px){.numeros div{flex:1 1 0}}
+.numeros b{display:block;font-size:26px;line-height:1.1;color:var(--fg);white-space:nowrap}
 .numeros span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .img{position:relative;min-height:360px;overflow:hidden}
@@ -238,6 +238,9 @@ CSS = """
 .img.vazia .leg{font-size:11px;color:var(--fg-3);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:820px){.heroi{grid-template-columns:1fr}.heroi .txt{padding:24px 20px}.img{min-height:240px;order:-1}}
 
+.corpo[hidden]{display:none}
+.corpo.guia{grid-template-columns:2fr minmax(260px,1fr)}
+.corpo.guia .outras{margin-top:0}
 .corpo{display:grid;grid-template-columns:minmax(340px,1fr) 1.9fr;gap:28px;margin-top:28px;align-items:start}
 @media (max-width:820px){.corpo{grid-template-columns:1fr}.corpo aside{display:contents}.ficha{order:1}.artigo{order:2}.outras{order:3;margin-top:0}}
 .ficha{position:sticky;top:calc(var(--ha-nav-h,0px) + 16px);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--mint)}
@@ -345,11 +348,32 @@ def placa(r: dict, n: int) -> str:
             f'<ul>{itens}</ul><div class="leg">Sem foto ainda</div></div>')
 
 
+def resumo(r: dict) -> str:
+    n_ing = sum(len(g["itens"]) for g in r["grupos"])
+    if not n_ing and not r["passos"]:
+        return f'Guia · {len(r["notas"])} seções'
+    return f'{n_ing} ingredientes · {len(r["passos"])} passos'
+
+
+def guia_html(r: dict, lista_outras: str) -> str:
+    """Receita-guia (princípios, variantes): sem ficha de ingredientes, só o texto em seções."""
+    sec = "".join(f"<h2>{t or 'Nota'}</h2><div class=\"notas\"><section>{c}</section></div>" for t, c in r["notas"])
+    fonte = f"<p><strong>Fonte:</strong> {r['fonte']}</p>" if r["fonte"] else ""
+    meta = "".join(f"<p><strong>{html.escape(k)}:</strong> {v}</p>" for k, v in r["meta"] if k != "Tipo")
+    return (f'<div class="corpo guia"><article class="artigo" id="preparo">{sec}'
+            f'<div class="fonte-full">{fonte}{meta}<p>Do acervo de receitas favoritas do Pedro.</p></div></article>'
+            f'<aside>{f"<nav class=\"outras\"><span class=\"rotulo\">Outras favoritas</span>{lista_outras}</nav>" if lista_outras else ""}</aside></div>')
+
+
 def pagina_receita(r: dict, n: int, outras: list, tema_js: str, botao_tema: str) -> str:
     e = html.escape
     n_ing = sum(len(g["itens"]) for g in r["grupos"])
+    guia = not n_ing and not r["passos"]
     numeros = (f'<div><b>{n_ing}</b><span>ingredientes</span></div><div><b>{len(r["passos"])}</b><span>passos</span></div>'
                + (f'<div><b>{r["base"]}</b><span>{e(r["unidade"])}</span></div>' if r["base"] else ""))
+    if guia:
+        numeros = f'<div><b>{len(r["notas"])}</b><span>seções</span></div>'
+
     tempo = [v for k, v in r["meta"] if re.search(r"preparo|cozimento|tempo|matura", k, re.I)]
     if tempo and len(tempo) == 1:
         numeros += f'<div><b>{tempo[0]}</b><span>tempo</span></div>'
@@ -397,7 +421,8 @@ def pagina_receita(r: dict, n: int, outras: list, tema_js: str, botao_tema: str)
  {placa(r, n)}
 </header>
 
-<div class="corpo">
+{guia_html(r, lista_outras) if guia else ""}
+<div class="corpo"{' hidden' if guia else ''}>
  <aside>
   <div class="ficha">
    <div class="cab"><span class="rotulo">Ficha da receita</span><button onclick="print()">Imprimir</button></div>
@@ -430,7 +455,7 @@ def pagina_indice(rs: list[dict], tema_js: str, botao_tema: str) -> str:
         f'<a class="card" href="{r["slug"]}/" data-busca="{e((r["titulo"] + " " + _txt(r["fonte"])).lower())}">'
         f'{capa(r, n)}<div class="info"><span class="rotulo">{e(tipo(r))}</span>'
         f'<h3>{e(r["titulo"])}</h3><p>{e(livro_curto(r)) or "Receita da casa"}</p>'
-        f'<div class="card-pe"><span>{sum(len(g["itens"]) for g in r["grupos"])} ingredientes · {len(r["passos"])} passos</span><span class="abrir">→</span></div></div></a>'
+        f'<div class="card-pe"><span>{resumo(r)}</span><span class="abrir">→</span></div></div></a>'
         for n, r in enumerate(rs, 1))
     return f"""<!doctype html>
 <html lang="pt-br"><head><meta charset="utf-8">{ESTILO}
@@ -478,20 +503,61 @@ document.getElementById('contagem').textContent=String(n).padStart(2,'0')+' rece
 """
 
 
+def _orientacao(dados: bytes) -> int:
+    """Lê a tag Orientation (0x0112) do EXIF de um JPEG; 1 se não houver."""
+    i = 2
+    while i + 4 <= len(dados) and dados[i] == 0xFF:
+        marca, tam = dados[i + 1], int.from_bytes(dados[i + 2:i + 4], "big")
+        if marca == 0xE1 and dados[i + 4:i + 10] == b"Exif\0\0":
+            t = dados[i + 10:i + 2 + tam]
+            o = "little" if t[:2] == b"II" else "big"
+            ifd = int.from_bytes(t[4:8], o)
+            for k in range(int.from_bytes(t[ifd:ifd + 2], o)):
+                e = ifd + 2 + 12 * k
+                if int.from_bytes(t[e:e + 2], o) == 0x0112:
+                    return int.from_bytes(t[e + 8:e + 10], o)
+        if marca == 0xDA:
+            break
+        i += 2 + tam
+    return 1
+
+
+def _sem_metadados(dados: bytes) -> bytes:
+    """Remove segmentos APP1 (EXIF/XMP, onde fica o GPS) e APP13 (IPTC) de um JPEG."""
+    out, i = bytearray(dados[:2]), 2
+    while i + 4 <= len(dados) and dados[i] == 0xFF:
+        marca, tam = dados[i + 1], int.from_bytes(dados[i + 2:i + 4], "big")
+        if marca == 0xDA:
+            out += dados[i:]
+            return bytes(out)
+        if marca not in (0xE1, 0xED):
+            out += dados[i:i + 2 + tam]
+        i += 2 + tam
+    return bytes(out + dados[i:])
+
+
 def copiar_foto(nome: str, destino: Path) -> bool:
+    """Copia foto própria para o site: endireita, reduz para 1400px (sips do macOS) e tira EXIF/GPS.
+    Sem dependência de Pillow (o Python do Hermes nem sempre tem um Pillow que funcione)."""
+    import subprocess
     origem = ACERVO / "fotos" / nome
     if not origem.exists():
         print(f"[receitas] foto não encontrada: {nome}")
         return False
-    try:
-        from PIL import Image, ImageOps
-        im = ImageOps.exif_transpose(Image.open(origem))
-        im.thumbnail((1400, 1400))
-        im.convert("RGB").save(destino / nome, "JPEG", quality=82)  # sem EXIF: tira GPS da casa
-        return True
-    except ImportError:
-        print(f"[receitas] sem Pillow: foto {nome} não publicada (não dá para limpar o GPS)")
+    alvo = destino / nome
+    rot = {3: "180", 6: "90", 8: "270"}.get(_orientacao(origem.read_bytes()))
+    cmd = ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-Z", "1400"] + (["-r", rot] if rot else [])
+    r = subprocess.run(cmd + [str(origem), "--out", str(alvo)], capture_output=True)
+    if r.returncode != 0 or not alvo.exists():
+        print(f"[receitas] sips falhou em {nome}: foto não publicada")
         return False
+    limpo = _sem_metadados(alvo.read_bytes())
+    alvo.write_bytes(limpo)
+    if b"Exif" in limpo[:65536] or b"GPS" in limpo[:65536]:
+        alvo.unlink()
+        print(f"[receitas] não consegui limpar o EXIF de {nome}: foto não publicada")
+        return False
+    return True
 
 
 def construir(tema_js: str, botao_tema: str) -> list[dict]:

@@ -17,9 +17,9 @@
 .heroi .lead{font-size:17px;color:var(--fg-2);max-width:56ch}
 .heroi .lead p{margin:0 0 8px}
 .numeros{display:flex;gap:0;padding:1px 0 0 1px;flex-wrap:wrap}
-.numeros div{flex:0 1 140px;min-width:0;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px}
+.numeros div{flex:0 1 auto;min-width:120px;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:10px 14px}
 @media (max-width:820px){.numeros div{flex:1 1 0}}
-.numeros b{display:block;font-size:26px;line-height:1.1;color:var(--fg)}
+.numeros b{display:block;font-size:26px;line-height:1.1;color:var(--fg);white-space:nowrap}
 .numeros span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .img{position:relative;min-height:360px;overflow:hidden}
@@ -33,6 +33,9 @@
 .img.vazia .leg{font-size:11px;color:var(--fg-3);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:820px){.heroi{grid-template-columns:1fr}.heroi .txt{padding:24px 20px}.img{min-height:240px;order:-1}}
 
+.corpo[hidden]{display:none}
+.corpo.guia{grid-template-columns:2fr minmax(260px,1fr)}
+.corpo.guia .outras{margin-top:0}
 .corpo{display:grid;grid-template-columns:minmax(340px,1fr) 1.9fr;gap:28px;margin-top:28px;align-items:start}
 @media (max-width:820px){.corpo{grid-template-columns:1fr}.corpo aside{display:contents}.ficha{order:1}.artigo{order:2}.outras{order:3;margin-top:0}}
 .ficha{position:sticky;top:calc(var(--ha-nav-h,0px) + 16px);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--mint)}
@@ -99,6 +102,7 @@
  <div class="img vazia" aria-hidden="true"><div class="nro">01</div><ul><li>Feijão branco seco</li><li>Azeite</li><li>Cebolas raladas</li><li>Alho ralados</li><li>Tomates bem maduros</li></ul><div class="leg">Sem foto ainda</div></div>
 </header>
 
+
 <div class="corpo">
  <aside>
   <div class="ficha">
@@ -106,7 +110,7 @@
    <div class="sec porcoes"><span class="lbl">Porções</span><button id="menos" aria-label="Menos">−</button><output id="n">6</output><button id="mais" aria-label="Mais">+</button><button id="volta" class="volta" hidden>Voltar</button></div>
    <div class="sec ing"><ul><li><span>Feijão branco seco (cannellini ou navy/haricot)<span class="s num">cerca de 2½ xícaras</span></span><span class="q" data-q="500g">500g</span></li><li><span>Azeite</span><span class="q" data-q="3 colheres de sopa">3 colheres de sopa</span></li><li><span>Cebolas raladas</span><span class="q" data-q="2">2</span></li><li><span>Alho ralados</span><span class="q" data-q="2 dentes">2 dentes</span></li><li><span>Tomates bem maduros, cortados ao meio e ralados (descartar a casca)</span><span class="q" data-q="3">3</span></li><li><span>Páprica doce</span><span class="q" data-q="1 colher de chá">1 colher de chá</span></li><li><span>Gengibre em pó</span><span class="q" data-q="1 colher de chá">1 colher de chá</span></li><li><span>Cúrcuma em pó</span><span class="q" data-q="1 colher de chá">1 colher de chá</span></li><li><span>Cominho em pó</span><span class="q" data-q="½ colher de chá">½ colher de chá</span></li><li><span>Extrato de tomate concentrado</span><span class="q" data-q="2 colheres de sopa cheias">2 colheres de sopa cheias</span></li><li><span>Salsa picada</span><span class="q" data-q="1 colher de sopa cheia">1 colher de sopa cheia</span></li><li><span>Coentro picado</span><span class="q" data-q="1 colher de sopa cheia">1 colher de sopa cheia</span></li><li><span>Sal e pimenta a gosto</span><span class="q" data-q=""></span></li><li><span>Pão, para servir</span><span class="q" data-q=""></span></li></ul></div>
   </div>
-  <nav class="outras"><span class="rotulo">Outras favoritas</span><a href="../roasted-root-vegetables/"><small>Do livro</small><span>Roasted Root Vegetables</span></a><a href="../cernia-alle-olive-cherne-garoupa-com-azeitonas/"><small>Adaptação</small><span>Cernia alle Olive (Cherne/Garoupa com Azeitonas)</span></a></nav>
+  <nav class="outras"><span class="rotulo">Outras favoritas</span><a href="../berbere-spice-mix/"><small>Do livro</small><span>Berbere Spice Mix</span></a><a href="../lentils-with-rice-and-onions-from-cyprus-fakes-moutzentra/"><small>Do livro</small><span>Lentils with Rice and Onions from Cyprus (Φακές μουτζέντρα / Fakes moutzentra)</span></a><a href="../caldos-base-vegetable-fish-chicken-meat-stock/"><small>Do livro</small><span>Caldos-base (Vegetable, Fish, Chicken, Meat Stock)</span></a><a href="../roasted-root-vegetables/"><small>Do livro</small><span>Roasted Root Vegetables</span></a></nav>
  </aside>
  <article class="artigo" id="preparo">
   <h2>Modo de preparo</h2>
