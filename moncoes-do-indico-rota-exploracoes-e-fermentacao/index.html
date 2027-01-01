@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"><!-- pedro-artefatos --><link rel="preload" href="../assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro',r=document.documentElement;r.dataset.tema=t;if(location.hash==='#capa')r.classList.add('modo-capa');})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
+<meta name="estilo" content="quadriculado">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Monções do Índico: rota, explorações e fermentação</title>
+<style>
+:root{--mono:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+body{margin:0 auto;padding:0 16px 64px;max-width:1120px;font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--fg-2,rgba(227,227,227,.78));background:var(--bg,#1a1a1a)}
+@media (min-width:760px){body{padding:0 32px 96px}}
+b,strong{font-weight:400;color:var(--fg,#e3e3e3)}
+a{color:var(--sky-ink,#B5DAFE);text-underline-offset:3px}
+h1{font-weight:400;font-size:clamp(30px,7vw,56px);line-height:1.05;text-transform:uppercase;color:var(--fg,#e3e3e3);margin:36px 0 12px;text-wrap:balance}
+h2{font-weight:400;font-size:clamp(19px,3vw,26px);line-height:1.2;color:var(--fg,#e3e3e3);margin:34px 0 10px;text-wrap:balance}
+h3{font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.55));margin:16px 0 4px}
+p{margin:0 0 10px;text-wrap:pretty}
+.rotulo{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.55))}
+.rotulo::before{content:"["}.rotulo::after{content:"]"}
+.sub{font-size:clamp(15px,2vw,17px);max-width:66ch}
+.mut{color:var(--fg-3,rgba(227,227,227,.55))}
+.painel{background:var(--panel,#141414);border:1px solid var(--line,rgba(227,227,227,.42));padding:16px 18px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(227,227,227,.42));padding:3px 9px;font-size:12px;background:var(--panel,#141414);color:var(--fg-2,rgba(227,227,227,.78))}
+.ponto{display:inline-block;width:10px;height:10px;background:currentColor;flex:none}
+.c-mint{color:var(--mint-ink,#6DDB8F)}.c-pink{color:var(--pink-ink,#F87683)}.c-orange{color:var(--orange-ink,#FFAB70)}.c-sky{color:var(--sky-ink,#B5DAFE)}.c-slate{color:var(--slate,#99A4B2)}
+button{font:inherit;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg,#e3e3e3);background:transparent;border:1px dashed var(--line,rgba(227,227,227,.42));padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-style:solid;border-color:var(--fg,#e3e3e3)}
+button[aria-pressed="true"],button[aria-selected="true"]{border-style:solid;border-color:var(--sky-ink,#B5DAFE);background:var(--surface-2,rgba(227,227,227,.08))}
+:focus-visible{outline:2px solid var(--sky-ink,#B5DAFE);outline-offset:2px}
+.abas{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line,rgba(227,227,227,.42));border-right:0;border-bottom:0;margin:22px 0 22px;position:sticky;top:var(--ha-nav-h,0px);z-index:5;background:var(--bg,#1a1a1a)}
+.abas button{border:0;border-right:1px solid var(--line,rgba(227,227,227,.42));border-bottom:1px solid var(--line,rgba(227,227,227,.42));min-height:50px;text-transform:none;letter-spacing:0;font-size:13px;padding:4px 6px}
+.abas button[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--sky-ink,#B5DAFE)}
+@media (max-width:560px){.abas button{font-size:11.5px;padding:2px}}
+section[hidden]{display:none}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filtros button{min-height:40px;font-size:12px}
+
+/* rota */
+.rota{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:24px;align-items:start}
+@media (max-width:760px){.rota{grid-template-columns:1fr}}
+.rota svg{width:100%;height:auto;display:block}
+.rota svg text{font-family:var(--mono);fill:var(--fg,#e3e3e3);font-size:12px}
+.rota svg .no{fill:var(--panel,#141414);stroke:var(--sky-ink,#B5DAFE);stroke-width:1.5;cursor:pointer}
+.rota svg g:hover .no,.rota svg g:focus .no{fill:var(--surface-2,rgba(227,227,227,.12))}
+.rota svg .anel{fill:none;stroke:var(--line,rgba(227,227,227,.42));stroke-width:1;stroke-dasharray:4 5}
+.reg{border-top:1px solid var(--line-2,rgba(227,227,227,.16));padding:10px 0}
+.reg:first-child{border-top:0;padding-top:0}
+.reg .t{color:var(--fg,#e3e3e3)}
+.nota{border-left:2px solid var(--orange-ink,#FFAB70);padding:2px 0 2px 12px;margin:14px 0}
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.princ .painel{margin:0}
+
+/* experimentos */
+.exp{padding:0;margin:0 0 14px}
+.exp summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;min-height:44px}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary .sem{grid-row:1/3;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.55));min-width:74px}
+.exp summary .tit{color:var(--fg,#e3e3e3);font-size:17px;line-height:1.3}
+.exp summary .tags{display:flex;flex-wrap:wrap;gap:6px}
+.exp[open] summary{border-bottom:1px solid var(--line-2,rgba(227,227,227,.16))}
+.exp .corpo{padding:6px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+@media (max-width:760px){.exp .corpo{grid-template-columns:1fr}.exp summary{grid-template-columns:1fr}.exp summary .sem{grid-row:auto}}
+.exp .corpo .larg{grid-column:1/-1}
+.exp .src{font-size:12px;color:var(--fg-3,rgba(227,227,227,.55))}
+.src a{white-space:nowrap}
+.precos{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.idx{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line-2,rgba(227,227,227,.16));padding:2px 8px;font-size:12px}
+.idx i{font-style:normal;display:inline-block;min-width:34px;text-align:center;padding:0 4px;color:#1a1a1a}
+.i-bom i{background:var(--mint,#6DDB8F)}.i-neu i{background:var(--slate,#99A4B2)}.i-caro i{background:var(--pink,#F87683)}
+.ver{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+
+/* gantt */
+.gantt{min-width:760px}
+.g-row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line-2,rgba(227,227,227,.16));min-height:34px}
+.g-row .lab{padding:6px 10px 6px 0;font-size:12.5px;line-height:1.3;position:sticky;left:0;background:var(--panel,#141414);z-index:2;color:var(--fg-2,rgba(227,227,227,.78))}
+.g-row .tl{position:relative;min-height:34px}
+.g-head .tl{height:38px}
+.g-mes{position:absolute;top:2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.55));border-left:1px solid var(--line,rgba(227,227,227,.42));padding-left:5px;height:34px}
+.barra{position:absolute;top:10px;height:14px}
+.b-ferm{background:repeating-linear-gradient(45deg,var(--slate,#99A4B2) 0 3px,transparent 3px 7px);border:1px solid var(--slate,#99A4B2)}
+.b-prova{background:var(--mint,#6DDB8F);height:14px}
+.b-dia{width:14px;height:14px;background:var(--orange-ink,#FFAB70);top:10px}
+.b-ini{width:8px;height:14px;background:var(--sky-ink,#B5DAFE);top:10px}
+.marca{position:absolute;top:6px;bottom:0;width:0;border-left:1px dashed var(--pink-ink,#F87683)}
+.marca em{position:absolute;top:-2px;left:4px;font-style:normal;font-size:10.5px;color:var(--pink-ink,#F87683);white-space:nowrap}
+.mexp{position:absolute;top:9px;width:14px;height:14px;transform:rotate(45deg);background:var(--sky-ink,#B5DAFE)}
+.mexp-l{position:absolute;top:24px;font-size:9.5px;transform:translateX(-50%);color:var(--fg-3,rgba(227,227,227,.55))}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:10px 0 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg .sw{display:inline-block;width:18px;height:10px}
+
+/* preços */
+.rolagem{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:13px;background:var(--panel,#141414);width:100%}
+th,td{border:1px solid var(--line-2,rgba(227,227,227,.16));padding:6px 10px;text-align:left;vertical-align:top}
+th{font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.55))}
+td.v{text-align:center;color:#1a1a1a;min-width:64px}
+td.v.bom{background:var(--mint,#6DDB8F)}td.v.neu{background:var(--slate,#99A4B2)}td.v.caro{background:var(--pink,#F87683)}
+.fontes li{margin:0 0 7px}
+.fontes ul{padding-left:18px;margin:0}
+.bot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+html.modo-capa .abas{top:0}
+@media print{body{color:#111;background:#fff}.abas,.filtros,.bot{display:none}section[hidden]{display:block}}
+</style>
+</head>
+<body><nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../#cardapios">← Cardápios</a></div><div class="ha-titulo">Monções do Índico: rota, explorações e fermentação</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
+<header>
+  <div class="rotulo" style="margin-top:28px">Cozinha · jan 2027</div>
+  <h1>Monções do Índico</h1>
+  <p class="sub">Uma rota de estudo até o jantar de outono: o que cozinhar nos almoços de teste, de onde vem cada prato, por que vale testá-lo e o que precisa ser fermentado com antecedência. O cardápio final sai dos testes, não está decidido.</p>
+</header>
+
+<nav class="abas" role="tablist" aria-label="Seções">
+  <button role="tab" aria-selected="true" data-aba="rota">Rota</button>
+  <button role="tab" aria-selected="false" data-aba="exp">Experimentos</button>
+  <button role="tab" aria-selected="false" data-aba="ferm">Fermentação</button>
+  <button role="tab" aria-selected="false" data-aba="precos">Preços</button>
+  <button role="tab" aria-selected="false" data-aba="fontes">Fontes</button>
+</nav>
+
+<section id="sec-rota">
+  <div class="rota">
+    <div class="painel" style="padding:10px">
+      <svg id="mapa" viewBox="0 0 400 400" role="img" aria-label="Círculo da rota: Gujarat, Paquistão, Emirados, Etiópia, Moçambique, Kerala"></svg>
+      <p class="mut" style="font-size:12px;margin:6px 4px 0">Esquema, não mapa. Clique numa região para ver seus experimentos.</p>
+    </div>
+    <div id="regs"></div>
+  </div>
+
+  <h2>Por que um círculo pelo Índico</h2>
+  <p>A monção (ventos sazonais) é o motor histórico do comércio no oceano Índico: já no tempo de Estrabão ela era conhecida e usada nas rotas, e mercadores gujaratis levavam especiarias e seda entre a Ásia, a Arábia e o Egito <a href="#fontes">[23]</a>. Os portugueses chegaram depois, primeiro a Calicute; Gujarat era ainda mais importante para o comércio. A rota desta mesa segue esse círculo: sai da Índia, passa pelo Golfo e pelo Chifre da África, desce pela costa africana e volta a Kerala.</p>
+  <div class="nota"><b>Etiópia</b> não fica na costa do Índico. Entra pelo Mar Vermelho (portos citados no mesmo comércio <a href="#fontes">[23]</a>) e porque doro wot e shiro já são pratos fixos da casa: servem de âncora conhecida no meio de cozinhas novas.</div>
+
+  <h2>Regras do estudo</h2>
+  <div class="princ">
+    <div class="painel"><h3>Estação</h3><p>É outono em Campinas, mesmo que faça calor. Os pratos e os ingredientes são pensados para o outono; a data do jantar é flexível (20/03 ou depois da Páscoa).</p></div>
+    <div class="painel"><h3>Preço</h3><p>Hortifruti varia muito no ano. Cada experimento mostra o índice de preço do mês e os ensaios de base (cebola, tomate, folhas) vêm primeiro, quando estão mais baratos.</p></div>
+    <div class="painel"><h3>Fermentação</h3><p>Com tempo de sobra, fermentados e conservas são possibilidade, nunca obrigação. Só entram os que se justificam por um experimento.</p></div>
+    <div class="painel"><h3>Menu</h3><p>Entrada, principal, salada e sobremesa, no máximo dois pratos por course. Os experimentos testam candidatos; a mesa é decidida no ensaio geral, em março.</p></div>
+  </div>
+</section>
+
+<section id="sec-exp" hidden>
+  <div class="filtros" id="filtros"></div>
+  <div class="bot"><button id="abrir">Expandir tudo</button><button id="fechar">Recolher tudo</button></div>
+  <div id="lista"></div>
+  <p class="mut" style="font-size:13px">Pontos: <span class="ver c-mint"><span class="ponto"></span>origem conferida em fonte</span> · <span class="ver c-orange"><span class="ponto"></span>conhecimento geral, não verificado aqui</span>. <b>Tradição</b> = prato ou técnica como é feito na região. <b>Adaptação</b> = troca ou invenção nossa.</p>
+</section>
+
+<section id="sec-ferm" hidden>
+  <h2 style="margin-top:0">Quando começar cada fermentação</h2>
+  <p>Linha do tempo de janeiro a abril. O losango azul marca o almoço-ensaio da semana; as linhas tracejadas, as datas possíveis do jantar.</p>
+  <div class="painel" style="padding:10px 14px">
+    <div class="rolagem"><div class="gantt" id="gantt"></div></div>
+    <div class="leg">
+      <span><i class="sw b-ini" style="height:12px;width:8px"></i>início</span>
+      <span><i class="sw b-ferm" style="height:12px"></i>fermentando / maturando</span>
+      <span><i class="sw b-prova" style="height:12px"></i>janela de prova</span>
+      <span><i class="sw b-dia" style="height:12px;width:12px"></i>preparo de véspera</span>
+    </div>
+  </div>
+  <h2>Por que cada um</h2>
+  <div id="fcards"></div>
+</section>
+
+<section id="sec-precos" hidden>
+  <h2 style="margin-top:0">Índice de preço por mês</h2>
+  <p>CEAGESP São Paulo, atacado. 1,00 é a média do ano daquele produto; 0,70 está 30% abaixo; 1,40, 40% acima. É média histórica (ago/2022 em diante), não previsão: o ano tem anomalias, e o varejo soma sua margem.</p>
+  <div class="leg" style="margin:0 0 12px"><span class="c-mint"><span class="ponto"></span>até 0,90 (barato)</span><span class="c-slate"><span class="ponto"></span>0,91–1,10 (normal)</span><span class="c-pink"><span class="ponto"></span>1,11 ou mais (caro)</span></div>
+  <div class="rolagem"><table id="tprecos"></table></div>
+  <div class="nota">A cesta inteira do menu varia menos de 2,5% entre março e junho, então o mês do jantar quase não muda o total. O que muda é <b>item a item</b>: coentro e folhas estão caros em março, gengibre e pimenta dedo-de-moça ficam baratos em abril e março.</div>
+  <p class="mut" style="font-size:13px">Peixe e camarão não têm cotação no CEAGESP. Perto da Semana Santa (22–28/03/2027; Páscoa em 28/03, confirmar) a procura costuma subir.</p>
+</section>
+
+<section id="sec-fontes" hidden>
+  <h2 style="margin-top:0">Fontes e limites</h2>
+  <p>Cada origem citada nos experimentos foi conferida nas fontes abaixo quando há um ponto verde. O ponto laranja indica conhecimento geral que ainda precisa ser confirmado (nos livros da estante ou em pesquisa). As receitas em si não foram testadas.</p>
+  <div class="painel fontes"><ul id="lfontes"></ul></div>
+  <div class="nota"><b>Limites:</b> não foram verificados os capítulos dos livros da estante (India Cookbook, In Bibi's Kitchen) além do berbere já registrado. Prazos de loomi e tej não foram confirmados. O blog citado para o khaman tem menos peso que as demais fontes.</div>
+</section>
+
+<script>
+const REG={guj:'Gujarat',pak:'Paquistão',emi:'Emirados',eti:'Etiópia',moz:'Moçambique',ker:'Kerala',tra:'Transversal'};
+const REGS=[
+ {k:'guj',t:'Gujarat',d:'Costa oeste da Índia, com tradição antiga de comércio pelo oceano. Traz massas fermentadas de lentilha e grão-de-bico (dhokla) e chutneys.'},
+ {k:'pak',t:'Paquistão',d:'Punjab e Lahore: chaat, dahi vada, grão-de-bico no molho e peixe de rio frito em massa de farinha de grão-de-bico.'},
+ {k:'emi',t:'Emirados',d:'Golfo Pérsico: arroz de caldo perfumado com limão seco (machboos) e doces fritos com raízes em Bagdá medieval.'},
+ {k:'eti',t:'Etiópia',d:'Âncora da casa: doro wot e shiro. Injera (pão azedo fermentado) e tej (hidromel).'},
+ {k:'moz',t:'Moçambique',d:'Costa suaíli e portuguesa: matapa (folhas com amendoim e coco), piri-piri e feijão-de-corda.'},
+ {k:'ker',t:'Kerala',d:'Costa do Malabar: caril azedo de peixe, appam (massa fermentada de arroz e coco) e payasam.'}
+];
+
+/* preços: índice CEAGESP SP por mês (jan, fev, mar, abr) */
+const PRECO={
+ 'cebola':[0.86,0.96,1.10,1.21],'tomate (Débora)':[0.92,0.86,1.07,1.23],'alho':[0.90,0.92,0.99,1.06],
+ 'gengibre':[1.52,1.25,1.06,0.85],'coentro':[1.24,1.65,1.57,1.20],'hortelã':[0.92,1.09,1.14,1.07],
+ 'limão tahiti':[0.79,0.73,0.70,0.67],'pimenta dedo-de-moça':[0.91,1.01,0.67,0.89],'pimenta malagueta':[0.96,0.95,1.00,0.95],
+ 'tamarindo':[0.74,0.97,0.92,0.96],'coco seco':[0.94,0.96,0.97,1.05],'couve manteiga':[0.88,1.18,1.38,1.22],
+ 'espinafre':[0.96,1.34,1.46,1.35],'berinjela':[0.95,0.88,0.96,0.91],'jaca':[0.91,0.98,0.90,0.94],
+ 'quiabo':[0.91,0.69,0.72,0.91],'feijão-de-corda':[0.81,0.73,0.84,0.97],'figo':[0.75,0.77,0.73,0.80],
+ 'romã':[0.58,0.81,0.99,1.14],'couve-flor':[0.93,1.08,1.28,1.26],'vagem':[0.81,0.94,1.13,1.39],
+ 'cebola roxa':[0.91,0.80,0.84,0.98],'cenoura':[1.33,1.25,1.22,1.43],'batata':[0.86,0.94,0.91,1.17]
+};
+const MES=['jan','fev','mar','abr'];
+const P=(n,m)=>({n,m,v:PRECO[n][MES.indexOf(m)]});
+
+/* fontes */
+const FONTES=[
+ {id:1,t:'Dhokla',u:'https://en.wikipedia.org/wiki/Dhokla'},
+ {id:2,t:'Chaat',u:'https://en.wikipedia.org/wiki/Chaat'},
+ {id:3,t:'Dahi vada',u:'https://en.wikipedia.org/wiki/Dahi_vada'},
+ {id:4,t:'Matapa',u:'https://en.wikipedia.org/wiki/Matapa'},
+ {id:5,t:'Cassava (mandioca)',u:'https://en.wikipedia.org/wiki/Cassava'},
+ {id:6,t:'Garcinia gummi-gutta (kudampuli, tamarindo de Malabar)',u:'https://en.wikipedia.org/wiki/Garcinia_gummi-gutta'},
+ {id:7,t:'Tamarind',u:'https://en.wikipedia.org/wiki/Tamarind'},
+ {id:8,t:'Kabsa / Machboos',u:'https://en.wikipedia.org/wiki/Machboos'},
+ {id:9,t:'Dried lime (loomi)',u:'https://en.wikipedia.org/wiki/Black_lime'},
+ {id:10,t:'Appam',u:'https://en.wikipedia.org/wiki/Appam'},
+ {id:11,t:'Injera',u:'https://en.wikipedia.org/wiki/Injera'},
+ {id:12,t:'Pilaf',u:'https://en.wikipedia.org/wiki/Pilaf'},
+ {id:13,t:'Lokma / Luqaimat',u:'https://en.wikipedia.org/wiki/Luqaimat'},
+ {id:14,t:'Kheer / Payasam',u:'https://en.wikipedia.org/wiki/Payasam'},
+ {id:15,t:'Piri piri',u:'https://en.wikipedia.org/wiki/Piri_piri'},
+ {id:16,t:'Tej',u:'https://en.wikipedia.org/wiki/Tej'},
+ {id:17,t:'Cowpea (feijão-de-corda)',u:'https://en.wikipedia.org/wiki/Cowpea'},
+ {id:18,t:'Embrapa: cowpea no Brasil (Documentos 216)',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/953612/1/Doc216Production.pdf'},
+ {id:19,t:'New York Botanical Garden: cowpeas e a diáspora africana',u:'https://www.nybg.org/planttalk/cowpeas-and-the-african-diaspora-part-two-a-life-giving-crop/'},
+ {id:20,t:'Okra',u:'https://en.wikipedia.org/wiki/Okra'},
+ {id:21,t:'Lime pickle',u:'https://en.wikipedia.org/wiki/Lime_pickle'},
+ {id:22,t:'Dawn: Lahori fish (receita e contexto); Tarka Tales: peixe de inverno em Lahore (só o resumo da busca)',u:'https://www.dawn.com/news/1078139'},
+ {id:23,t:'Indian Ocean trade',u:'https://en.wikipedia.org/wiki/Indian_Ocean_trade'},
+ {id:24,t:'Not Just Stew: dhokla e khaman (blog, menor peso)',u:'https://notjuststew.com/d/AS-20/dhokla/'},
+ {id:26,t:'Zanzibari cuisine',u:'https://en.wikipedia.org/wiki/Zanzibari_cuisine'},
+ {id:25,t:'Da casa: Catálogo de livros, Receitas recorrentes (berbere do In Bibi\'s Kitchen; limão em conserva do Andrada, p. 157), Calendário de fermentação e sazonalidade CEAGESP',u:null}
+];
+
+/* experimentos */
+const EXP=[
+ {id:'e1',sem:'S1 · 4–10/jan',tit:'Chaat e chutneys',reg:['pak','guj'],tipo:'Tradição',ferm:true,ok:true,
+  origem:'Chaat é uma família de petiscos de rua do subcontinente, com origem ligada ao norte da Índia (Uttar Pradesh). Uma versão conta que nasceu no reinado de Shah Jahan (fim do séc. XVII) como resposta à água do Yamuna, mas é relato de um antropólogo, não prova. O dahi vada aparece com o nome kshiravata numa enciclopédia do século XII. Faz-se com lentilha urad demolhada e moída, frita e embebida em iogurte.',
+  motivo:'É o prato que melhor testa o equilíbrio azedo, doce e picante (tamarindo, hortelã, iogurte), uma combinação que a casa gosta. Serve também para comparar dahi caseiro com comprado. Por ser frio, combina com o calor de março.',
+  decidir:'Equilíbrio dos chutneys. Dahi caseiro contra comprado. Se entra como salada ou entrada.',
+  precos:[P('hortelã','jan'),P('tamarindo','jan'),P('romã','jan')],ferms:['Dahi caseiro'],fontes:[2,3,7]},
+ {id:'e2',sem:'S1 · 4–10/jan',tit:'Matapa',reg:['moz'],tipo:'Tradição (folha trocada = adaptação)',ferm:false,ok:true,
+  origem:'Prato moçambicano de folhas de mandioca (ou de abóbora ou espinafre) socadas e cozidas com amendoim, coco, alho e cebola, muitas vezes com camarão ou caranguejo. A mandioca é sul-americana, então a base do prato veio do outro lado do Atlântico. A Wikipédia lista o vatapá baiano entre os pratos parecidos.',
+  motivo:'Testa uma técnica transferível: folha + oleaginosa + leite de coco. Couve manteiga está a 0,88 em janeiro e 1,38 em março, então janeiro é o mês de aprender. Folha crua de mandioca é tóxica (glicosídeos cianogênicos): só se cozinha longamente e com fonte confiável.',
+  decidir:'Qual folha (couve, espinafre, folha de abóbora). Proporção de amendoim e coco. Se serve de acompanhamento ou de principal vegetariano.',
+  precos:[P('couve manteiga','jan'),P('espinafre','jan'),P('coco seco','jan')],ferms:[],fontes:[4,5]},
+ {id:'e3',sem:'S2 · 11–17/jan',tit:'Caril azedo de peixe (meen curry)',reg:['ker'],tipo:'Adaptação (tamarindo no lugar do kudampuli)',ferm:false,ok:true,
+  origem:'O caril vermelho de peixe da costa de Kerala é azedado com kudampuli (Garcinia gummi-gutta, chamada tamarindo de Malabar), fruto nativo da Índia que se seca com fumaça e se usa em caris para dar acidez. Já o tamarindo verdadeiro é nativo da África tropical e naturalizado na Ásia, e seu nome em árabe quer dizer "tâmara indiana".',
+  motivo:'Testa o caril azedo sem coco, que contrasta com os ensopados cremosos da rota. O tamarindo substitui o kudampuli; a acidez não é igual (o kudampuli é defumado), então é um teste de troca. Vale cozinhar a versão vegetal (jaca verde ou berinjela) na mesma base, e usar o peixe que a casa já conhece.',
+  decidir:'Qual peixe (olhete, cherne ou outro). Quanto tamarindo. Se a versão vegetal segura o prato sozinha.',
+  precos:[P('tamarindo','jan'),P('jaca','jan'),P('berinjela','jan')],ferms:[],fontes:[6,7]},
+ {id:'e4',sem:'S3 · 18–24/jan',tit:'Grão-de-bico no molho (chana)',reg:['pak'],tipo:'Tradição + adaptação (Dutch oven)',ferm:false,ok:false,
+  origem:'O chana masala é um dos pratos mais populares do Punjab (norte da Índia e Paquistão); é conhecimento geral, não conferido aqui.',
+  motivo:'Aplica ao grão-de-bico o método que já funciona na casa com feijão: cozinhar dentro do molho no Dutch oven. Testa também o demolho de uma noite contra a farinha de grão-de-bico, que dispensa demolho.',
+  decidir:'Demolho ou farinha. Se entra como acompanhamento ou principal. Quanto tomate e cebola.',
+  precos:[P('tomate (Débora)','jan'),P('cebola','jan')],ferms:[],fontes:[25]},
+ {id:'e5',sem:'S3 · 18–24/jan',tit:'Comparação de doro wot e shiro (receitas da casa)',reg:['eti'],tipo:'Tradição (âncora conhecida)',ferm:false,ok:true,
+  origem:'Doro wot é o ensopado de frango com berbere e ovos; shiro, um purê ou ensopado de leguminosas moídas, que se come com pão. Na mesa etíope os wot vêm sobre a injera (o beyaynetu). O berbere da casa vem do In Bibi\'s Kitchen, que cita shiro e doro wat como usos.',
+  motivo:'São pratos fixos da casa, então não há nada a descobrir: o experimento é comparar as receitas por camadas (cebola e seu tempo, berbere por porção, gordura, líquido, finalização) e marcar a favorita de cada um.',
+  decidir:'Receita favorita de cada um. O papel no jantar: doro wot como principal, shiro como entrada ou acompanhamento.',
+  precos:[P('cebola','jan')],ferms:[],fontes:[11,25]},
+ {id:'e6',sem:'S4 · 25–31/jan',tit:'Dhokla ou khaman',reg:['guj'],tipo:'Tradição',ferm:true,ok:true,
+  origem:'Dhokla é um bolo no vapor de Gujarat. Os antecessores aparecem num texto jainista de 1066; a palavra dhokla está num texto gujarati de 1520. A massa leva arroz e chana dal (grão-de-bico partido) demolhados de véspera, moídos e fermentados por pelo menos 4 h. Khaman é parente: só farinha de grão-de-bico, sem arroz, mais claro e macio. Um blog diz que o khaman costuma ser levedado na hora com sal de frutas, sem fermentar; essa parte precisa de conferência.',
+  motivo:'São dois caminhos de massa: o fermentado (mais lento, com demolho) e o rápido (besan). O teste decide qual cabe num jantar e mostra a textura de cada um, com o grão-de-bico que a casa adora.',
+  decidir:'Fermentado ou rápido. Onde achar chana dal (ou que troca funciona). Se o chutney de coco e coentro acompanha.',
+  precos:[P('coentro','jan'),P('coco seco','jan')],ferms:['Massa de dhokla'],fontes:[1,24]},
+ {id:'e7',sem:'S4 · 25–31/jan',tit:'Machboos com baharat caseiro',reg:['emi'],tipo:'Tradição + adaptação (limão em conserva no lugar do loomi)',ferm:true,ok:true,
+  origem:'Machboos (ou kabsa) é um prato de arroz misto da Península Arábica; a origem é disputada (Arábia Saudita ou Iêmen). O limão negro seco (loomi) é um dos temperos: limão seco ao sol, ácido, terroso, levemente defumado e amargo, usado no Oriente Médio também com peixe.',
+  motivo:'Testa o arroz cozido no caldo com especiarias e a acidez do limão seco. A casa já tem limão em conserva, mas ele é salgado e macio: não é o mesmo que o loomi, então o ensaio compara os dois.',
+  decidir:'Frango, carne ou peixe. Baharat caseiro. Limão em conserva contra loomi.',
+  precos:[P('limão tahiti','jan'),P('cebola','jan')],ferms:['Limão tahiti em conserva','Loomi'],fontes:[8,9]},
+ {id:'e8',sem:'S5 · 1–7/fev',tit:'Peixe frito estilo Lahore (fritura de besan)',reg:['pak'],tipo:'Tradição',ferm:false,ok:true,
+  origem:'Peixe de rio em massa de farinha de grão-de-bico com especiarias (ajwain, cominho, coentro), frito e servido com limão. Em Lahore é associado à estação fria (o resumo de uma matéria sobre o prato o chama de "peixe do inverno"). Uma receita publicada pelo jornal Dawn leva besan e um pouco de farinha de arroz na massa.',
+  motivo:'Mostra se uma fritura cabe num jantar sentado (crocância, calor, tempo). A mesma massa de besan pode cobrir couve-flor ou tofu na versão vegetariana (dedução nossa). Semana de Carnaval: um almoço só, de meio de semana.',
+  decidir:'Se a fritura entra. Tempo de marinada. Versão vegetal.',
+  precos:[P('cebola roxa','fev')],ferms:[],fontes:[22]},
+ {id:'e9',sem:'S6 · 8–14/fev',tit:'Appam com estufado',reg:['ker'],tipo:'Tradição',ferm:true,ok:true,
+  origem:'Panqueca de massa de arroz fermentada e coco, cozida numa panela curva (appachatti), comida em Kerala, Tamil Nadu e Sri Lanka. A palavra vem do dravidiano e já aparece na literatura Sangam. Em Kerala a fermentação tradicional usava toddy (seiva fermentada de palmeira, kallu); hoje usa-se levedura. Está ligada à comunidade cristã de São Tomé.',
+  motivo:'Testa uma massa de arroz e coco como pão do principal, e se dá sem toddy (com levedura). Também mostra se o tempo de fermentação cabe na rotina.',
+  decidir:'Se o appam serve de pão do principal. Com ou sem levedura. Qual estufado acompanha.',
+  precos:[P('coco seco','fev')],ferms:['Massa de appam'],fontes:[10]},
+ {id:'e10',sem:'S7 · 15–21/fev',tit:'Feijão-de-corda com coco',reg:['moz','ker'],tipo:'Adaptação',ferm:false,ok:true,
+  origem:'O feijão-de-corda (Vigna unguiculata) foi domesticado na África, na região do Sahel e da África Ocidental, e chegou ao Brasil na segunda metade do século XVI, trazido pelos portugueses à Bahia. É o feijão do Nordeste brasileiro. Em Moçambique (nhemba) e na Índia (Kerala) ele também é comum, mas isso é conhecimento geral, não conferido aqui.',
+  motivo:'É o conhecido que liga os continentes: um ingrediente brasileiro que reaparece na costa do Índico. Fevereiro é o mês mais barato do ano para ele (0,73) e ele pede o método da casa: cozinhar no molho, agora com coco.',
+  decidir:'Ponto do feijão. Quanto coco. Se entra como acompanhamento.',
+  precos:[P('feijão-de-corda','fev'),P('quiabo','fev')],ferms:[],fontes:[17,18,19]},
+ {id:'e11',sem:'S7 · 15–21/fev',tit:'Quiabo (bhindi ou com coco)',reg:['guj','ker'],tipo:'Tradição',ferm:true,ok:true,
+  origem:'O quiabo é nativo do norte e leste do Sudão, domesticado por volta de 5000 a.C.; de lá espalhou-se pelo Mediterrâneo e para o leste. A palavra vem de uma língua do oeste africano (provavelmente igbo). Bhindi (quiabo) é legume comum na cozinha indiana (conhecimento geral).',
+  motivo:'Testa como controlar a baba (técnica) e como acompanhamento vegetal de peixe ou de caril. Está no mínimo do ano (0,69 em fevereiro).',
+  decidir:'Técnica contra a baba. Se entra no menu ou só como acompanhamento.',
+  precos:[P('quiabo','fev')],ferms:[],fontes:[20]},
+ {id:'e12',sem:'S8 · 22–28/fev',tit:'Injera e azifa',reg:['eti'],tipo:'Tradição',ferm:true,ok:true,
+  origem:'Injera é um pão azedo e esponjoso, tradicionalmente de teff, das terras altas do norte da Etiópia e da Eritreia. A massa fermenta de 24 a 72 h com um starter chamado ersho (o líquido amarelo que se acumula em cima da massa de fermentações anteriores); parte da massa é fervida (absit) e misturada de volta. Também se faz injera com sorgo, milho, cevada, arroz, com ou sem teff.',
+  motivo:'Decide se injera entra como pão opcional (teff é caro e pouco comum, mas existem misturas) e testa a azifa, uma lentilha fria com mostarda e limão. É fermentação de verdade, no terreno que mais interessa.',
+  decidir:'Vale o esforço? Qual farinha. Se a azifa entra como salada.',
+  precos:[P('cebola','fev')],ferms:['Starter de injera (ersho)'],fontes:[11]},
+ {id:'e13',sem:'S8 · 22–28/fev',tit:'Pilau suaíli',reg:['moz','emi'],tipo:'Tradição',ferm:false,ok:true,
+  origem:'Pilau vem da palavra persa pulaw, de uma família de pratos de arroz cozido no caldo que se espalhou do sul da Ásia à Espanha com o Califado Abássida. A cozinha de Zanzibar e da costa suaíli (Tanzânia, Quênia) reúne influências bantu, árabe, portuguesa, indiana e britânica.',
+  motivo:'Compara com o machboos: os dois são arroz perfumado cozido no caldo, com lógicas diferentes de especiarias (inteiras contra mistura moída). Decide qual dos dois, ou se os dois, representa o arroz da rota.',
+  decidir:'Pilau ou machboos. Especiarias inteiras contra baharat. Carne ou legumes.',
+  precos:[P('cebola','fev'),P('tomate (Débora)','fev')],ferms:[],fontes:[12,26]},
+ {id:'e14',sem:'S9 · 1–7/mar',tit:'Doces: payasam e luqaimat, com figo',reg:['ker','emi'],tipo:'Tradição (figo = adaptação)',ferm:false,ok:true,
+  origem:'Payasam (kheer) é um pudim de arroz e leite de origem antiga na Índia, servido como prasada em templos. Luqaimat vem dos bolinhos de massa levedada fritos e embebidos em xarope (luqmat al-qadi, "bocados do juiz"), descritos num livro de culinária de Bagdá no século XIII.',
+  motivo:'Um doce cremoso e frio e outro frito e quente: testa qual fecha melhor a noite. Figo está no mínimo do ano em março (0,73), e goiaba também está barata, então entram em calda ou chutney como adaptação.',
+  decidir:'Qual dos dois doces (ou os dois). Figo em calda ou goiaba.',
+  precos:[P('figo','mar')],ferms:[],fontes:[13,14]},
+ {id:'e15',sem:'S9 · 1–7/mar',tit:'Camarão piri-piri com coco, e bebidas',reg:['moz','eti'],tipo:'Tradição + adaptação (molho fermentado)',ferm:true,ok:true,
+  origem:'Piri-piri é uma cultivar de Capsicum frutescens, da malagueta, desenvolvida pelos portugueses em Moçambique. A palavra vem do ronga (língua do sul de Moçambique) e quer dizer pimenta; a pimenta em si é americana. Tej, a outra ponta da rota, é um hidromel etíope de mel, água e gesho, entre 7 e 11% de álcool.',
+  motivo:'A casa já faz molhos fermentados: o teste é usá-los como base do piri-piri (adaptação, já que o piri-piri tradicional não é fermentado). Bebidas: lassi e chá masala, e o tej, se o lote estiver pronto.',
+  decidir:'Piri-piri fermentado. Coco ou não. Qual bebida acompanha.',
+  precos:[P('pimenta dedo-de-moça','mar'),P('coco seco','mar')],ferms:['Molho de malagueta','Tej'],fontes:[15,16]},
+ {id:'e16',sem:'S10 · 8–14/mar',tit:'Fechamento: ensaio geral',reg:['tra'],tipo:'Decisão',ferm:false,ok:true,
+  origem:'Não há tradição a conferir: é o ensaio em escala pequena de entrada, principal, salada e sobremesa, com os preços de março.',
+  motivo:'Fecha o cardápio e a data (sáb 20/03, ou sábados 10 ou 17/04, depois da Páscoa).',
+  decidir:'Menu final. Data. Lista de compras.',
+  precos:[P('coentro','mar'),P('couve manteiga','mar'),P('pimenta dedo-de-moça','mar')],ferms:[],fontes:[25]}
+];
+
+/* fermentações */
+const FERM=[
+ {n:'Vinagre de casca de abacaxi',ini:'2027-01-02',de:'2027-02-06',ate:'2027-02-20',tipo:'Adaptação',ok:true,usa:'S4 em diante',
+  origem:'Técnica de vinagre de casca de fruta, do Noma Guide to Fermentation (cap. Vinegar, confirmado no calendário da casa). Não é tradição da rota.',
+  motivo:'Acidez caseira, sem sal, para chutneys, saladas e piri-piri. Usa a casca do abacaxi, então o preço não pesa.',
+  prazo:'4–6 semanas a 22 °C, 2–3 semanas a 28 °C (calendário).'},
+ {n:'Limão tahiti em conserva',ini:'2027-01-04',de:'2027-01-19',ate:'2027-02-28',tipo:'Tradição + adaptação',ok:true,usa:'S4 (machboos)',
+  origem:'Receita do Andrada (Fermentação à Brasileira, p. 157), de origem marroquina, com sal a 15% do peso. O achar de limão indiano é parente: limões em pedaços com sal, mostarda, pimenta e cúrcuma, deixados ao sol.',
+  motivo:'Limão está no preço mais baixo do ano (0,79 em jan, 0,63 em mai). Serve de condimento e entra no ensaio do machboos no lugar do loomi. A versão com especiarias indianas é adaptação.',
+  prazo:'Mínimo de 15 dias (19/jan); melhora até a maturação longa.'},
+ {n:'Picles de manga verde',ini:'2027-01-04',de:'2027-01-15',ate:'2027-02-15',tipo:'Tradição',ok:false,usa:'Arroz e caril',
+  origem:'O picles de manga é um básico de várias cozinhas do subcontinente (conhecimento geral, não verificado aqui).',
+  motivo:'Condimento azedo e picante para arroz e caril. Conferir o preço antes: a manga verde estava +59% sobre o esperado em dezembro.',
+  prazo:'1–2 semanas a 22 °C, 4–6 dias a 28 °C, com sal de 2 a 3% (calendário).'},
+ {n:'Achar de couve-flor e vagem',ini:'2027-01-11',de:'2027-01-25',ate:'2027-02-15',tipo:'Adaptação',ok:true,usa:'S4 a S7',
+  origem:'Picles de estilo indiano; o calendário da casa aponta o Art of Fermentation (Indian pickling) e o Fiery Ferments (Hot Pickles) como prováveis fontes.',
+  motivo:'Couve-flor (0,93) e vagem (0,81) estão baratas em janeiro, antes de subirem. Acompanhamento picante para os caris.',
+  prazo:'1–2 semanas a 22 °C, 4–6 dias a 28 °C, salmoura de 3%.'},
+ {n:'Cebola fermentada',ini:'2027-01-18',de:'2027-01-25',ate:'2027-02-15',tipo:'Adaptação',ok:true,usa:'Chaat e saladas',
+  origem:'Técnica do calendário da casa (Art of Fermentation, provável).',
+  motivo:'Cebola a 0,86 em janeiro. Pode substituir a cebola crua do chaat.',
+  prazo:'1–2 semanas a 22 °C, 4–5 dias a 28 °C, salmoura de 2 a 3%.'},
+ {n:'Dahi caseiro (semanal)',ini:'2027-01-07',de:'2027-01-08',ate:'2027-01-09',tipo:'Tradição',ok:true,usa:'S1 e demais',
+  origem:'Dahi é o iogurte da Índia, ingrediente do dahi vada e do chaat.',
+  motivo:'Comparar o caseiro com o comprado no primeiro almoço; repetir toda semana.',
+  prazo:'1 dia.'},
+ {n:'Massa de dhokla',ini:'2027-01-29',tipo:'Tradição',ok:true,usa:'S4',
+  origem:'Arroz e chana dal demolhados de véspera, moídos e fermentados por pelo menos 4 horas.',
+  motivo:'Preparo de véspera do almoço do dhokla.',
+  prazo:'Horas.'},
+ {n:'Pasta ou molho de malagueta',ini:'2027-02-01',de:'2027-02-15',ate:'2027-02-22',tipo:'Adaptação',ok:true,usa:'S9 e machboos',
+  origem:'Fiery Ferments, cap. 5 e 7 (confirmado no calendário da casa). O piri-piri tradicional não é fermentado.',
+  motivo:'Testar como base do molho do camarão. Até lá, usa-se o Molho Verão Cítrico que a casa já faz.',
+  prazo:'2–3 semanas a 22 °C, 1 semana a 28 °C.'},
+ {n:'Loomi (limão seco)',ini:'2027-02-01',de:'2027-02-28',ate:'2027-03-07',tipo:'Tradição',ok:false,usa:'Machboos (2ª rodada)',
+  origem:'Limão seco ao sol, com sabor ácido, terroso e amargo; comum no Golfo, Irã e Iraque.',
+  motivo:'É o tempero que caracteriza o machboos. O método e o prazo não foram verificados; pesquisar antes de começar.',
+  prazo:'Semanas de secagem (estimativa, não verificada).'},
+ {n:'Massa de appam',ini:'2027-02-12',tipo:'Tradição',ok:true,usa:'S6',
+  origem:'Massa de arroz e coco, tradicionalmente fermentada com toddy; hoje, com levedura.',
+  motivo:'Preparo de véspera do almoço do appam.',
+  prazo:'Horas (8–12 h).'},
+ {n:'Tej (hidromel), lote de teste',ini:'2027-02-15',de:'2027-03-15',ate:'2027-03-31',tipo:'Tradição',ok:false,usa:'S9',
+  origem:'Mel, água e gesho (Rhamnus prinoides), entre 7 e 11% de álcool.',
+  motivo:'Bebida da Etiópia, a outra ponta da rota. O prazo e o substituto do gesho (difícil no Brasil) não foram verificados.',
+  prazo:'Semanas (estimativa, não verificada).'},
+ {n:'Starter de injera (ersho)',ini:'2027-02-22',de:'2027-02-26',ate:'2027-02-28',tipo:'Tradição',ok:true,usa:'S8',
+  origem:'Líquido que se acumula na superfície da massa de teff e é guardado de uma fermentação para a outra (cerca de 16% da farinha).',
+  motivo:'A primeira fermentação da injera leva de 24 a 72 h. Achar teff (ou farinha substituta) antes.',
+  prazo:'24–72 h depois de fazer o starter.'},
+ {n:'Misturas secas: berbere, baharat, garam masala',ini:'2027-02-27',tipo:'Tradição',ok:true,usa:'S9 e ensaio geral',
+  origem:'O berbere da casa vem do In Bibi\'s Kitchen; a receita indica até 3 meses de validade.',
+  motivo:'Não são fermentados, mas entram aqui porque duram pouco: fazer um lote pequeno perto do ensaio geral.',
+  prazo:'Duram ~3 meses.'},
+ {n:'Molho de dedo-de-moça',ini:'2027-03-01',de:'2027-03-15',ate:'2027-03-29',tipo:'Adaptação',ok:true,usa:'Jantar, se depois de 10/04',
+  origem:'Fiery Ferments, cap. 5 (Sauces), confirmado no calendário da casa.',
+  motivo:'Pimenta dedo-de-moça a 0,67 em março, o melhor mês do ano. Para o jantar de 20/03 não fica pronto: usar o lote de malagueta de fevereiro.',
+  prazo:'2–4 semanas a 22 °C, 1–2 semanas a 28 °C.'},
+ {n:'Niter kibbeh',ini:'2027-03-06',tipo:'Tradição',ok:false,usa:'Doro wot e demais',
+  origem:'Manteiga clarificada temperada da Etiópia (conhecimento geral, não verificado aqui).',
+  motivo:'Gordura característica dos wot. Guardar na geladeira.',
+  prazo:'Dura semanas na geladeira.'}
+];
+const SEMANAS=[['S1','2027-01-09'],['S2','2027-01-16'],['S3','2027-01-23'],['S4','2027-01-30'],['S5','2027-02-03'],['S6','2027-02-13'],['S7','2027-02-20'],['S8','2027-02-27'],['S9','2027-03-06'],['S10','2027-03-13']];
+const DATAS=[['20/03','2027-03-20'],['10/04','2027-04-10'],['17/04','2027-04-17']];
+
+/* utilidades */
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const fmt=v=>v.toFixed(2).replace('.',',');
+const clsIdx=v=>v<=0.90?'i-bom':(v>=1.11?'i-caro':'i-neu');
+const clsV=v=>v<=0.90?'bom':(v>=1.11?'caro':'neu');
+const dias=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);
+
+/* abas */
+function aba(id,init){
+  document.querySelectorAll('.abas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===id));
+  document.querySelectorAll('body > section').forEach(s=>{s.hidden=s.id!=='sec-'+id});
+  if(!init){history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
+}
+document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>aba(b.dataset.aba)));
+
+/* mapa da rota */
+(function(){
+  const svg=$('#mapa'),NS='http://www.w3.org/2000/svg',cx=200,cy=200,R=135;
+  const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+  svg.appendChild(mk('circle',{cx,cy,r:R,class:'anel'}));
+  const ordem=['guj','pak','emi','eti','moz','ker'];
+  ordem.forEach((k,i)=>{
+    const ang=-Math.PI/2+i*2*Math.PI/6+Math.PI/6, x=cx+R*Math.cos(ang), y=cy+R*Math.sin(ang);
+    const g=mk('g',{tabindex:0,role:'button','aria-label':REG[k]});
+    g.appendChild(mk('rect',{x:x-46,y:y-16,width:92,height:32,class:'no'}));
+    const t=mk('text',{x:x,y:y+4,'text-anchor':'middle'});t.textContent=REG[k];g.appendChild(t);
+    const go=()=>{filtro=k;aba('exp');desenhaFiltros();lista()};
+    g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+    svg.appendChild(g);
+    const ang2=ang+Math.PI/6+0.0,ax=cx+R*Math.cos(ang+Math.PI/6),ay=cy+R*Math.sin(ang+Math.PI/6);
+    svg.appendChild(mk('path',{d:`M${ax-5} ${ay-5} L${ax+5} ${ay} L${ax-5} ${ay+5}`,transform:`rotate(${(ang+Math.PI/6+Math.PI/2)*180/Math.PI} ${ax} ${ay})`,fill:'none',stroke:'var(--sky-ink,#B5DAFE)','stroke-width':1.5}));
+  });
+  const t=mk('text',{x:cx,y:cy-4,'text-anchor':'middle'});t.textContent='MONÇÕES';svg.appendChild(t);
+  const t2=mk('text',{x:cx,y:cy+14,'text-anchor':'middle',style:'fill:var(--fg-3,#999);font-size:11px'});t2.textContent='do Índico';svg.appendChild(t2);
+})();
+REGS.forEach(r=>{
+  const n=EXP.filter(e=>e.reg.includes(r.k)).length;
+  $('#regs').appendChild(el('div','reg',`<div class="t">${r.t} <span class="mut">· ${n} experimento${n>1?'s':''}</span></div><div>${r.d}</div>`));
+});
+
+/* experimentos */
+let filtro='todos',soFerm=false;
+function desenhaFiltros(){
+  const f=$('#filtros');f.innerHTML='';
+  const mkb=(rot,ativo,fn)=>{const b=el('button',null,rot);b.setAttribute('aria-pressed',ativo);b.addEventListener('click',fn);f.appendChild(b)};
+  mkb('Todos',filtro==='todos',()=>{filtro='todos';desenhaFiltros();lista()});
+  REGS.forEach(r=>mkb(r.t,filtro===r.k,()=>{filtro=r.k;desenhaFiltros();lista()}));
+  mkb('Só com fermentação',soFerm,()=>{soFerm=!soFerm;desenhaFiltros();lista()});
+}
+function src(ids){
+  return ids.map(i=>{const f=FONTES.find(x=>x.id===i);return f&&f.u?`<a href="${f.u}" target="_blank" rel="noopener">[${i}]</a>`:`<a href="#fontes" onclick="aba('fontes');return false">[${i}]</a>`}).join(' ');
+}
+function lista(){
+  const L=$('#lista');L.innerHTML='';
+  EXP.filter(e=>(filtro==='todos'||e.reg.includes(filtro))&&(!soFerm||e.ferm)).forEach(e=>{
+    const d=el('details','painel exp');d.open=true;
+    const tags=e.reg.map(r=>`<span class="chip c-sky">${REG[r]}</span>`).join('')+
+      `<span class="chip">${e.tipo}</span>`+
+      (e.ferm?'<span class="chip c-orange"><span class="ponto"></span>fermentação</span>':'')+
+      `<span class="chip ${e.ok?'c-mint':'c-orange'}"><span class="ponto"></span>${e.ok?'origem conferida':'origem a confirmar'}</span>`;
+    const pr=e.precos.map(p=>`<span class="idx ${clsIdx(p.v)}"><i>${fmt(p.v)}</i>${p.n} · ${p.m}</span>`).join('');
+    d.innerHTML=`<summary><span class="sem">${e.sem}</span><span class="tit">${e.tit}</span><span class="tags">${tags}</span></summary>
+      <div class="corpo">
+        <div><h3>Origem</h3><p>${e.origem}</p></div>
+        <div><h3>Por que testar</h3><p>${e.motivo}</p></div>
+        <div class="larg"><h3>O que decidir</h3><p>${e.decidir}</p></div>
+        <div><h3>Preço do mês (índice)</h3><div class="precos">${pr}</div></div>
+        <div><h3>Fermentação ligada</h3><p>${e.ferms.length?e.ferms.join(', '):'nenhuma'}</p></div>
+        <div class="larg src">Fontes: ${src(e.fontes)}</div>
+      </div>`;
+    L.appendChild(d);
+  });
+  if(!L.children.length)L.appendChild(el('p','mut','Nenhum experimento com esse filtro.'));
+}
+$('#abrir').addEventListener('click',()=>document.querySelectorAll('.exp').forEach(d=>d.open=true));
+$('#fechar').addEventListener('click',()=>document.querySelectorAll('.exp').forEach(d=>d.open=false));
+
+/* gantt */
+(function(){
+  const ini='2027-01-01',fim='2027-04-26',T=dias(ini,fim);
+  const pct=d=>Math.max(0,Math.min(100,dias(ini,d)/T*100));
+  const g=$('#gantt');
+  const grade=`repeating-linear-gradient(to right,transparent 0,transparent calc(${7/T*100}% - 1px),var(--line-2,rgba(227,227,227,.16)) calc(${7/T*100}% - 1px),var(--line-2,rgba(227,227,227,.16)) ${7/T*100}%)`;
+  // cabeçalho
+  const h=el('div','g-row g-head');h.appendChild(el('div','lab','<span class="mut" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase">Item</span>'));
+  const tl=el('div','tl');
+  [['Jan','2027-01-01'],['Fev','2027-02-01'],['Mar','2027-03-01'],['Abr','2027-04-01']].forEach(([n,d])=>{const m=el('div','g-mes',n);m.style.left=pct(d)+'%';tl.appendChild(m)});
+  h.appendChild(tl);g.appendChild(h);
+  // experimentos
+  const re=el('div','g-row');re.appendChild(el('div','lab','Almoço-ensaio'));
+  const te=el('div','tl');te.style.backgroundImage=grade;
+  SEMANAS.forEach(([n,d])=>{const m=el('div','mexp');m.style.left=`calc(${pct(d)}% - 7px)`;te.appendChild(m);const l=el('div','mexp-l',n);l.style.left=pct(d)+'%';te.appendChild(l)});
+  DATAS.forEach(([n,d])=>{const m=el('div','marca','<em>'+n+'</em>');m.style.left=pct(d)+'%';te.appendChild(m)});
+  re.appendChild(te);g.appendChild(re);
+  FERM.forEach(f=>{
+    const r=el('div','g-row');r.appendChild(el('div','lab',f.n));
+    const t=el('div','tl');t.style.backgroundImage=grade;
+    DATAS.forEach(([n,d])=>{const m=el('div','marca');m.style.left=pct(d)+'%';t.appendChild(m)});
+    if(f.de){
+      const b=el('div','barra b-ferm');b.style.left=pct(f.ini)+'%';b.style.width=Math.max(0.6,pct(f.de)-pct(f.ini))+'%';t.appendChild(b);
+      const p=el('div','barra b-prova');p.style.left=pct(f.de)+'%';p.style.width=Math.max(1.2,pct(f.ate||f.de)-pct(f.de))+'%';t.appendChild(p);
+      const i=el('div','barra b-ini');i.style.left=pct(f.ini)+'%';t.appendChild(i);
+    }else{
+      const b=el('div','barra b-dia');b.style.left=`calc(${pct(f.ini)}% - 7px)`;t.appendChild(b);
+    }
+    r.appendChild(t);g.appendChild(r);
+  });
+})();
+function fdatas(s){const [y,m,d]=s.split('-');return d+'/'+m}
+FERM.forEach(f=>{
+  const datas=f.de?`Início ${fdatas(f.ini)}; prova ${fdatas(f.de)}${f.ate?' a '+fdatas(f.ate):''}.`:`Preparo em ${fdatas(f.ini)}.`;
+  const c=el('div','painel',`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><b style="font-size:16px">${f.n}</b><span><span class="chip">${f.tipo}</span> <span class="chip ${f.ok?'c-mint':'c-orange'}"><span class="ponto"></span>${f.ok?'conferido':'a confirmar'}</span></span></div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px"><div><h3>Origem</h3><p>${f.origem}</p></div><div><h3>Por que está no plano</h3><p>${f.motivo}</p></div><div><h3>Prazo</h3><p>${datas} ${f.prazo} Usa em: ${f.usa}.</p></div></div>`);
+  $('#fcards').appendChild(c);
+});
+
+/* preços */
+(function(){
+  const t=$('#tprecos');
+  t.innerHTML='<tr><th>Produto</th>'+MES.map(m=>`<th style="text-align:center">${m}</th>`).join('')+'</tr>';
+  Object.entries(PRECO).forEach(([n,v])=>{
+    const r=el('tr',null,`<td>${n}</td>`+v.map(x=>`<td class="v ${clsV(x)}">${fmt(x)}</td>`).join(''));
+    t.appendChild(r);
+  });
+})();
+
+/* fontes */
+FONTES.slice().sort((x,y)=>x.id-y.id).forEach(f=>$('#lfontes').appendChild(el('li',null,`[${f.id}] `+(f.u?`<a href="${f.u}" target="_blank" rel="noopener">${f.t}</a>`:f.t))));
+
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['rota','exp','ferm','precos','fontes'].includes(h))aba(h)});
+/* início */
+desenhaFiltros();lista();
+const h0=location.hash.slice(1);aba(['rota','exp','ferm','precos','fontes'].includes(h0)?h0:'rota',true);
+</script>
+</body>
+</html>
