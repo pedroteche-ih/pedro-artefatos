@@ -23,5 +23,13 @@
     "categoria": "Técnicas",
     "origem": "~/Documents/Cozinha/Caderno de Técnicas - Ceia 2026.html",
     "atualizado": "2026-12-31"
+  },
+  {
+    "slug": "clima-pirassununga",
+    "titulo": "O clima de Pirassununga desde 1940",
+    "descricao": "Com que mês do passado se parece cada mês de hoje? Máximas e mínimas, década a década.",
+    "categoria": "Clima",
+    "origem": "~/Documents/Clima Pirassununga/grafico.html",
+    "atualizado": "2027-01-01"
   }
 ]

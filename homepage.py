@@ -19,6 +19,7 @@ CATEGORIAS = [
     ("Cardápios", "Menus para ocasiões, com convidados, compras e plano do dia."),
     ("Técnicas", "Por que cada técnica funciona e que trocas dão certo."),
     ("Casa", "Rotinas e ferramentas da casa."),
+    ("Clima", "Como o tempo mudou por aqui, mês a mês."),
     ("Estúdio", "Patches, módulos e processo no estúdio."),
 ]
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
