@@ -5,7 +5,7 @@
 <meta name="estilo" content="quadriculado">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Monções do Índico: rota, explorações e fermentação</title>
+<title>Monções do Índico: rota, conceitos e fermentação</title>
 <style>
 :root{--mono:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *,*::before,*::after{box-sizing:border-box;border-radius:0}
@@ -52,6 +52,10 @@ section[hidden]{display:none}
 .princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
 .princ .painel{margin:0}
 
+#semanas .painel div{margin-bottom:8px;line-height:1.4}
+#semanas .painel div:last-child{margin-bottom:0}
+.exp .reg{border-top:1px solid var(--line-2,rgba(227,227,227,.16));padding:8px 0}
+.exp .reg:first-of-type{border-top:0}
 /* experimentos */
 .exp{padding:0;margin:0 0 14px}
 .exp summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;min-height:44px}
@@ -105,16 +109,16 @@ html.modo-capa .abas{top:0}
 @media print{body{color:#111;background:#fff}.abas,.filtros,.bot{display:none}section[hidden]{display:block}}
 </style>
 </head>
-<body><nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../#cardapios">← Cardápios</a></div><div class="ha-titulo">Monções do Índico: rota, explorações e fermentação</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
+<body><nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../#cardapios">← Cardápios</a></div><div class="ha-titulo">Monções do Índico: rota, conceitos e fermentação</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
 <header>
   <div class="rotulo" style="margin-top:28px">Cozinha · jan 2027</div>
   <h1>Monções do Índico</h1>
-  <p class="sub">Uma rota de estudo até o jantar de outono: o que cozinhar nos almoços de teste, de onde vem cada prato, por que vale testá-lo e o que precisa ser fermentado com antecedência. O cardápio final sai dos testes, não está decidido.</p>
+  <p class="sub">Uma rota de estudo até o jantar de outono. Em vez de receitas, conceitos: cada um cobre uma família de pratos (peixe e leite de coco, chutneys, massas fermentadas), com o princípio, de onde vem, o que variar e como trocar. O almoço de teste é só um veículo. O cardápio final sai dos testes.</p>
 </header>
 
 <nav class="abas" role="tablist" aria-label="Seções">
   <button role="tab" aria-selected="true" data-aba="rota">Rota</button>
-  <button role="tab" aria-selected="false" data-aba="exp">Experimentos</button>
+  <button role="tab" aria-selected="false" data-aba="exp">Conceitos</button>
   <button role="tab" aria-selected="false" data-aba="ferm">Fermentação</button>
   <button role="tab" aria-selected="false" data-aba="precos">Preços</button>
   <button role="tab" aria-selected="false" data-aba="fontes">Fontes</button>
@@ -124,7 +128,7 @@ html.modo-capa .abas{top:0}
   <div class="rota">
     <div class="painel" style="padding:10px">
       <svg id="mapa" viewBox="0 0 400 400" role="img" aria-label="Círculo da rota: Gujarat, Paquistão, Emirados, Etiópia, Moçambique, Kerala"></svg>
-      <p class="mut" style="font-size:12px;margin:6px 4px 0">Esquema, não mapa. Clique numa região para ver seus experimentos.</p>
+      <p class="mut" style="font-size:12px;margin:6px 4px 0">Esquema, não mapa. Clique numa região para ver seus conceitos.</p>
     </div>
     <div id="regs"></div>
   </div>
@@ -136,17 +140,18 @@ html.modo-capa .abas{top:0}
   <h2>Regras do estudo</h2>
   <div class="princ">
     <div class="painel"><h3>Estação</h3><p>É outono em Campinas, mesmo que faça calor. Os pratos e os ingredientes são pensados para o outono; a data do jantar é flexível (20/03 ou depois da Páscoa).</p></div>
-    <div class="painel"><h3>Preço</h3><p>Hortifruti varia muito no ano. Cada experimento mostra o índice de preço do mês e os ensaios de base (cebola, tomate, folhas) vêm primeiro, quando estão mais baratos.</p></div>
-    <div class="painel"><h3>Fermentação</h3><p>Com tempo de sobra, fermentados e conservas são possibilidade, nunca obrigação. Só entram os que se justificam por um experimento.</p></div>
-    <div class="painel"><h3>Menu</h3><p>Entrada, principal, salada e sobremesa, no máximo dois pratos por course. Os experimentos testam candidatos; a mesa é decidida no ensaio geral, em março.</p></div>
+    <div class="painel"><h3>Preço</h3><p>Hortifruti varia muito no ano. Cada conceito mostra o índice de preço do mês, e os ensaios de base (cebola, tomate, folhas) vêm primeiro, quando estão mais baratos.</p></div>
+    <div class="painel"><h3>Fermentação</h3><p>Com tempo de sobra, fermentados e conservas são possibilidade, nunca obrigação. Só entram os que se justificam por um conceito.</p></div>
+    <div class="painel"><h3>Menu</h3><p>Entrada, principal, salada e sobremesa, no máximo dois pratos por course. Os conceitos testam candidatos; a mesa é decidida no ensaio geral, em março.</p></div>
   </div>
 </section>
 
 <section id="sec-exp" hidden>
+  <div id="semanas" class="princ" style="margin:0 0 18px"></div>
   <div class="filtros" id="filtros"></div>
   <div class="bot"><button id="abrir">Expandir tudo</button><button id="fechar">Recolher tudo</button></div>
   <div id="lista"></div>
-  <p class="mut" style="font-size:13px">Pontos: <span class="ver c-mint"><span class="ponto"></span>origem conferida em fonte</span> · <span class="ver c-orange"><span class="ponto"></span>conhecimento geral, não verificado aqui</span>. <b>Tradição</b> = prato ou técnica como é feito na região. <b>Adaptação</b> = troca ou invenção nossa.</p>
+  <p class="mut" style="font-size:13px">Cada fato da região traz o número da fonte entre colchetes. Sem número ("conhecimento geral") é o que ainda falta conferir. <b>Dedução</b> é troca ou ideia nossa, não tradição.</p>
 </section>
 
 <section id="sec-ferm" hidden>
@@ -176,7 +181,7 @@ html.modo-capa .abas{top:0}
 
 <section id="sec-fontes" hidden>
   <h2 style="margin-top:0">Fontes e limites</h2>
-  <p>Cada origem citada nos experimentos foi conferida nas fontes abaixo quando há um ponto verde. O ponto laranja indica conhecimento geral que ainda precisa ser confirmado (nos livros da estante ou em pesquisa). As receitas em si não foram testadas.</p>
+  <p>Cada origem citada nos conceitos foi conferida nas fontes abaixo quando há um ponto verde. O ponto laranja indica conhecimento geral que ainda precisa ser confirmado (nos livros da estante ou em pesquisa). As receitas em si não foram testadas.</p>
   <div class="painel fontes"><ul id="lfontes"></ul></div>
   <div class="nota"><b>Limites:</b> não foram verificados os capítulos dos livros da estante (India Cookbook, In Bibi's Kitchen) além do berbere já registrado. Prazos de loomi e tej não foram confirmados. O blog citado para o khaman tem menos peso que as demais fontes.</div>
 </section>
@@ -199,7 +204,7 @@ const PRECO={
  'limão tahiti':[0.79,0.73,0.70,0.67],'pimenta dedo-de-moça':[0.91,1.01,0.67,0.89],'pimenta malagueta':[0.96,0.95,1.00,0.95],
  'tamarindo':[0.74,0.97,0.92,0.96],'coco seco':[0.94,0.96,0.97,1.05],'couve manteiga':[0.88,1.18,1.38,1.22],
  'espinafre':[0.96,1.34,1.46,1.35],'berinjela':[0.95,0.88,0.96,0.91],'jaca':[0.91,0.98,0.90,0.94],
- 'quiabo':[0.91,0.69,0.72,0.91],'feijão-de-corda':[0.81,0.73,0.84,0.97],'figo':[0.75,0.77,0.73,0.80],
+ 'quiabo':[0.91,0.69,0.72,0.91],'banana-terra':[0.96,0.95,0.94,0.96],'feijão-de-corda':[0.81,0.73,0.84,0.97],'figo':[0.75,0.77,0.73,0.80],
  'romã':[0.58,0.81,0.99,1.14],'couve-flor':[0.93,1.08,1.28,1.26],'vagem':[0.81,0.94,1.13,1.39],
  'cebola roxa':[0.91,0.80,0.84,0.98],'cenoura':[1.33,1.25,1.22,1.43],'batata':[0.86,0.94,0.91,1.17]
 };
@@ -236,149 +241,215 @@ const FONTES=[
  {id:25,t:'Da casa: Catálogo de livros, Receitas recorrentes (berbere do In Bibi\'s Kitchen; limão em conserva do Andrada, p. 157), Calendário de fermentação e sazonalidade CEAGESP',u:null}
 ];
 
-/* experimentos */
+/* conceitos (cada um cobre uma família de pratos; o almoço-ensaio é só um veículo) */
 const EXP=[
- {id:'e1',sem:'S1 · 4–10/jan',tit:'Chaat e chutneys',reg:['pak','guj'],tipo:'Tradição',ferm:true,ok:true,
-  origem:'Chaat é uma família de petiscos de rua do subcontinente, com origem ligada ao norte da Índia (Uttar Pradesh). Uma versão conta que nasceu no reinado de Shah Jahan (fim do séc. XVII) como resposta à água do Yamuna, mas é relato de um antropólogo, não prova. O dahi vada aparece com o nome kshiravata numa enciclopédia do século XII. Faz-se com lentilha urad demolhada e moída, frita e embebida em iogurte.',
-  motivo:'É o prato que melhor testa o equilíbrio azedo, doce e picante (tamarindo, hortelã, iogurte), uma combinação que a casa gosta. Serve também para comparar dahi caseiro com comprado. Por ser frio, combina com o calor de março.',
-  decidir:'Equilíbrio dos chutneys. Dahi caseiro contra comprado. Se entra como salada ou entrada.',
-  precos:[P('hortelã','jan'),P('tamarindo','jan'),P('romã','jan')],ferms:['Dahi caseiro'],fontes:[2,3,7]},
- {id:'e2',sem:'S1 · 4–10/jan',tit:'Matapa',reg:['moz'],tipo:'Tradição (folha trocada = adaptação)',ferm:false,ok:true,
-  origem:'Prato moçambicano de folhas de mandioca (ou de abóbora ou espinafre) socadas e cozidas com amendoim, coco, alho e cebola, muitas vezes com camarão ou caranguejo. A mandioca é sul-americana, então a base do prato veio do outro lado do Atlântico. A Wikipédia lista o vatapá baiano entre os pratos parecidos.',
-  motivo:'Testa uma técnica transferível: folha + oleaginosa + leite de coco. Couve manteiga está a 0,88 em janeiro e 1,38 em março, então janeiro é o mês de aprender. Folha crua de mandioca é tóxica (glicosídeos cianogênicos): só se cozinha longamente e com fonte confiável.',
-  decidir:'Qual folha (couve, espinafre, folha de abóbora). Proporção de amendoim e coco. Se serve de acompanhamento ou de principal vegetariano.',
+ {id:'c1',sem:'S1',tit:'Chutneys e molhos frescos',ok:true,ferm:true,
+  princ:'Um molho fresco equilibra o prato com quatro alavancas: ácido, doce, calor (pimenta) e erva, mais uma gordura que amarra tudo (iogurte, coco). Corta a fritura e o vapor e refresca o prato quente, o que ajuda num outono ainda quente.',
+  onde:[
+   {r:'guj',t:'Chutney verde de coco e coentro, servido com o dhokla e guarnecido com coentro fresco e coco ralado.',f:[1]},
+   {r:'pak',t:'No chaat, o chutney de hortelã, o de tamarindo e gengibre seco (saunth) e o iogurte (dahi) se misturam na mesma travessa.',f:[2]},
+   {r:'pak',t:'O dahi vada (vada de lentilha em iogurte) aparece com o nome kshiravata numa enciclopédia do século XII.',f:[3]},
+   {r:'tra',t:'O tamarindo, base do chutney agridoce, é nativo da África tropical e foi naturalizado na Ásia: ingrediente de quase toda a rota.',f:[7]}
+  ],
+  vars:['Fonte de ácido: tamarindo, limão, vinagre de abacaxi caseiro, iogurte','Doce: açúcar mascavo, tâmara, fruta','Erva-base: hortelã ou coentro (coentro está caro de fev a mar)','Gordura: coco ou iogurte','Textura: liso, grosso ou picado'],
+  trocas:['Coentro por hortelã ou salsa (a salsa também está cara em março)','Tamarindo por limão com açúcar mascavo (dedução)','Coco fresco por coco seco hidratado (dedução)'],
+  veic:'Qualquer fritura ou vapor (pakora, batata assada, dhokla) com três chutneys lado a lado.',
+  decidir:'Quais dois ou três chutneys entram. Se o agridoce do tamarindo agrada. Dahi caseiro contra comprado.',
+  precos:[P('hortelã','jan'),P('tamarindo','jan'),P('coentro','jan')],ferms:['Dahi caseiro','Vinagre de casca de abacaxi'],fontes:[1,2,3,7]},
+ {id:'c2',sem:'S1',tit:'Folha, oleaginosa e leite de coco',ok:true,ferm:false,
+  princ:'Folhas cozidas longamente com uma pasta de oleaginosa e leite de coco ficam cremosas e concentradas. Funciona como acompanhamento ou como prato vegetal completo.',
+  onde:[
+   {r:'moz',t:'Matapa: folhas de mandioca (ou de abóbora ou espinafre) socadas e cozidas com amendoim, coco, alho e cebola, às vezes com camarão ou caranguejo; muitas versões levam castanha de caju.',f:[4]},
+   {r:'moz',t:'A mandioca é sul-americana: a base do prato cruzou o Atlântico. O vatapá baiano é citado como prato parecido.',f:[4,5]},
+   {r:'ker',t:'Legumes e folhas refogados com coco ralado são comuns na cozinha de Kerala (conhecimento geral, não conferido aqui).',f:[]}
+  ],
+  vars:['Folha: couve, espinafre, folha de abóbora','Oleaginosa: amendoim ou castanha de caju','Proporção de coco','Tempo de cozimento','Com ou sem camarão (seco ou fresco)'],
+  trocas:['Folha de mandioca por couve, espinafre ou folha de abóbora (a Wikipédia confirma abóbora e espinafre como folhas possíveis)','Amendoim por castanha de caju (também confirmado)','Versão vegetal: é só não levar o camarão'],
+  veic:'Matapa com couve manteiga e arroz de coco. Folha crua de mandioca é tóxica: só com cozimento longo e fonte confiável.',
+  decidir:'Qual folha. Proporção de amendoim e coco. Se é acompanhamento ou principal vegetariano.',
   precos:[P('couve manteiga','jan'),P('espinafre','jan'),P('coco seco','jan')],ferms:[],fontes:[4,5]},
- {id:'e3',sem:'S2 · 11–17/jan',tit:'Caril azedo de peixe (meen curry)',reg:['ker'],tipo:'Adaptação (tamarindo no lugar do kudampuli)',ferm:false,ok:true,
-  origem:'O caril vermelho de peixe da costa de Kerala é azedado com kudampuli (Garcinia gummi-gutta, chamada tamarindo de Malabar), fruto nativo da Índia que se seca com fumaça e se usa em caris para dar acidez. Já o tamarindo verdadeiro é nativo da África tropical e naturalizado na Ásia, e seu nome em árabe quer dizer "tâmara indiana".',
-  motivo:'Testa o caril azedo sem coco, que contrasta com os ensopados cremosos da rota. O tamarindo substitui o kudampuli; a acidez não é igual (o kudampuli é defumado), então é um teste de troca. Vale cozinhar a versão vegetal (jaca verde ou berinjela) na mesma base, e usar o peixe que a casa já conhece.',
-  decidir:'Qual peixe (olhete, cherne ou outro). Quanto tamarindo. Se a versão vegetal segura o prato sozinha.',
-  precos:[P('tamarindo','jan'),P('jaca','jan'),P('berinjela','jan')],ferms:[],fontes:[6,7]},
- {id:'e4',sem:'S3 · 18–24/jan',tit:'Grão-de-bico no molho (chana)',reg:['pak'],tipo:'Tradição + adaptação (Dutch oven)',ferm:false,ok:false,
-  origem:'O chana masala é um dos pratos mais populares do Punjab (norte da Índia e Paquistão); é conhecimento geral, não conferido aqui.',
-  motivo:'Aplica ao grão-de-bico o método que já funciona na casa com feijão: cozinhar dentro do molho no Dutch oven. Testa também o demolho de uma noite contra a farinha de grão-de-bico, que dispensa demolho.',
-  decidir:'Demolho ou farinha. Se entra como acompanhamento ou principal. Quanto tomate e cebola.',
-  precos:[P('tomate (Débora)','jan'),P('cebola','jan')],ferms:[],fontes:[25]},
- {id:'e5',sem:'S3 · 18–24/jan',tit:'Comparação de doro wot e shiro (receitas da casa)',reg:['eti'],tipo:'Tradição (âncora conhecida)',ferm:false,ok:true,
-  origem:'Doro wot é o ensopado de frango com berbere e ovos; shiro, um purê ou ensopado de leguminosas moídas, que se come com pão. Na mesa etíope os wot vêm sobre a injera (o beyaynetu). O berbere da casa vem do In Bibi\'s Kitchen, que cita shiro e doro wat como usos.',
-  motivo:'São pratos fixos da casa, então não há nada a descobrir: o experimento é comparar as receitas por camadas (cebola e seu tempo, berbere por porção, gordura, líquido, finalização) e marcar a favorita de cada um.',
-  decidir:'Receita favorita de cada um. O papel no jantar: doro wot como principal, shiro como entrada ou acompanhamento.',
-  precos:[P('cebola','jan')],ferms:[],fontes:[11,25]},
- {id:'e6',sem:'S4 · 25–31/jan',tit:'Dhokla ou khaman',reg:['guj'],tipo:'Tradição',ferm:true,ok:true,
-  origem:'Dhokla é um bolo no vapor de Gujarat. Os antecessores aparecem num texto jainista de 1066; a palavra dhokla está num texto gujarati de 1520. A massa leva arroz e chana dal (grão-de-bico partido) demolhados de véspera, moídos e fermentados por pelo menos 4 h. Khaman é parente: só farinha de grão-de-bico, sem arroz, mais claro e macio. Um blog diz que o khaman costuma ser levedado na hora com sal de frutas, sem fermentar; essa parte precisa de conferência.',
-  motivo:'São dois caminhos de massa: o fermentado (mais lento, com demolho) e o rápido (besan). O teste decide qual cabe num jantar e mostra a textura de cada um, com o grão-de-bico que a casa adora.',
-  decidir:'Fermentado ou rápido. Onde achar chana dal (ou que troca funciona). Se o chutney de coco e coentro acompanha.',
-  precos:[P('coentro','jan'),P('coco seco','jan')],ferms:['Massa de dhokla'],fontes:[1,24]},
- {id:'e7',sem:'S4 · 25–31/jan',tit:'Machboos com baharat caseiro',reg:['emi'],tipo:'Tradição + adaptação (limão em conserva no lugar do loomi)',ferm:true,ok:true,
-  origem:'Machboos (ou kabsa) é um prato de arroz misto da Península Arábica; a origem é disputada (Arábia Saudita ou Iêmen). O limão negro seco (loomi) é um dos temperos: limão seco ao sol, ácido, terroso, levemente defumado e amargo, usado no Oriente Médio também com peixe.',
-  motivo:'Testa o arroz cozido no caldo com especiarias e a acidez do limão seco. A casa já tem limão em conserva, mas ele é salgado e macio: não é o mesmo que o loomi, então o ensaio compara os dois.',
-  decidir:'Frango, carne ou peixe. Baharat caseiro. Limão em conserva contra loomi.',
-  precos:[P('limão tahiti','jan'),P('cebola','jan')],ferms:['Limão tahiti em conserva','Loomi'],fontes:[8,9]},
- {id:'e8',sem:'S5 · 1–7/fev',tit:'Peixe frito estilo Lahore (fritura de besan)',reg:['pak'],tipo:'Tradição',ferm:false,ok:true,
-  origem:'Peixe de rio em massa de farinha de grão-de-bico com especiarias (ajwain, cominho, coentro), frito e servido com limão. Em Lahore é associado à estação fria (o resumo de uma matéria sobre o prato o chama de "peixe do inverno"). Uma receita publicada pelo jornal Dawn leva besan e um pouco de farinha de arroz na massa.',
-  motivo:'Mostra se uma fritura cabe num jantar sentado (crocância, calor, tempo). A mesma massa de besan pode cobrir couve-flor ou tofu na versão vegetariana (dedução nossa). Semana de Carnaval: um almoço só, de meio de semana.',
-  decidir:'Se a fritura entra. Tempo de marinada. Versão vegetal.',
+ {id:'c3',sem:'S2',tit:'Peixe em caldo cremoso ou caldo azedo',ok:true,ferm:false,
+  princ:'O peixe cozido num líquido aromático tem duas famílias. O caldo cremoso (leite de coco) arredonda e suaviza a pimenta. O caldo azedo (tamarindo, kudampuli) limpa e realça o peixe gorduroso. Peixe firme aguenta o cozimento no molho; convém entrar perto do fim (dedução).',
+  onde:[
+   {r:'ker',t:'O caril vermelho de peixe é azedado com kudampuli (Garcinia gummi-gutta, o tamarindo de Malabar), um fruto nativo da Índia que se seca com fumaça e se usa em caris para dar acidez.',f:[6]},
+   {r:'moz',t:'Camarão e peixe com coco e piri-piri: a pimenta é uma cultivar da malagueta desenvolvida pelos portugueses em Moçambique.',f:[15]},
+   {r:'ker',t:'O caril cremoso de peixe com coco (molee) é o outro polo de Kerala (conhecimento geral, não conferido aqui).',f:[]}
+  ],
+  vars:['Peixe: firmeza e gordura (olhete, cherne, outro)','Líquido: coco, tamarindo ou os dois','Pimenta','Momento de entrada do peixe','Descanso de um dia (o caril costuma melhorar, dedução)'],
+  trocas:['Kudampuli por tamarindo: a acidez não é igual (o kudampuli é defumado)','Versão vegetal: jaca verde, berinjela, banana-terra ou tofu firme (dedução)','Camarão por peixe firme, ou o contrário'],
+  veic:'O mesmo peixe em duas bases lado a lado: uma com coco, outra com tamarindo.',
+  decidir:'Qual base entra no jantar (ou as duas, como dois pratos do principal). Qual peixe. Se a versão vegetal segura sozinha.',
+  precos:[P('tamarindo','jan'),P('jaca','jan'),P('berinjela','jan')],ferms:[],fontes:[6,7,15]},
+ {id:'c4',sem:'S3 e S7',tit:'Leguminosa: inteira, moída ou em farinha',ok:true,ferm:false,
+  princ:'A mesma leguminosa muda de papel conforme a forma. Inteira, cozinha dentro do molho (o método da casa no Dutch oven). Moída, vira purê cremoso. Em farinha, vira massa ou crosta e dispensa demolho longo.',
+  onde:[
+   {r:'eti',t:'Shiro: leguminosas moídas cozidas com berbere, comidas com pão ou injera. Pertence ao acervo da casa e é âncora da rota.',f:[25]},
+   {r:'pak',t:'Grão-de-bico inteiro em molho de cebola e tomate é um prato clássico do Punjab (conhecimento geral, não conferido aqui).',f:[]},
+   {r:'moz',t:'Feijão-de-corda com coco: a espécie foi domesticada na África (Sahel e África Ocidental) e chegou ao Brasil na segunda metade do século XVI, trazida pelos portugueses à Bahia. Em Moçambique e em Kerala ele também é comum (conhecimento geral).',f:[17,18,19]}
+  ],
+  vars:['Forma: inteira, partida ou farinha','Demolho de uma noite ou sem','Gordura e coco','Ponto: firme ou desmanchando','Proporção de molho'],
+  trocas:['Grão-de-bico inteiro por farinha de grão-de-bico (sem demolho)','Feijão-de-corda por feijão-branco (dedução)'],
+  veic:'S3: comparar as receitas da casa de shiro e o grão-de-bico no Dutch oven. S7: feijão-de-corda com coco.',
+  decidir:'Qual forma entra como acompanhamento ou principal. Demolho contra farinha. A receita favorita de shiro.',
+  precos:[P('tomate (Débora)','jan'),P('cebola','jan'),P('feijão-de-corda','fev')],ferms:[],fontes:[17,18,19,25]},
+ {id:'c5',sem:'S3',tit:'Cebola longa e especiaria como base do ensopado',ok:true,ferm:false,
+  princ:'Muita cebola cozida devagar, primeiro a seco e depois com gordura, vira a estrutura do molho: doçura, corpo e espessura. A especiaria entra depois para não queimar.',
+  onde:[
+   {r:'eti',t:'Wot: ensopado à base de cebola e berbere, servido sobre a injera (na mesa do beyaynetu vários wot dividem a travessa).',f:[11]},
+   {r:'eti',t:'O berbere da casa vem do In Bibi\'s Kitchen, que cita shiro e doro wat entre os usos.',f:[25]},
+   {r:'pak',t:'Base de cebola, tomate e especiaria dos caris do Punjab (conhecimento geral, não conferido aqui).',f:[]}
+  ],
+  vars:['Tempo e cor da cebola (dourada ou bem tostada)','Gordura: niter kibbeh, ghee ou óleo','Especiaria: berbere, garam masala, baharat','Quando entra o líquido'],
+  trocas:['Frango por lentilha vermelha (misir wot) para a versão vegetariana (conhecimento geral)','Niter kibbeh por ghee ou manteiga clarificada com especiarias (dedução)'],
+  veic:'O doro wot da casa. Comparar as duas receitas por camadas: cebola e seu tempo, berbere por porção, gordura, líquido e finalização.',
+  decidir:'Receita favorita de doro wot. Quanto tempo de cebola. Papel no jantar: principal.',
+  precos:[P('cebola','jan'),P('tomate (Débora)','jan')],ferms:['Niter kibbeh (preparo)'],fontes:[11,25]},
+ {id:'c6',sem:'S4, S6 e S8',tit:'Massa fermentada de cereal e leguminosa: vapor, panela e chapa',ok:true,ferm:true,
+  princ:'Uma massa de cereal e/ou leguminosa fermentada por leveduras e bactérias láticas ganha acidez e gás. O jeito de cozinhar (vapor, panela curva, chapa) define se vira bolo, panqueca ou pão.',
+  onde:[
+   {r:'guj',t:'Dhokla: arroz e chana dal (grão-de-bico partido) demolhados de véspera, moídos e fermentados por pelo menos 4 horas, cozidos no vapor. Antecessores aparecem num texto jainista de 1066; a palavra, num texto gujarati de 1520. O khaman é parente, só de farinha de grão-de-bico e sem arroz.',f:[1]},
+   {r:'guj',t:'Um blog diz que o khaman costuma ser levedado na hora com sal de frutas, sem fermentar (fonte de menor peso, a conferir).',f:[24]},
+   {r:'ker',t:'Appam: massa de arroz fermentada com coco, em panela curva (appachatti). A palavra é dravidiana e já aparece na literatura Sangam. Tradicionalmente fermentava com toddy (kallu), hoje com levedura; é parente do dosa.',f:[10]},
+   {r:'eti',t:'Injera: pão azedo de teff das terras altas da Etiópia e da Eritreia. Fermenta de 24 a 72 h com o starter ersho; parte da massa é fervida (absit) e misturada de volta. Também se faz com sorgo, milho, cevada ou arroz.',f:[11]}
+  ],
+  vars:['Proporção cereal e leguminosa','Tempo e temperatura (Campinas, jan a mar, ~25 °C, fermenta rápido)','Starter: espontâneo, ersho ou levedura','Farinha: teff, sorgo, milho ou arroz','Cozimento: vapor, panela curva ou chapa'],
+  trocas:['Chana dal por grão-de-bico partido ou lentilha (dedução)','Teff por sorgo, milho ou arroz (a Wikipédia confirma misturas para a injera)','Toddy por levedura (como se faz hoje)'],
+  veic:'Três rodadas: S4 no vapor (dhokla), S6 na panela curva (appam), S8 na chapa (injera).',
+  decidir:'Se alguma dessas massas é o pão do principal. Se o esforço da injera vale. Fermentar ou usar o rápido.',
+  precos:[P('coco seco','fev')],ferms:['Massa de dhokla','Massa de appam','Starter de injera (ersho)'],fontes:[1,10,11,24]},
+ {id:'c7',sem:'S4 e S8',tit:'Arroz cozido no caldo perfumado',ok:true,ferm:true,
+  princ:'Arroz refogado com especiarias e cozido no caldo da proteína absorve sabor. O estilo é definido pela acidez (limão seco, tomate) e pelo perfume das especiarias, inteiras ou moídas.',
+  onde:[
+   {r:'emi',t:'Machboos (ou kabsa): prato de arroz misto da Península Arábica, com origem disputada (Arábia Saudita ou Iêmen). Leva limão negro seco, cardamomo, açafrão, canela e louro.',f:[8]},
+   {r:'emi',t:'O loomi é limão seco ao sol: ácido, terroso, levemente defumado e amargo. No Oriente Médio é usado também com peixe.',f:[9]},
+   {r:'moz',t:'Pilau: a palavra vem do persa pulaw, de uma família de pratos de arroz no caldo que se espalhou do sul da Ásia à Espanha com o Califado Abássida. A cozinha de Zanzibar e da costa suaíli reúne influências bantu, árabe, portuguesa, indiana e britânica.',f:[12,26]}
+  ],
+  vars:['Especiarias inteiras ou mistura moída','Gordura','Caldo: frango, peixe ou legumes','Acidez: loomi, limão em conserva ou tomate','Proteína'],
+  trocas:['Loomi por limão em conserva: não é igual (a conserva é salgada e macia), então comparar','Versão vegetariana: caldo de legumes com grão-de-bico (dedução)'],
+  veic:'S4: machboos com baharat caseiro. S8: pilau com especiarias inteiras. Comparar.',
+  decidir:'Qual arroz representa a rota. Especiarias inteiras contra mistura. Loomi contra conserva.',
+  precos:[P('limão tahiti','jan'),P('cebola','jan'),P('tomate (Débora)','fev')],ferms:['Limão tahiti em conserva','Loomi'],fontes:[8,9,12,26]},
+ {id:'c8',sem:'S5',tit:'Crosta de farinha de leguminosa (besan): fritura leve',ok:true,ferm:false,
+  princ:'A farinha de grão-de-bico hidratada dá uma crosta crocante e leve, boa com peixe, legumes e queijo. A marinada antes da massa (ácido e especiarias) tempera por dentro.',
+  onde:[
+   {r:'pak',t:'Peixe de rio (rohu) em massa de besan com ajwain, cominho e coentro, frito; em Lahore é associado à estação fria. A receita do Dawn leva besan e um pouco de farinha de arroz.',f:[22]},
+   {r:'pak',t:'Pakora, a fritura de legumes em massa de besan, é o equivalente vegetal (conhecimento geral, não conferido aqui).',f:[]}
+  ],
+  vars:['Hidratação da massa','Farinha de arroz para mais crocância','Marinada: tempo e acidez','Temperatura do óleo','Frito ou assado no forno (dedução)'],
+  trocas:['Peixe por couve-flor, berinjela ou tofu (dedução)','Raita de pepino para acompanhar (a casa aceita pepino)'],
+  veic:'Um almoço de meio de semana (semana do Carnaval): peixe e um legume na mesma massa.',
+  decidir:'Se uma fritura cabe num jantar sentado. Crocância e tempo de espera.',
   precos:[P('cebola roxa','fev')],ferms:[],fontes:[22]},
- {id:'e9',sem:'S6 · 8–14/fev',tit:'Appam com estufado',reg:['ker'],tipo:'Tradição',ferm:true,ok:true,
-  origem:'Panqueca de massa de arroz fermentada e coco, cozida numa panela curva (appachatti), comida em Kerala, Tamil Nadu e Sri Lanka. A palavra vem do dravidiano e já aparece na literatura Sangam. Em Kerala a fermentação tradicional usava toddy (seiva fermentada de palmeira, kallu); hoje usa-se levedura. Está ligada à comunidade cristã de São Tomé.',
-  motivo:'Testa uma massa de arroz e coco como pão do principal, e se dá sem toddy (com levedura). Também mostra se o tempo de fermentação cabe na rotina.',
-  decidir:'Se o appam serve de pão do principal. Com ou sem levedura. Qual estufado acompanha.',
-  precos:[P('coco seco','fev')],ferms:['Massa de appam'],fontes:[10]},
- {id:'e10',sem:'S7 · 15–21/fev',tit:'Feijão-de-corda com coco',reg:['moz','ker'],tipo:'Adaptação',ferm:false,ok:true,
-  origem:'O feijão-de-corda (Vigna unguiculata) foi domesticado na África, na região do Sahel e da África Ocidental, e chegou ao Brasil na segunda metade do século XVI, trazido pelos portugueses à Bahia. É o feijão do Nordeste brasileiro. Em Moçambique (nhemba) e na Índia (Kerala) ele também é comum, mas isso é conhecimento geral, não conferido aqui.',
-  motivo:'É o conhecido que liga os continentes: um ingrediente brasileiro que reaparece na costa do Índico. Fevereiro é o mês mais barato do ano para ele (0,73) e ele pede o método da casa: cozinhar no molho, agora com coco.',
-  decidir:'Ponto do feijão. Quanto coco. Se entra como acompanhamento.',
-  precos:[P('feijão-de-corda','fev'),P('quiabo','fev')],ferms:[],fontes:[17,18,19]},
- {id:'e11',sem:'S7 · 15–21/fev',tit:'Quiabo (bhindi ou com coco)',reg:['guj','ker'],tipo:'Tradição',ferm:true,ok:true,
-  origem:'O quiabo é nativo do norte e leste do Sudão, domesticado por volta de 5000 a.C.; de lá espalhou-se pelo Mediterrâneo e para o leste. A palavra vem de uma língua do oeste africano (provavelmente igbo). Bhindi (quiabo) é legume comum na cozinha indiana (conhecimento geral).',
-  motivo:'Testa como controlar a baba (técnica) e como acompanhamento vegetal de peixe ou de caril. Está no mínimo do ano (0,69 em fevereiro).',
-  decidir:'Técnica contra a baba. Se entra no menu ou só como acompanhamento.',
-  precos:[P('quiabo','fev')],ferms:[],fontes:[20]},
- {id:'e12',sem:'S8 · 22–28/fev',tit:'Injera e azifa',reg:['eti'],tipo:'Tradição',ferm:true,ok:true,
-  origem:'Injera é um pão azedo e esponjoso, tradicionalmente de teff, das terras altas do norte da Etiópia e da Eritreia. A massa fermenta de 24 a 72 h com um starter chamado ersho (o líquido amarelo que se acumula em cima da massa de fermentações anteriores); parte da massa é fervida (absit) e misturada de volta. Também se faz injera com sorgo, milho, cevada, arroz, com ou sem teff.',
-  motivo:'Decide se injera entra como pão opcional (teff é caro e pouco comum, mas existem misturas) e testa a azifa, uma lentilha fria com mostarda e limão. É fermentação de verdade, no terreno que mais interessa.',
-  decidir:'Vale o esforço? Qual farinha. Se a azifa entra como salada.',
-  precos:[P('cebola','fev')],ferms:['Starter de injera (ersho)'],fontes:[11]},
- {id:'e13',sem:'S8 · 22–28/fev',tit:'Pilau suaíli',reg:['moz','emi'],tipo:'Tradição',ferm:false,ok:true,
-  origem:'Pilau vem da palavra persa pulaw, de uma família de pratos de arroz cozido no caldo que se espalhou do sul da Ásia à Espanha com o Califado Abássida. A cozinha de Zanzibar e da costa suaíli (Tanzânia, Quênia) reúne influências bantu, árabe, portuguesa, indiana e britânica.',
-  motivo:'Compara com o machboos: os dois são arroz perfumado cozido no caldo, com lógicas diferentes de especiarias (inteiras contra mistura moída). Decide qual dos dois, ou se os dois, representa o arroz da rota.',
-  decidir:'Pilau ou machboos. Especiarias inteiras contra baharat. Carne ou legumes.',
-  precos:[P('cebola','fev'),P('tomate (Débora)','fev')],ferms:[],fontes:[12,26]},
- {id:'e14',sem:'S9 · 1–7/mar',tit:'Doces: payasam e luqaimat, com figo',reg:['ker','emi'],tipo:'Tradição (figo = adaptação)',ferm:false,ok:true,
-  origem:'Payasam (kheer) é um pudim de arroz e leite de origem antiga na Índia, servido como prasada em templos. Luqaimat vem dos bolinhos de massa levedada fritos e embebidos em xarope (luqmat al-qadi, "bocados do juiz"), descritos num livro de culinária de Bagdá no século XIII.',
-  motivo:'Um doce cremoso e frio e outro frito e quente: testa qual fecha melhor a noite. Figo está no mínimo do ano em março (0,73), e goiaba também está barata, então entram em calda ou chutney como adaptação.',
-  decidir:'Qual dos dois doces (ou os dois). Figo em calda ou goiaba.',
-  precos:[P('figo','mar')],ferms:[],fontes:[13,14]},
- {id:'e15',sem:'S9 · 1–7/mar',tit:'Camarão piri-piri com coco, e bebidas',reg:['moz','eti'],tipo:'Tradição + adaptação (molho fermentado)',ferm:true,ok:true,
-  origem:'Piri-piri é uma cultivar de Capsicum frutescens, da malagueta, desenvolvida pelos portugueses em Moçambique. A palavra vem do ronga (língua do sul de Moçambique) e quer dizer pimenta; a pimenta em si é americana. Tej, a outra ponta da rota, é um hidromel etíope de mel, água e gesho, entre 7 e 11% de álcool.',
-  motivo:'A casa já faz molhos fermentados: o teste é usá-los como base do piri-piri (adaptação, já que o piri-piri tradicional não é fermentado). Bebidas: lassi e chá masala, e o tej, se o lote estiver pronto.',
-  decidir:'Piri-piri fermentado. Coco ou não. Qual bebida acompanha.',
-  precos:[P('pimenta dedo-de-moça','mar'),P('coco seco','mar')],ferms:['Molho de malagueta','Tej'],fontes:[15,16]},
- {id:'e16',sem:'S10 · 8–14/mar',tit:'Fechamento: ensaio geral',reg:['tra'],tipo:'Decisão',ferm:false,ok:true,
-  origem:'Não há tradição a conferir: é o ensaio em escala pequena de entrada, principal, salada e sobremesa, com os preços de março.',
-  motivo:'Fecha o cardápio e a data (sáb 20/03, ou sábados 10 ou 17/04, depois da Páscoa).',
-  decidir:'Menu final. Data. Lista de compras.',
-  precos:[P('coentro','mar'),P('couve manteiga','mar'),P('pimenta dedo-de-moça','mar')],ferms:[],fontes:[25]}
+ {id:'c9',sem:'S7',tit:'Legumes que seguram o caril',ok:true,ferm:true,
+  princ:'Alguns legumes têm textura que absorve o molho (berinjela, jaca verde, banana-terra) ou engrossa (quiabo). Cada um pede um truque: pré-fritar a berinjela, controlar a baba do quiabo, desfiar a jaca. São a base das alternativas vegetarianas.',
+  onde:[
+   {r:'guj',t:'O quiabo é nativo do norte e leste do Sudão e foi domesticado por volta de 5000 a.C.; espalhou-se pelo Mediterrâneo e para o leste. A palavra vem de uma língua do oeste africano.',f:[20]},
+   {r:'ker',t:'Bhindi (quiabo), jaca verde e banana-terra são comuns nos pratos indianos e de Kerala (conhecimento geral, não conferido aqui).',f:[]}
+  ],
+  vars:['Pré-cozimento: fritar, assar ou escaldar','Controle da baba do quiabo (ácido, calor, cortes inteiros)','Quanto de molho','Ponto de cozimento'],
+  trocas:['Jaca verde por cogumelo ou tofu (dedução)','Quiabo por vagem (dedução)'],
+  veic:'Dois legumes no mesmo molho-base, ao lado de um peixe simples.',
+  decidir:'Quais legumes viram a alternativa vegetariana do principal. Se o quiabo entra.',
+  precos:[P('quiabo','fev'),P('berinjela','fev'),P('jaca','mar'),P('banana-terra','mar')],ferms:['Quiabo em picles (opcional)'],fontes:[20]},
+ {id:'c10',sem:'S9',tit:'Pimenta: fresca, fermentada ou macerada',ok:true,ferm:true,
+  princ:'A mesma pimenta muda de caráter conforme o preparo. Fresca é viva e picante. Fermentada é ácida e profunda. Macerada em óleo ou vinagre é suave e estável. O caminho da pimenta também é a história da rota: ela é americana e foi espalhada por portugueses.',
+  onde:[
+   {r:'moz',t:'Piri-piri: cultivar de Capsicum frutescens (da malagueta) desenvolvida pelos portugueses em Moçambique. O nome vem do ronga e quer dizer pimenta; a planta é americana.',f:[15]},
+   {r:'eti',t:'Berbere: mistura de pimentas secas com especiarias, registrada na casa (In Bibi\'s Kitchen).',f:[25]},
+   {r:'tra',t:'A casa já faz molhos fermentados com limão e tangerina em conserva. O piri-piri tradicional não é fermentado: fermentá-lo é adaptação.',f:[25]}
+  ],
+  vars:['Pimenta: malagueta ou dedo-de-moça','Preparo: fresco, fermentado ou macerado','Cítrico em conserva','Alho e coco','Proporção de sal'],
+  trocas:['Piri-piri comprado pelo molho fermentado da casa (dedução)','Camarão por peixe firme, frango ou tofu'],
+  veic:'Uma proteína grelhada com três molhos lado a lado.',
+  decidir:'Qual molho acompanha a rota. Se a fermentação vale a adaptação.',
+  precos:[P('pimenta dedo-de-moça','mar'),P('pimenta malagueta','mar')],ferms:['Molho de malagueta','Molho de dedo-de-moça'],fontes:[15,25]},
+ {id:'c11',sem:'S9',tit:'Fechamento: doce cremoso, doce frito e bebida',ok:true,ferm:true,
+  princ:'O fim do jantar funciona por contraste: um doce frio e cremoso (arroz e leite), um quente e frito embebido em xarope, e uma bebida que limpa o paladar.',
+  onde:[
+   {r:'ker',t:'Payasam (kheer): pudim de arroz e leite de origem antiga na Índia, servido como prasada em templos.',f:[14]},
+   {r:'emi',t:'Luqaimat: bolinhos de massa levedada fritos e embebidos em xarope, descendentes do luqmat al-qadi (\"bocados do juiz\") descrito num livro de culinária de Bagdá no século XIII.',f:[13]},
+   {r:'eti',t:'Tej: hidromel de mel, água e gesho, entre 7 e 11% de álcool.',f:[16]}
+  ],
+  vars:['Xarope: tâmara, mel ou açúcar mascavo','Fruta da estação: figo está no mínimo do ano em março','Especiaria: cardamomo, açafrão','Temperatura de serviço'],
+  trocas:['Figo ou goiaba em calda ao lado do doce (adaptação)','Tej por cerveja ou lassi (dedução)'],
+  veic:'Payasam e luqaimat no mesmo almoço, com um lassi e um chá.',
+  decidir:'Qual doce (ou os dois). Qual bebida acompanha.',
+  precos:[P('figo','mar')],ferms:['Tej (lote de teste)'],fontes:[13,14,16]},
+ {id:'c12',sem:'S10',tit:'Fechamento: ensaio geral',ok:true,ferm:false,
+  princ:'Não é um conceito novo: é o ensaio em escala pequena de entrada, principal, salada e sobremesa, com os preços de março e o que sobrou dos testes.',
+  onde:[{r:'tra',t:'Fecha o cardápio e a data (sábado 20/03, ou sábados 10 ou 17/04, depois da Páscoa).',f:[]}],
+  vars:['Quais conceitos entram em cada course','Quantidade por pessoa','Cronograma de véspera'],
+  trocas:['Para cada prato, a versão vegetariana já testada'],
+  veic:'Um jantar de teste para poucas pessoas.',
+  decidir:'Menu final, data e lista de compras.',
+  precos:[P('coentro','mar'),P('couve manteiga','mar'),P('pimenta dedo-de-moça','mar')],ferms:[],fontes:[]}
 ];
 
+EXP.forEach(c=>{c.reg=[...new Set(c.onde.map(o=>o.r))];if(c.reg.length>1)c.reg=c.reg.filter(r=>r!=='tra')});
+const SEMCON=[['S1 · 4–10/jan',['Chutneys e molhos frescos','Folha, oleaginosa e leite de coco']],['S2 · 11–17/jan',['Peixe em caldo cremoso ou azedo']],['S3 · 18–24/jan',['Leguminosa: inteira, moída, farinha','Cebola longa e especiaria']],['S4 · 25–31/jan',['Massa fermentada no vapor (dhokla)','Arroz no caldo (machboos)']],['S5 · 1–7/fev',['Crosta de besan (fritura leve)']],['S6 · 8–14/fev',['Massa fermentada na panela curva (appam)']],['S7 · 15–21/fev',['Legumes que seguram o caril','Leguminosa com coco (feijão-de-corda)']],['S8 · 22–28/fev',['Massa fermentada na chapa (injera)','Arroz no caldo (pilau)']],['S9 · 1–7/mar',['Pimenta: fresca, fermentada, macerada','Doce cremoso, doce frito e bebida']],['S10 · 8–14/mar',['Ensaio geral']]];
 /* fermentações */
 const FERM=[
- {n:'Vinagre de casca de abacaxi',ini:'2027-01-02',de:'2027-02-06',ate:'2027-02-20',tipo:'Adaptação',ok:true,usa:'S4 em diante',
+ {n:'Vinagre de casca de abacaxi',ini:'2027-01-02',de:'2027-02-06',ate:'2027-02-20',tipo:'Adaptação',ok:true,usa:'Chutneys e molhos frescos (S1 em diante)',
   origem:'Técnica de vinagre de casca de fruta, do Noma Guide to Fermentation (cap. Vinegar, confirmado no calendário da casa). Não é tradição da rota.',
   motivo:'Acidez caseira, sem sal, para chutneys, saladas e piri-piri. Usa a casca do abacaxi, então o preço não pesa.',
   prazo:'4–6 semanas a 22 °C, 2–3 semanas a 28 °C (calendário).'},
- {n:'Limão tahiti em conserva',ini:'2027-01-04',de:'2027-01-19',ate:'2027-02-28',tipo:'Tradição + adaptação',ok:true,usa:'S4 (machboos)',
+ {n:'Limão tahiti em conserva',ini:'2027-01-04',de:'2027-01-19',ate:'2027-02-28',tipo:'Tradição + adaptação',ok:true,usa:'Arroz no caldo perfumado (S4)',
   origem:'Receita do Andrada (Fermentação à Brasileira, p. 157), de origem marroquina, com sal a 15% do peso. O achar de limão indiano é parente: limões em pedaços com sal, mostarda, pimenta e cúrcuma, deixados ao sol.',
   motivo:'Limão está no preço mais baixo do ano (0,79 em jan, 0,63 em mai). Serve de condimento e entra no ensaio do machboos no lugar do loomi. A versão com especiarias indianas é adaptação.',
   prazo:'Mínimo de 15 dias (19/jan); melhora até a maturação longa.'},
- {n:'Picles de manga verde',ini:'2027-01-04',de:'2027-01-15',ate:'2027-02-15',tipo:'Tradição',ok:false,usa:'Arroz e caril',
+ {n:'Picles de manga verde',ini:'2027-01-04',de:'2027-01-15',ate:'2027-02-15',tipo:'Tradição',ok:false,usa:'Condimento de arroz e caril',
   origem:'O picles de manga é um básico de várias cozinhas do subcontinente (conhecimento geral, não verificado aqui).',
   motivo:'Condimento azedo e picante para arroz e caril. Conferir o preço antes: a manga verde estava +59% sobre o esperado em dezembro.',
   prazo:'1–2 semanas a 22 °C, 4–6 dias a 28 °C, com sal de 2 a 3% (calendário).'},
- {n:'Achar de couve-flor e vagem',ini:'2027-01-11',de:'2027-01-25',ate:'2027-02-15',tipo:'Adaptação',ok:true,usa:'S4 a S7',
+ {n:'Achar de couve-flor e vagem',ini:'2027-01-11',de:'2027-01-25',ate:'2027-02-15',tipo:'Adaptação',ok:true,usa:'Acompanhamento picante (S4 a S7)',
   origem:'Picles de estilo indiano; o calendário da casa aponta o Art of Fermentation (Indian pickling) e o Fiery Ferments (Hot Pickles) como prováveis fontes.',
   motivo:'Couve-flor (0,93) e vagem (0,81) estão baratas em janeiro, antes de subirem. Acompanhamento picante para os caris.',
   prazo:'1–2 semanas a 22 °C, 4–6 dias a 28 °C, salmoura de 3%.'},
- {n:'Cebola fermentada',ini:'2027-01-18',de:'2027-01-25',ate:'2027-02-15',tipo:'Adaptação',ok:true,usa:'Chaat e saladas',
+ {n:'Cebola fermentada',ini:'2027-01-18',de:'2027-01-25',ate:'2027-02-15',tipo:'Adaptação',ok:true,usa:'Chutneys e molhos frescos',
   origem:'Técnica do calendário da casa (Art of Fermentation, provável).',
   motivo:'Cebola a 0,86 em janeiro. Pode substituir a cebola crua do chaat.',
   prazo:'1–2 semanas a 22 °C, 4–5 dias a 28 °C, salmoura de 2 a 3%.'},
- {n:'Dahi caseiro (semanal)',ini:'2027-01-07',de:'2027-01-08',ate:'2027-01-09',tipo:'Tradição',ok:true,usa:'S1 e demais',
+ {n:'Dahi caseiro (semanal)',ini:'2027-01-07',de:'2027-01-08',ate:'2027-01-09',tipo:'Tradição',ok:true,usa:'Chutneys e molhos frescos (S1)',
   origem:'Dahi é o iogurte da Índia, ingrediente do dahi vada e do chaat.',
   motivo:'Comparar o caseiro com o comprado no primeiro almoço; repetir toda semana.',
   prazo:'1 dia.'},
- {n:'Massa de dhokla',ini:'2027-01-29',tipo:'Tradição',ok:true,usa:'S4',
+ {n:'Massa de dhokla',ini:'2027-01-28',tipo:'Tradição',ok:true,usa:'Massa fermentada no vapor (S4)',
   origem:'Arroz e chana dal demolhados de véspera, moídos e fermentados por pelo menos 4 horas.',
   motivo:'Preparo de véspera do almoço do dhokla.',
   prazo:'Horas.'},
- {n:'Pasta ou molho de malagueta',ini:'2027-02-01',de:'2027-02-15',ate:'2027-02-22',tipo:'Adaptação',ok:true,usa:'S9 e machboos',
+ {n:'Pasta ou molho de malagueta',ini:'2027-02-01',de:'2027-02-15',ate:'2027-02-22',tipo:'Adaptação',ok:true,usa:'Pimenta: fresca, fermentada ou macerada (S9)',
   origem:'Fiery Ferments, cap. 5 e 7 (confirmado no calendário da casa). O piri-piri tradicional não é fermentado.',
   motivo:'Testar como base do molho do camarão. Até lá, usa-se o Molho Verão Cítrico que a casa já faz.',
   prazo:'2–3 semanas a 22 °C, 1 semana a 28 °C.'},
- {n:'Loomi (limão seco)',ini:'2027-02-01',de:'2027-02-28',ate:'2027-03-07',tipo:'Tradição',ok:false,usa:'Machboos (2ª rodada)',
+ {n:'Loomi (limão seco)',ini:'2027-02-01',de:'2027-02-28',ate:'2027-03-07',tipo:'Tradição',ok:false,usa:'Arroz no caldo perfumado (S4 e S8)',
   origem:'Limão seco ao sol, com sabor ácido, terroso e amargo; comum no Golfo, Irã e Iraque.',
   motivo:'É o tempero que caracteriza o machboos. O método e o prazo não foram verificados; pesquisar antes de começar.',
   prazo:'Semanas de secagem (estimativa, não verificada).'},
- {n:'Massa de appam',ini:'2027-02-12',tipo:'Tradição',ok:true,usa:'S6',
+ {n:'Massa de appam',ini:'2027-02-12',tipo:'Tradição',ok:true,usa:'Massa fermentada na panela curva (S6)',
   origem:'Massa de arroz e coco, tradicionalmente fermentada com toddy; hoje, com levedura.',
   motivo:'Preparo de véspera do almoço do appam.',
   prazo:'Horas (8–12 h).'},
- {n:'Tej (hidromel), lote de teste',ini:'2027-02-15',de:'2027-03-15',ate:'2027-03-31',tipo:'Tradição',ok:false,usa:'S9',
+ {n:'Tej (hidromel), lote de teste',ini:'2027-02-15',de:'2027-03-15',ate:'2027-03-31',tipo:'Tradição',ok:false,usa:'Fechamento: doce e bebida (S9)',
   origem:'Mel, água e gesho (Rhamnus prinoides), entre 7 e 11% de álcool.',
   motivo:'Bebida da Etiópia, a outra ponta da rota. O prazo e o substituto do gesho (difícil no Brasil) não foram verificados.',
   prazo:'Semanas (estimativa, não verificada).'},
- {n:'Starter de injera (ersho)',ini:'2027-02-22',de:'2027-02-26',ate:'2027-02-28',tipo:'Tradição',ok:true,usa:'S8',
+ {n:'Starter de injera (ersho)',ini:'2027-02-22',de:'2027-02-26',ate:'2027-02-28',tipo:'Tradição',ok:true,usa:'Massa fermentada na chapa (S8)',
   origem:'Líquido que se acumula na superfície da massa de teff e é guardado de uma fermentação para a outra (cerca de 16% da farinha).',
   motivo:'A primeira fermentação da injera leva de 24 a 72 h. Achar teff (ou farinha substituta) antes.',
   prazo:'24–72 h depois de fazer o starter.'},
- {n:'Misturas secas: berbere, baharat, garam masala',ini:'2027-02-27',tipo:'Tradição',ok:true,usa:'S9 e ensaio geral',
+ {n:'Quiabo em picles (opcional)',ini:'2027-02-19',de:'2027-02-27',ate:'2027-03-08',tipo:'Adaptação',ok:true,usa:'Legumes que seguram o caril (acompanhamento)',
+  origem:'Técnica do calendário da casa: quiabo inteiro em salmoura de 3% (Fermentação à Brasileira e Fiery Ferments, prováveis).',
+  motivo:'Quiabo no mínimo do ano (0,69 em fevereiro). Opcional, como acompanhamento no jantar.',
+  prazo:'1–2 semanas a 22 °C, 3–5 dias a 28 °C.'},
+ {n:'Misturas secas: berbere, baharat, garam masala',ini:'2027-02-27',tipo:'Tradição',ok:true,usa:'Cebola longa e especiaria; ensaio geral',
   origem:'O berbere da casa vem do In Bibi\'s Kitchen; a receita indica até 3 meses de validade.',
   motivo:'Não são fermentados, mas entram aqui porque duram pouco: fazer um lote pequeno perto do ensaio geral.',
   prazo:'Duram ~3 meses.'},
- {n:'Molho de dedo-de-moça',ini:'2027-03-01',de:'2027-03-15',ate:'2027-03-29',tipo:'Adaptação',ok:true,usa:'Jantar, se depois de 10/04',
+ {n:'Molho de dedo-de-moça',ini:'2027-03-01',de:'2027-03-15',ate:'2027-03-29',tipo:'Adaptação',ok:true,usa:'Pimenta (jantar, se depois de 10/04)',
   origem:'Fiery Ferments, cap. 5 (Sauces), confirmado no calendário da casa.',
   motivo:'Pimenta dedo-de-moça a 0,67 em março, o melhor mês do ano. Para o jantar de 20/03 não fica pronto: usar o lote de malagueta de fevereiro.',
   prazo:'2–4 semanas a 22 °C, 1–2 semanas a 28 °C.'},
- {n:'Niter kibbeh',ini:'2027-03-06',tipo:'Tradição',ok:false,usa:'Doro wot e demais',
+ {n:'Niter kibbeh',ini:'2027-03-06',tipo:'Tradição',ok:false,usa:'Cebola longa e especiaria (S3)',
   origem:'Manteiga clarificada temperada da Etiópia (conhecimento geral, não verificado aqui).',
   motivo:'Gordura característica dos wot. Guardar na geladeira.',
   prazo:'Dura semanas na geladeira.'}
@@ -424,7 +495,7 @@ document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',
 })();
 REGS.forEach(r=>{
   const n=EXP.filter(e=>e.reg.includes(r.k)).length;
-  $('#regs').appendChild(el('div','reg',`<div class="t">${r.t} <span class="mut">· ${n} experimento${n>1?'s':''}</span></div><div>${r.d}</div>`));
+  $('#regs').appendChild(el('div','reg',`<div class="t">${r.t} <span class="mut">· ${n} conceito${n>1?'s':''}</span></div><div>${r.d}</div>`));
 });
 
 /* experimentos */
@@ -444,22 +515,24 @@ function lista(){
   EXP.filter(e=>(filtro==='todos'||e.reg.includes(filtro))&&(!soFerm||e.ferm)).forEach(e=>{
     const d=el('details','painel exp');d.open=true;
     const tags=e.reg.map(r=>`<span class="chip c-sky">${REG[r]}</span>`).join('')+
-      `<span class="chip">${e.tipo}</span>`+
-      (e.ferm?'<span class="chip c-orange"><span class="ponto"></span>fermentação</span>':'')+
-      `<span class="chip ${e.ok?'c-mint':'c-orange'}"><span class="ponto"></span>${e.ok?'origem conferida':'origem a confirmar'}</span>`;
+      (e.ferm?'<span class="chip c-orange"><span class="ponto"></span>fermentação</span>':'');
+    const li=a=>'<ul style="margin:0;padding-left:18px">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+    const onde=e.onde.map(o=>`<div class="reg"><span class="chip c-sky" style="margin-right:6px">${REG[o.r]}</span>${o.t} <span class="src">${src(o.f)}</span></div>`).join('');
     const pr=e.precos.map(p=>`<span class="idx ${clsIdx(p.v)}"><i>${fmt(p.v)}</i>${p.n} · ${p.m}</span>`).join('');
     d.innerHTML=`<summary><span class="sem">${e.sem}</span><span class="tit">${e.tit}</span><span class="tags">${tags}</span></summary>
       <div class="corpo">
-        <div><h3>Origem</h3><p>${e.origem}</p></div>
-        <div><h3>Por que testar</h3><p>${e.motivo}</p></div>
+        <div class="larg"><h3>O princípio</h3><p>${e.princ}</p></div>
+        <div class="larg"><h3>Onde aparece na rota e de onde vem</h3>${onde}</div>
+        <div><h3>Variáveis para testar</h3>${li(e.vars)}</div>
+        <div><h3>Trocas e versão vegetal</h3>${li(e.trocas)}</div>
+        <div class="larg"><h3>Almoço-ensaio (só um veículo)</h3><p>${e.veic}</p></div>
         <div class="larg"><h3>O que decidir</h3><p>${e.decidir}</p></div>
         <div><h3>Preço do mês (índice)</h3><div class="precos">${pr}</div></div>
         <div><h3>Fermentação ligada</h3><p>${e.ferms.length?e.ferms.join(', '):'nenhuma'}</p></div>
-        <div class="larg src">Fontes: ${src(e.fontes)}</div>
       </div>`;
     L.appendChild(d);
   });
-  if(!L.children.length)L.appendChild(el('p','mut','Nenhum experimento com esse filtro.'));
+  if(!L.children.length)L.appendChild(el('p','mut','Nenhum conceito com esse filtro.'));
 }
 $('#abrir').addEventListener('click',()=>document.querySelectorAll('.exp').forEach(d=>d.open=true));
 $('#fechar').addEventListener('click',()=>document.querySelectorAll('.exp').forEach(d=>d.open=false));
@@ -495,10 +568,11 @@ $('#fechar').addEventListener('click',()=>document.querySelectorAll('.exp').forE
     r.appendChild(t);g.appendChild(r);
   });
 })();
+const FUNC={'Vinagre de casca de abacaxi':'acidez','Limão tahiti em conserva':'acidez e condimento','Picles de manga verde':'condimento','Achar de couve-flor e vagem':'condimento','Cebola fermentada':'condimento','Dahi caseiro (semanal)':'laticínio','Massa de dhokla':'massa fermentada','Pasta ou molho de malagueta':'pimenta','Loomi (limão seco)':'acidez (seco)','Massa de appam':'massa fermentada','Tej (hidromel), lote de teste':'bebida','Starter de injera (ersho)':'massa fermentada','Quiabo em picles (opcional)':'condimento','Misturas secas: berbere, baharat, garam masala':'tempero seco','Molho de dedo-de-moça':'pimenta','Niter kibbeh':'gordura'};
 function fdatas(s){const [y,m,d]=s.split('-');return d+'/'+m}
 FERM.forEach(f=>{
   const datas=f.de?`Início ${fdatas(f.ini)}; prova ${fdatas(f.de)}${f.ate?' a '+fdatas(f.ate):''}.`:`Preparo em ${fdatas(f.ini)}.`;
-  const c=el('div','painel',`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><b style="font-size:16px">${f.n}</b><span><span class="chip">${f.tipo}</span> <span class="chip ${f.ok?'c-mint':'c-orange'}"><span class="ponto"></span>${f.ok?'conferido':'a confirmar'}</span></span></div>
+  const c=el('div','painel',`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><b style="font-size:16px">${f.n}</b><span><span class="chip c-sky">${FUNC[f.n]||''}</span> <span class="chip">${f.tipo}</span> <span class="chip ${f.ok?'c-mint':'c-orange'}"><span class="ponto"></span>${f.ok?'conferido':'a confirmar'}</span></span></div>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px"><div><h3>Origem</h3><p>${f.origem}</p></div><div><h3>Por que está no plano</h3><p>${f.motivo}</p></div><div><h3>Prazo</h3><p>${datas} ${f.prazo} Usa em: ${f.usa}.</p></div></div>`);
   $('#fcards').appendChild(c);
 });
@@ -517,6 +591,7 @@ FERM.forEach(f=>{
 FONTES.slice().sort((x,y)=>x.id-y.id).forEach(f=>$('#lfontes').appendChild(el('li',null,`[${f.id}] `+(f.u?`<a href="${f.u}" target="_blank" rel="noopener">${f.t}</a>`:f.t))));
 
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['rota','exp','ferm','precos','fontes'].includes(h))aba(h)});
+SEMCON.forEach(([w,c])=>$('#semanas').appendChild(el('div','painel',`<h3 style="margin-top:0">${w}</h3>${c.map(x=>'<div>'+x+'</div>').join('')}`)));
 /* início */
 desenhaFiltros();lista();
 const h0=location.hash.slice(1);aba(['rota','exp','ferm','precos','fontes'].includes(h0)?h0:'rota',true);
