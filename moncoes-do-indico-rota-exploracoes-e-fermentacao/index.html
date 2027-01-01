@@ -183,7 +183,7 @@ html.modo-capa .abas{top:0}
   <h2 style="margin-top:0">Fontes e limites</h2>
   <p>Cada origem citada nos conceitos foi conferida nas fontes abaixo quando há um ponto verde. O ponto laranja indica conhecimento geral que ainda precisa ser confirmado (nos livros da estante ou em pesquisa). As receitas em si não foram testadas.</p>
   <div class="painel fontes"><ul id="lfontes"></ul></div>
-  <div class="nota"><b>Limites:</b> não foram verificados os capítulos dos livros da estante (India Cookbook, In Bibi's Kitchen) além do berbere já registrado. Prazos de loomi e tej não foram confirmados. O blog citado para o khaman tem menos peso que as demais fontes.</div>
+  <div class="nota"><b>Limites:</b> não foram verificados os capítulos dos livros da estante (India Cookbook, In Bibi's Kitchen) além do berbere já registrado. O prazo do tej não foi confirmado. O método do loomi vem de Saveur e Serious Eats; os tempos e as temperaturas de forno e desidratador vêm de blogs e variam. O blog citado para o khaman tem menos peso que as demais fontes.</div>
 </section>
 
 <script>
@@ -237,6 +237,9 @@ const FONTES=[
  {id:22,t:'Dawn: Lahori fish (receita e contexto); Tarka Tales: peixe de inverno em Lahore (só o resumo da busca)',u:'https://www.dawn.com/news/1078139'},
  {id:23,t:'Indian Ocean trade',u:'https://en.wikipedia.org/wiki/Indian_Ocean_trade'},
  {id:24,t:'Not Just Stew: dhokla e khaman (blog, menor peso)',u:'https://notjuststew.com/d/AS-20/dhokla/'},
+ {id:27,t:'Saveur: Sour Power, Cooking with Dried Limes (2011)',u:'https://www.saveur.com/article/Kitchen/Sour-Power-Dried-Limes/'},
+ {id:28,t:'Serious Eats: Khoresh-e Ghormeh Sabzi (seção sobre limão seco persa)',u:'https://www.seriouseats.com/khoresh-e-ghormeh-sabzi-persian-herb-meat-braise-recipe-8775042'},
+ {id:29,t:'Blogs com passo a passo do loomi (menor peso; tempos e temperaturas variam): End of the Fork, Dehydrator Lab, Arabia Today, Baku Kitchen',u:'https://www.endofthefork.com/dried-limes/'},
  {id:26,t:'Zanzibari cuisine',u:'https://en.wikipedia.org/wiki/Zanzibari_cuisine'},
  {id:25,t:'Da casa: Catálogo de livros, Receitas recorrentes (berbere do In Bibi\'s Kitchen; limão em conserva do Andrada, p. 157), Calendário de fermentação e sazonalidade CEAGESP',u:null}
 ];
@@ -321,11 +324,11 @@ const EXP=[
   princ:'Arroz refogado com especiarias e cozido no caldo da proteína absorve sabor. O estilo é definido pela acidez (limão seco, tomate) e pelo perfume das especiarias, inteiras ou moídas.',
   onde:[
    {r:'emi',t:'Machboos (ou kabsa): prato de arroz misto da Península Arábica, com origem disputada (Arábia Saudita ou Iêmen). Leva limão negro seco, cardamomo, açafrão, canela e louro.',f:[8]},
-   {r:'emi',t:'O loomi é limão seco ao sol: ácido, terroso, levemente defumado e amargo. No Oriente Médio é usado também com peixe.',f:[9]},
+   {r:'emi',t:'O loomi é limão seco ao sol: ácido, terroso, levemente defumado e amargo. No Oriente Médio é usado também com peixe. Dá para fazer em casa (aba Fermentação): limões escaldados em água salgada e secos até ficarem ocos.',f:[9,27]},
    {r:'moz',t:'Pilau: a palavra vem do persa pulaw, de uma família de pratos de arroz no caldo que se espalhou do sul da Ásia à Espanha com o Califado Abássida. A cozinha de Zanzibar e da costa suaíli reúne influências bantu, árabe, portuguesa, indiana e britânica.',f:[12,26]}
   ],
   vars:['Especiarias inteiras ou mistura moída','Gordura','Caldo: frango, peixe ou legumes','Acidez: loomi, limão em conserva ou tomate','Proteína'],
-  trocas:['Loomi por limão em conserva: não é igual (a conserva é salgada e macia), então comparar','Versão vegetariana: caldo de legumes com grão-de-bico (dedução)'],
+  trocas:['Loomi por limão em conserva: não é igual (a conserva é salgada e macia), então comparar; o loomi caseiro entra no ensaio do S4','Versão vegetariana: caldo de legumes com grão-de-bico (dedução)'],
   veic:'S4: machboos com baharat caseiro. S8: pilau com especiarias inteiras. Comparar.',
   decidir:'Qual arroz representa a rota. Especiarias inteiras contra mistura. Loomi contra conserva.',
   precos:[P('limão tahiti','jan'),P('cebola','jan'),P('tomate (Débora)','fev')],ferms:['Limão tahiti em conserva','Loomi'],fontes:[8,9,12,26]},
@@ -421,10 +424,13 @@ const FERM=[
   origem:'Fiery Ferments, cap. 5 e 7 (confirmado no calendário da casa). O piri-piri tradicional não é fermentado.',
   motivo:'Testar como base do molho do camarão. Até lá, usa-se o Molho Verão Cítrico que a casa já faz.',
   prazo:'2–3 semanas a 22 °C, 1 semana a 28 °C.'},
- {n:'Loomi (limão seco)',ini:'2027-02-01',de:'2027-02-28',ate:'2027-03-07',tipo:'Tradição',ok:false,usa:'Arroz no caldo perfumado (S4 e S8)',
-  origem:'Limão seco ao sol, com sabor ácido, terroso e amargo; comum no Golfo, Irã e Iraque.',
-  motivo:'É o tempero que caracteriza o machboos. O método e o prazo não foram verificados; pesquisar antes de começar.',
-  prazo:'Semanas de secagem (estimativa, não verificada).'},
+ {n:'Loomi (limão seco), faça você mesmo',ini:'2027-01-09',de:'2027-01-23',ate:'2027-02-28',tipo:'Tradição',ok:true,usa:'Arroz no caldo perfumado (S4 e S8)',
+  origem:'Limões pequenos de casca fina, escaldados em água salgada e secos ao sol até ficarem duros e ocos. Saveur e Serious Eats descrevem o processo. A Serious Eats observa que, na secagem, o interior fermenta, e daí vem o sabor ácido, terroso e quase umami. O nome limoo amani (lima omani) vem de Omã, país de origem (Saveur). No Brasil, os equivalentes mais próximos são o limão-galego e o tahiti (fontes divergem sobre a variedade usada no Golfo).',
+  motivo:'É o tempero que define o machboos, e a casa já gosta de conservas de limão. Fazer em casa custa quase nada (limão tahiti a 0,79 em janeiro) e fica pronto a tempo do almoço do machboos (S4, 30/jan) se usar forno ou desidratador.',
+  prazo:'Secagem ao sol: 1 a 4 semanas (Saveur: pelo menos 1). Forno ou desidratador: de 1 a 3 dias (tempos e temperaturas de blogs, a testar).',
+  metodo:{passos:['Escolha limões pequenos, de casca fina e sem manchas (galego ou tahiti).','Escalde inteiros por 3 a 5 minutos em água fervente com sal (um blog usa 2 colheres de sopa de sal para uma panela grande e 8 limões). Escorra e seque com pano.','Seque sobre grade, virando a cada um ou dois dias: ao sol, com tela (1 a 4 semanas); ou no forno a ~90 °C por 8 a 12 h com a porta entreaberta; ou no desidratador a 60–68 °C por 1,5 a 3 dias.','Está pronto quando fica duro, leve e oco: balança e os caroços chacoalham por dentro.','Guarde inteiro, em pote fechado e seco: dura até 2 anos (Saveur).'],
+   notas:['Para cozinhar, fure com a faca e coloque inteiro no ensopado ou no arroz; muita gente tira antes de servir. Aberto e sem os caroços, pode virar pó para polvilhar peixe ou lentilha (Saveur).','Secagem curta dá cor de pergaminho (pratos claros); longa dá quase preto (ensopados escuros).','Em Campinas, de janeiro a março é quente e úmido: secar ao ar livre tem risco de mofo (dedução). Prefira forno ou desidratador, ou só sol em dia seco e com tela. Descarte qualquer limão com mofo.']},
+  fontes:[27,28,29]},
  {n:'Massa de appam',ini:'2027-02-12',tipo:'Tradição',ok:true,usa:'Massa fermentada na panela curva (S6)',
   origem:'Massa de arroz e coco, tradicionalmente fermentada com toddy; hoje, com levedura.',
   motivo:'Preparo de véspera do almoço do appam.',
@@ -568,12 +574,12 @@ $('#fechar').addEventListener('click',()=>document.querySelectorAll('.exp').forE
     r.appendChild(t);g.appendChild(r);
   });
 })();
-const FUNC={'Vinagre de casca de abacaxi':'acidez','Limão tahiti em conserva':'acidez e condimento','Picles de manga verde':'condimento','Achar de couve-flor e vagem':'condimento','Cebola fermentada':'condimento','Dahi caseiro (semanal)':'laticínio','Massa de dhokla':'massa fermentada','Pasta ou molho de malagueta':'pimenta','Loomi (limão seco)':'acidez (seco)','Massa de appam':'massa fermentada','Tej (hidromel), lote de teste':'bebida','Starter de injera (ersho)':'massa fermentada','Quiabo em picles (opcional)':'condimento','Misturas secas: berbere, baharat, garam masala':'tempero seco','Molho de dedo-de-moça':'pimenta','Niter kibbeh':'gordura'};
+const FUNC={'Vinagre de casca de abacaxi':'acidez','Limão tahiti em conserva':'acidez e condimento','Picles de manga verde':'condimento','Achar de couve-flor e vagem':'condimento','Cebola fermentada':'condimento','Dahi caseiro (semanal)':'laticínio','Massa de dhokla':'massa fermentada','Pasta ou molho de malagueta':'pimenta','Loomi (limão seco), faça você mesmo':'acidez (seco)','Massa de appam':'massa fermentada','Tej (hidromel), lote de teste':'bebida','Starter de injera (ersho)':'massa fermentada','Quiabo em picles (opcional)':'condimento','Misturas secas: berbere, baharat, garam masala':'tempero seco','Molho de dedo-de-moça':'pimenta','Niter kibbeh':'gordura'};
 function fdatas(s){const [y,m,d]=s.split('-');return d+'/'+m}
 FERM.forEach(f=>{
   const datas=f.de?`Início ${fdatas(f.ini)}; prova ${fdatas(f.de)}${f.ate?' a '+fdatas(f.ate):''}.`:`Preparo em ${fdatas(f.ini)}.`;
   const c=el('div','painel',`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><b style="font-size:16px">${f.n}</b><span><span class="chip c-sky">${FUNC[f.n]||''}</span> <span class="chip">${f.tipo}</span> <span class="chip ${f.ok?'c-mint':'c-orange'}"><span class="ponto"></span>${f.ok?'conferido':'a confirmar'}</span></span></div>
-   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px"><div><h3>Origem</h3><p>${f.origem}</p></div><div><h3>Por que está no plano</h3><p>${f.motivo}</p></div><div><h3>Prazo</h3><p>${datas} ${f.prazo} Usa em: ${f.usa}.</p></div></div>`);
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px"><div><h3>Origem</h3><p>${f.origem}</p></div><div><h3>Por que está no plano</h3><p>${f.motivo}</p></div><div><h3>Prazo</h3><p>${datas} ${f.prazo} Usa em: ${f.usa}.</p></div>${f.metodo?'<div style="grid-column:1/-1"><h3>Método</h3><ol style="margin:0 0 8px;padding-left:20px">'+f.metodo.passos.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+f.metodo.notas.map(x=>'<p>'+x+'</p>').join('')+'</div>':''}${f.fontes?'<div style="grid-column:1/-1" class="src">Fontes: '+src(f.fontes)+'</div>':''}</div>`);
   $('#fcards').appendChild(c);
 });
 
