@@ -38,6 +38,14 @@
     "descricao": "Rota de estudo até o jantar de outono, organizada por conceitos (peixe e leite de coco, chutneys, massas fermentadas): princípio, origem, variáveis a testar, preços do mês e quando começar cada fermentação.",
     "categoria": "Cardápios",
     "origem": "~/Documents/Cozinha/Monções do Índico - Rota, explorações e fermentação.html",
-    "atualizado": "2027-01-01"
+    "atualizado": "2027-01-02"
+  },
+  {
+    "slug": "montador-de-refeicoes",
+    "titulo": "Montador de refeições",
+    "descricao": "Escolha os ingredientes-chave e a página monta o prato do dia: quantidades, preparo, papéis de cada item e variedade, com ligação à rota de outono.",
+    "categoria": "Casa",
+    "origem": "~/Documents/Cozinha/Montador de refeições.html",
+    "atualizado": "2027-01-02"
   }
 ]

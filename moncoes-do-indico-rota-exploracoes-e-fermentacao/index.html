@@ -91,6 +91,7 @@ section[hidden]{display:none}
 .marca em{position:absolute;top:-2px;left:4px;font-style:normal;font-size:10.5px;color:var(--pink-ink,#F87683);white-space:nowrap}
 .mexp{position:absolute;top:9px;width:14px;height:14px;transform:rotate(45deg);background:var(--sky-ink,#B5DAFE)}
 .mexp-l{position:absolute;top:24px;font-size:9.5px;transform:translateX(-50%);color:var(--fg-3,rgba(227,227,227,.55))}
+.montar{display:inline-flex;align-items:center;min-height:44px}.chip[hidden]{display:none}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:10px 0 0}
 .leg span{display:inline-flex;align-items:center;gap:6px}
 .leg .sw{display:inline-block;width:18px;height:10px}
@@ -151,7 +152,7 @@ html.modo-capa .abas{top:0}
   <div class="filtros" id="filtros"></div>
   <div class="bot"><button id="abrir">Expandir tudo</button><button id="fechar">Recolher tudo</button></div>
   <div id="lista"></div>
-  <p class="mut" style="font-size:13px">Cada fato da região traz o número da fonte entre colchetes. Sem número ("conhecimento geral") é o que ainda falta conferir. <b>Dedução</b> é troca ou ideia nossa, não tradição.</p>
+  <p class="mut" style="font-size:13px">Cada fato da região traz o número da fonte entre colchetes. Sem número ("conhecimento geral") é o que ainda falta conferir. <b>Dedução</b> é troca ou ideia nossa, não tradição. Os ensaios vêm do diário do <a href="https://pedroteche-ih.github.io/pedro-artefatos/montador-de-refeicoes/">Montador de refeições</a> e só aparecem no navegador em que foram salvos.</p>
 </section>
 
 <section id="sec-ferm" hidden>
@@ -243,6 +244,27 @@ const FONTES=[
  {id:26,t:'Zanzibari cuisine',u:'https://en.wikipedia.org/wiki/Zanzibari_cuisine'},
  {id:25,t:'Da casa: Catálogo de livros, Receitas recorrentes (berbere do In Bibi\'s Kitchen; limão em conserva do Andrada, p. 157), Calendário de fermentação e sazonalidade CEAGESP',u:null}
 ];
+
+/* ensaios: resumo gravado pelo Montador de refeições (mesmo site, mesmo navegador) */
+const MONTADOR='https://pedroteche-ih.github.io/pedro-artefatos/montador-de-refeicoes/';
+const SEM_PRESET=['c11','c12'];
+const txt=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ensaiosDe(id){
+  let r;try{r=JSON.parse(localStorage.getItem('montador.ensaios'))}catch(e){}
+  const l=r&&Array.isArray(r[id])?r[id]:[];
+  return l.filter(e=>e&&/^\d{4}-\d\d-\d\d$/.test(e.d)).sort((a,b)=>b.d.localeCompare(a.d));
+}
+function pintaEnsaios(){
+  document.querySelectorAll('[data-ens]').forEach(n=>{
+    const l=ensaiosDe(n.dataset.ens);
+    n.innerHTML=l.length?l.map(e=>`<div class="reg"><span class="mut">${e.d.slice(8)}/${e.d.slice(5,7)}, ${e.ref==='jantar'?'jantar':'almoço'}</span> ${txt(e.t)}${+e.nota?` <span class="chip c-mint">nota ${+e.nota}</span>`:' <span class="mut">sem nota</span>'}${e.obs?`<div>Mudar: ${txt(e.obs)}</div>`:''}</div>`).join(''):'<p class="mut">Nenhum ainda.</p>';
+  });
+  document.querySelectorAll('[data-enschip]').forEach(n=>{
+    const l=ensaiosDe(n.dataset.enschip),m=Math.max(0,...l.map(e=>+e.nota||0));
+    n.hidden=!l.length;n.textContent=l.length?`${l.length} ensaio${l.length>1?'s':''}${m?`, melhor nota ${m}`:''}`:'';
+  });
+}
+addEventListener('storage',pintaEnsaios);addEventListener('pageshow',pintaEnsaios);
 
 /* conceitos (cada um cobre uma família de pratos; o almoço-ensaio é só um veículo) */
 const EXP=[
@@ -521,7 +543,7 @@ function lista(){
   EXP.filter(e=>(filtro==='todos'||e.reg.includes(filtro))&&(!soFerm||e.ferm)).forEach(e=>{
     const d=el('details','painel exp');d.open=true;
     const tags=e.reg.map(r=>`<span class="chip c-sky">${REG[r]}</span>`).join('')+
-      (e.ferm?'<span class="chip c-orange"><span class="ponto"></span>fermentação</span>':'');
+      (e.ferm?'<span class="chip c-orange"><span class="ponto"></span>fermentação</span>':'')+(SEM_PRESET.includes(e.id)?'':`<span class="chip c-mint" data-enschip="${e.id}" hidden></span>`);
     const li=a=>'<ul style="margin:0;padding-left:18px">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
     const onde=e.onde.map(o=>`<div class="reg"><span class="chip c-sky" style="margin-right:6px">${REG[o.r]}</span>${o.t} <span class="src">${src(o.f)}</span></div>`).join('');
     const pr=e.precos.map(p=>`<span class="idx ${clsIdx(p.v)}"><i>${fmt(p.v)}</i>${p.n} · ${p.m}</span>`).join('');
@@ -533,12 +555,14 @@ function lista(){
         <div><h3>Trocas e versão vegetal</h3>${li(e.trocas)}</div>
         <div class="larg"><h3>Almoço-ensaio (só um veículo)</h3><p>${e.veic}</p></div>
         <div class="larg"><h3>O que decidir</h3><p>${e.decidir}</p></div>
+        ${SEM_PRESET.includes(e.id)?'':`<div class="larg"><h3>Ensaios feitos</h3><div data-ens="${e.id}"></div><p style="margin-top:8px"><a class="montar" href="${MONTADOR}#conceito=${e.id}">Montar um almoço com este conceito</a></p></div>`}
         <div><h3>Preço do mês (índice)</h3><div class="precos">${pr}</div></div>
         <div><h3>Fermentação ligada</h3><p>${e.ferms.length?e.ferms.join(', '):'nenhuma'}</p></div>
       </div>`;
     L.appendChild(d);
   });
   if(!L.children.length)L.appendChild(el('p','mut','Nenhum conceito com esse filtro.'));
+  pintaEnsaios();
 }
 $('#abrir').addEventListener('click',()=>document.querySelectorAll('.exp').forEach(d=>d.open=true));
 $('#fechar').addEventListener('click',()=>document.querySelectorAll('.exp').forEach(d=>d.open=false));

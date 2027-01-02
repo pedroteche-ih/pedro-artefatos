@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"><!-- pedro-artefatos --><link rel="preload" href="../assets/fontes/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/estilo.css"><script>(function(){var t=localStorage.getItem('tema')||'escuro',r=document.documentElement;r.dataset.tema=t;if(location.hash==='#capa')r.classList.add('modo-capa');})();function haTema(){var r=document.documentElement,t=r.dataset.tema==='claro'?'escuro':'claro';r.dataset.tema=t;localStorage.setItem('tema',t);}</script>
+<meta name="estilo" content="quadriculado">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Montador de refeições</title>
+<style>
+:root{--mono:"Departure Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+body{margin:0 auto;padding:0 16px 120px;max-width:1120px;font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--fg-2,rgba(227,227,227,.78));background:var(--bg,#1a1a1a)}
+@media (min-width:760px){body{padding:0 32px 96px}}
+b,strong{font-weight:400;color:var(--fg,#e3e3e3)}
+a{color:var(--sky-ink,#B5DAFE);text-underline-offset:3px}
+h1{font-weight:400;font-size:clamp(30px,7vw,56px);line-height:1.05;text-transform:uppercase;color:var(--fg,#e3e3e3);margin:10px 0 12px;text-wrap:balance}
+h2{font-weight:400;font-size:clamp(19px,3vw,24px);line-height:1.25;color:var(--fg,#e3e3e3);margin:0 0 8px;text-wrap:balance}
+h3{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.6));margin:18px 0 6px}
+p{margin:0 0 10px;text-wrap:pretty}
+.rotulo{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--fg-3,rgba(227,227,227,.6));margin-top:28px}
+.rotulo::before{content:"["}.rotulo::after{content:"]"}
+.sub{font-size:clamp(15px,2vw,17px);max-width:66ch}
+.mut{color:var(--fg-3,rgba(227,227,227,.6))}
+.peq{font-size:13px}
+.painel{background:var(--panel,#141414);border:1px solid var(--line,rgba(227,227,227,.42));padding:16px 18px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(227,227,227,.42));padding:3px 9px;font-size:12px;color:var(--fg-2,rgba(227,227,227,.78))}
+.c-mint{color:var(--mint-ink,#6DDB8F)}.c-pink{color:var(--pink-ink,#F87683)}.c-orange{color:var(--orange-ink,#FFAB70)}.c-sky{color:var(--sky-ink,#B5DAFE)}
+.nota{border-left:2px solid var(--orange-ink,#FFAB70);padding:2px 0 2px 12px;margin:12px 0}
+button{font:inherit;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg,#e3e3e3);background:transparent;border:1px dashed var(--line,rgba(227,227,227,.42));padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-style:solid;border-color:var(--fg,#e3e3e3)}
+button[aria-pressed="true"],button[aria-selected="true"]{border-style:solid;border-color:var(--sky-ink,#B5DAFE);background:var(--surface-2,rgba(227,227,227,.1))}
+button.prim{border-style:solid;border-color:var(--sky-ink,#B5DAFE);color:var(--sky-ink,#B5DAFE)}
+:focus-visible{outline:2px solid var(--sky-ink,#B5DAFE);outline-offset:2px}
+section[hidden],[hidden]{display:none!important}
+.abas{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line,rgba(227,227,227,.42));border-right:0;margin:22px 0;position:sticky;top:var(--ha-nav-h,0px);z-index:5;background:var(--bg,#1a1a1a)}
+.abas button{border:0;border-right:1px solid var(--line,rgba(227,227,227,.42));min-height:50px;text-transform:none;letter-spacing:0;padding:4px 6px}
+.abas button[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--sky-ink,#B5DAFE)}
+@media (max-width:560px){.abas button{font-size:11.5px;padding:2px}}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* montar */
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+@media (max-width:860px){.grade{grid-template-columns:minmax(0,1fr)}}
+.passo{border-top:1px solid var(--line-2,rgba(227,227,227,.18));padding:8px 0}
+.passo:first-child{border-top:0;padding-top:0}
+.passo .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.abre{flex:1;min-width:0;justify-content:flex-start;border:0;padding:4px 0;text-align:left;text-transform:none;letter-spacing:0;display:flex;gap:10px;align-items:flex-start}
+.abre .nome{display:block;font-size:17px;line-height:1.3}.abre small{display:block;font-size:13px;line-height:1.35;color:var(--sky-ink,#B5DAFE)}.abre .sinal{font-size:17px;line-height:1.3;color:var(--fg-3,rgba(227,227,227,.6))}
+.dentro{padding-top:6px}
+.passo .fixar{min-height:44px;padding:4px 10px;font-size:12px;text-transform:none;letter-spacing:0;color:var(--fg-3,rgba(227,227,227,.6))}
+.passo .fixar[aria-pressed="true"]{color:var(--sky-ink,#B5DAFE)}
+.ops{display:flex;flex-wrap:wrap;gap:6px}
+.ops+.ops,.ops+h3{margin-top:12px}
+.op{text-transform:none;letter-spacing:0;font-size:13.5px;line-height:1.25;padding:6px 10px;text-align:left;display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}
+.op small{font-size:11.5px;color:var(--fg-3,rgba(227,227,227,.6))}
+.op small .c-mint,.op small .c-pink,.op small .c-orange,.op small .c-sky{white-space:nowrap}
+details.mais>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--sky-ink,#B5DAFE)}
+#res{scroll-margin-top:calc(var(--ha-nav-h,0px) + 62px)}
+.res h2{font-size:clamp(20px,3vw,26px)}
+.res ol,.res ul{margin:0 0 8px;padding-left:22px}
+.res li{margin:0 0 7px}
+.res ul.ing{list-style:none;padding:0}
+.res ul.ing li{display:grid;grid-template-columns:132px 1fr;gap:12px;border-top:1px solid var(--line-2,rgba(227,227,227,.18));padding:5px 0;margin:0}
+.res ul.ing li:first-child{border-top:0}
+.papeis{display:grid;gap:0}
+.papel{display:grid;grid-template-columns:96px 1fr;gap:10px;border-top:1px solid var(--line-2,rgba(227,227,227,.18));padding:6px 0;font-size:13.5px;align-items:center}
+.papel:first-child{border-top:0}
+.papel button{min-height:40px;padding:3px 9px;font-size:12.5px;text-transform:none;letter-spacing:0}
+.pratos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line-2,rgba(227,227,227,.18));border:1px solid var(--line-2,rgba(227,227,227,.18))}
+.pratos>div{background:var(--panel,#141414);padding:10px 12px;font-size:13.5px}
+.pratos ul{padding:0;list-style:none;margin:4px 0 0}
+.pratos li{margin:0 0 3px}
+.barra{display:none}
+@media (max-width:860px){.barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel,#141414);border-top:1px solid var(--line,rgba(227,227,227,.42));padding:8px 16px calc(8px + env(safe-area-inset-bottom));gap:12px;align-items:center;justify-content:space-between}
+.barra span{font-size:12.5px;line-height:1.3;min-width:0}.barra button{flex:none}}
+/* despensa / rota / diário */
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.cartoes .painel{margin:0;display:flex;flex-direction:column}
+.cartoes .painel .fim{margin-top:auto;padding-top:10px}
+dl{display:grid;grid-template-columns:76px 1fr;gap:2px 10px;margin:8px 0;font-size:13px}
+dt{color:var(--fg-3,rgba(227,227,227,.6))}dd{margin:0}
+.rolagem{overflow-x:auto}
+table{border-collapse:collapse;font-size:13.5px;width:100%;background:var(--panel,#141414)}
+th,td{border:1px solid var(--line-2,rgba(227,227,227,.18));padding:7px 10px;text-align:left;vertical-align:middle}
+th{font-weight:400;font-size:12px;color:var(--fg-3,rgba(227,227,227,.6))}
+input[type=number],input[type=text]{font:inherit;color:var(--fg,#e3e3e3);background:var(--bg,#1a1a1a);border:1px solid var(--line,rgba(227,227,227,.42));min-height:44px;padding:6px 8px;width:86px}
+input[type=text]{width:100%}
+.aviso{min-height:1.6em;font-size:13px}
+html.modo-capa .abas{top:0}html.modo-capa .barra{display:none}
+@media print{.abas,.barra,.escolhas,.acoes{display:none}.grade{display:block}body{background:#fff;color:#111}}
+</style>
+</head>
+<body><nav class="ha-nav"><div class="ha-lado"><a class="botao" href="../#casa">← Casa</a></div><div class="ha-titulo">Montador de refeições</div><div class="ha-lado"><button class="ha-tema" onclick="haTema()" aria-label="Alternar tema claro/escuro" title="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5z" fill="currentColor"/></svg></button></div></nav>
+<header>
+  <div class="rotulo">Cozinha · dia a dia</div>
+  <h1>Montador de refeições</h1>
+  <p class="sub">Escolha os ingredientes-chave e a página monta o prato: quantidades, passos, o papel de cada item e o que fazer na véspera. Uma base vegetariana para todos, com a proteína animal à parte.</p>
+</header>
+
+<nav class="abas" role="tablist" aria-label="Seções">
+  <button role="tab" data-aba="montar" aria-selected="true">Montar</button>
+  <button role="tab" data-aba="despensa" aria-selected="false">Despensa</button>
+  <button role="tab" data-aba="rota" aria-selected="false">Rota</button>
+  <button role="tab" data-aba="diario" aria-selected="false">Diário</button>
+  <button role="tab" data-aba="porcoes" aria-selected="false">Porções</button>
+</nav>
+
+<section id="sec-montar">
+  <div id="semana"></div>
+  <div class="grade">
+    <div class="escolhas">
+      <div class="linha" style="margin-bottom:14px"><button class="prim" id="surp">Sugerir combinação</button><span class="peq mut">Respeita o que você fixar.</span></div>
+      <div class="painel" id="passos"></div>
+    </div>
+    <div class="res" id="res"></div>
+  </div>
+</section>
+
+<section id="sec-despensa" hidden>
+  <h2>Despensa de proteínas</h2>
+  <p>Os 28 ingredientes do <a href="https://claude.ai/artifact/Nvj24vaxXdfdDZFoLbJVcr" target="_blank" rel="noopener">guia Vegetarian Protein Pantry</a>, com o papel de cada um no prato. São esses dados que alimentam o montador: tempos, demolho, proteína e combinações.</p>
+  <div class="linha" id="fpapel" style="margin:0 0 14px"></div>
+  <div class="cartoes" id="desp"></div>
+</section>
+
+<section id="sec-rota" hidden>
+  <h2>Da rota de outono para o almoço</h2>
+  <p>Cada conceito da página <a href="https://pedroteche-ih.github.io/pedro-artefatos/moncoes-do-indico-rota-exploracoes-e-fermentacao/#exp" target="_blank" rel="noopener">Monções do Índico</a> vira um ponto de partida aqui. Carregue, troque o que quiser e salve no diário: o ensaio e a nota aparecem aqui e na página da rota, neste mesmo navegador.</p>
+  <div class="cartoes" id="conc"></div>
+</section>
+
+<section id="sec-diario" hidden>
+  <h2>Diário</h2>
+  <p>O que já foi para a mesa. É com ele que o montador mede a variedade. Fica guardado só neste navegador.</p>
+  <div id="placar"></div>
+  <div id="entradas"></div>
+  <div class="linha" style="margin-top:14px"><button id="expo">Copiar backup</button><button id="impo">Restaurar backup</button></div>
+  <div id="impbox" hidden style="margin-top:10px"><label class="peq" for="imptxt">Cole aqui o backup copiado</label><input type="text" id="imptxt"><button id="impok" style="margin-top:8px">Restaurar</button></div>
+  <p class="aviso c-sky" id="avdiario" role="status"></p>
+</section>
+
+<section id="sec-porcoes" hidden>
+  <h2>Porções</h2>
+  <p>As porções de quem é vegetariano seguem o plano alimentar da casa. As de quem come carne são <b>rascunho, ainda sem calibrar</b>. Mude os números e as receitas recalculam.</p>
+  <div class="rolagem"><table id="tpor"></table></div>
+  <p class="peq mut" style="margin-top:12px">Gramas de leguminosa já cozida e escorrida; gramas de carne e peixe prontos. Para a criança os valores servem só para calcular a compra, não são limite: arroz, pão, azeite e repetição à vontade.</p>
+  <button id="reset">Voltar ao padrão</button>
+  <h3>Limites desta página</h3>
+  <p class="peq">Proteína e calorias são aproximações, arredondadas. Os dados das proteínas vegetais, dos ovos e laticínios vêm do guia; os de carnes, raízes e das calorias dos queijos são valores gerais aproximados. As combinações são montadas por regras e não foram testadas na cozinha. Tradições marcadas como "notas da casa" têm receita registrada; as outras são conhecimento geral, a conferir nos livros.</p>
+</section>
+
+<div class="barra" id="barra"><span id="bres"></span><button class="prim" id="bver">Ver receita</button></div>
+
+<script>
+/* ===== preços: linha regravada por precos/ceagesp/montador_precos.py ===== */
+const PRECO={"data":"2026-12-28","itens":{"quiabo":{"i":[0.91,0.69,0.72,0.91,1.1,1.31,1.05,1.25,1.1,1.28,0.86,0.81],"d":-0.14},"abobrinha":{"i":[1.04,0.98,1.03,1.02,1.08,1.09,1.02,1.21,0.88,0.9,0.83,0.93],"d":-0.05},"berinjela":{"i":[0.95,0.88,0.96,0.91,0.86,0.89,1.14,1.18,1.24,1.27,0.92,0.81],"d":0.56},"couve":{"i":[0.88,1.18,1.38,1.22,1.35,1.29,0.92,0.67,0.62,0.72,0.86,0.91],"d":0.25},"espinafre":{"i":[0.96,1.34,1.46,1.35,1.08,0.99,0.85,0.7,0.63,0.77,0.95,0.92],"d":0.52},"escarola":{"i":[0.98,1.3,1.4,1.25,1.04,1.01,0.83,0.74,0.59,0.73,1.11,1.02],"d":0.12},"repolho":{"i":[1.28,1.2,1.21,1.15,1.18,1.24,0.89,0.72,0.68,0.71,0.83,0.91],"d":0.7},"couveflor":{"i":[0.93,1.08,1.28,1.26,1.26,1.07,0.88,0.97,0.7,0.88,0.86,0.82],"d":0.52},"brocolis":{"i":[1.05,1.16,1.2,1.24,1.1,1.03,0.87,0.83,0.77,0.91,0.88,0.96],"d":0.36},"vagem":{"i":[0.81,0.94,1.13,1.39,1.08,1.07,1.01,1.28,0.91,0.78,0.58,1.02],"d":0.08},"cenoura":{"i":[1.33,1.25,1.22,1.43,1.35,1.06,0.82,0.79,0.74,0.65,0.62,0.74],"d":0.82},"beterraba":{"i":[1.02,1.13,1.32,1.35,1.19,0.99,0.95,0.82,0.81,0.77,0.73,0.92],"d":0.59},"abobora":{"i":[0.99,0.97,1.08,1.1,1.02,1.04,0.86,0.9,1.03,1.15,0.92,0.95],"d":0.69},"chuchu":{"i":[1.67,1.4,0.93,0.97,0.91,0.9,0.81,0.92,0.99,0.91,0.77,0.81],"d":0.62},"tomate":{"i":[0.92,0.86,1.07,1.23,1.39,1.09,1.0,1.09,0.99,0.91,0.58,0.85],"d":1.89},"pimentao":{"i":[0.59,0.76,0.95,1.13,1.06,1.25,1.13,1.18,1.21,0.88,0.92,0.95],"d":1.13},"pepino":{"i":[1.17,1.05,1.08,1.0,1.0,1.12,0.85,1.11,1.14,1.02,0.6,0.85],"d":-0.13},"agriao":{"i":[0.96,1.13,1.23,1.19,1.1,1.05,0.93,0.83,0.8,0.88,0.98,0.91],"d":-0.01},"alface":{"i":[0.93,1.41,1.26,1.18,1.12,1.02,0.89,0.71,0.63,0.67,1.29,0.87],"d":0.28},"jilo":{"i":[0.91,0.84,0.83,0.91,0.81,1.1,1.19,1.01,1.23,1.34,1.06,0.78],"d":-0.0},"cogumelo":{"i":[1.09,1.0,1.0,1.06,1.02,1.0,0.99,0.98,0.92,0.99,0.96,1.0],"d":-0.0},"jaca":{"i":[0.91,0.98,0.9,0.94,0.96,1.04,1.05,1.09,1.15,1.04,1.03,0.91],"d":0.04},"mandioca":{"i":[1.1,1.0,0.98,0.96,0.98,1.0,1.0,1.0,1.06,1.05,0.92,0.96],"d":0.07},"batatadoce":{"i":[1.09,1.0,1.06,1.02,1.04,1.0,0.92,0.97,1.02,1.02,0.95,0.91],"d":-0.11},"milho":{"i":[0.98,0.88,0.92,0.96,0.99,1.12,1.09,1.01,1.02,1.06,1.02,0.93],"d":0.06},"batata":{"i":[0.95,0.92,0.97,1.08,1.2,1.29,0.96,0.84,0.96,0.91,1.0,0.9],"d":0.97},"inhame":{"i":[1.46,1.27,1.12,0.92,0.81,0.81,0.86,0.78,0.87,1.01,1.11,0.98],"d":0.37},"cara":{"i":[1.41,1.16,1.04,0.94,0.86,0.86,0.83,0.85,0.88,0.87,1.16,1.14],"d":0.31},"mandioquinha":{"i":[0.92,0.96,0.97,0.99,1.06,1.09,1.08,1.06,0.99,0.99,0.96,0.94],"d":0.52},"banana":{"i":[0.96,0.95,0.94,0.96,1.03,1.04,1.07,1.06,1.02,1.0,0.95,1.02],"d":-0.01}}};
+/* ===== fim preços ===== */
+
+const PAPEL={prot:'Proteína',acido:'Ácido',gord:'Gordura',umami:'Umami',amido:'Amido',text:'Textura',liga:'Liga'};
+const RISCO=['baixo','cozinhar bem','seguir à risca'];
+
+/* ----- guia de proteínas: r papéis, p proteína/100 g, k kcal/100 g, m demolho, f fogão, x pressão, z risco, c combina com ----- */
+const G={
+tofu:{n:'Tofu',g:'Soja',r:['prot','gord','liga'],p:15,k:144,m:'não precisa',f:'pronto para comer',x:'—',z:0,c:['shoyu','gengibre','alho','gergelim','cebolinha','limao','paprica','cebola'],u:'Neutro: pega o sabor do que acompanha. Prense 20 min antes de dourar. O defumado já vem com sabor.'},
+pts:{n:'Proteína de soja (PTS)',g:'Soja',r:['prot','text'],p:16,k:130,m:'10–15 min em caldo fervente',f:'dourar 5–8 min',x:'—',z:0,c:['tomate','cebola','alho','cominho','colorau','louro','shoyu','paprica','pimenta'],u:'Quase só proteína, sem gordura nem sabor próprio. Hidrate, esprema bem e doure forte.'},
+tempeh:{n:'Tempeh',g:'Soja',r:['prot','gord','umami','text'],p:20,k:192,m:'não precisa',f:'vapor 10 min, depois dourar',x:'—',z:1,c:['amendoim','pimenta','limao','shoyu','coco','alho','gengibre'],u:'Mais firme que o tofu, com gosto de noz. O vapor tira o amargor. Nunca comer cru.'},
+edamame:{n:'Edamame e soja em grão',g:'Soja',r:['prot','text'],p:12,k:121,m:'soja seca: 12 h',f:'edamame 3–5 min · soja 3 h',x:'soja 30–40 min',z:1,c:['gergelim','limao','alho','pimenta','milho','hortela'],u:'Edamame congelado resolve salada e bowl em minutos.'},
+seitan:{n:'Seitan',g:'Trigo',r:['prot','text'],p:25,k:130,m:'não precisa',f:'caseiro: 45–60 min em fogo brando',x:'—',z:0,c:['shoyu','cogumelo','cebola','alecrim','alho','pimenta','mostarda'],u:'A textura mais próxima de carne. Aguenta ensopado longo. É glúten puro.'},
+grao:{n:'Grão-de-bico',g:'Leguminosa',r:['prot','amido','liga'],p:8.9,k:164,m:'8–12 h',f:'1h30–2 h',x:'25–30 min',z:1,c:['tahine','limao','cominho','alho','salsa','coentro','tomate','abobora','espinafre','paprica'],u:'Firme no ensopado e na salada, cremoso quando amassado. A farinha faz massa de chapa sem demolho.'},
+lentilha:{n:'Lentilha',g:'Leguminosa',r:['prot','amido'],p:9,k:116,m:'não precisa',f:'vermelha 15–20 min · verde 25–30 min',x:'verde 8–10 min',z:0,c:['cominho','curcuma','gengibre','coco','tomate','cenoura','limao','louro','alho'],u:'A vermelha desmancha; a verde segura a forma. Sal depois que amaciar, limão no fim.'},
+preto:{n:'Feijão-preto',g:'Leguminosa',r:['prot','amido'],p:8.9,k:132,m:'8–12 h',f:'1h30–2 h',x:'25–30 min (40–45 sem demolho)',z:1,c:['alho','louro','cominho','paprica','laranja','limao','coentro','milho','couve'],u:'Terroso, aguenta fumaça e especiaria. Casca de laranja no fim dá brilho.'},
+carioca:{n:'Feijão-carioca',g:'Leguminosa',r:['prot','amido'],p:9,k:143,m:'6–8 h (opcional)',f:'1 h–1h30',x:'20–25 min (35 sem demolho)',z:1,c:['alho','cebola','louro','couve','coentro','cebolinha'],u:'Caldo grosso e cremoso. Grãos mais claros e novos cozinham mais rápido.'},
+branco:{n:'Feijão-branco',g:'Leguminosa',r:['prot','amido','liga'],p:9.7,k:139,m:'8–12 h',f:'1 h–1h30',x:'15–20 min',z:1,c:['alho','salvia','alecrim','azeite','limao','tomate','espinafre','couve','pimenta'],u:'O mais cremoso. Fogo brando, porque a casca é fina.'},
+vermelho:{n:'Feijão-vermelho e rajado',g:'Leguminosa',r:['prot','amido'],p:8.7,k:127,m:'8–12 h, trocar a água',f:'ferver forte 10 min, depois 1 h–1h30',x:'20–25 min',z:2,c:['tomate','cominho','pimenta','gengibre','garam','cebola','alho','oregano','limao'],u:'Carnudo, segura a forma. Base do rajma e do chili.',a:'É o feijão com mais lectina: demolho, água nova e 10 min de fervura forte. Nunca em panela elétrica lenta a partir do cru.'},
+fradinho:{n:'Fradinho e feijão-de-corda',g:'Leguminosa',r:['prot','amido'],p:7.7,k:116,m:'não precisa',f:'30–40 min',x:'8–10 min',z:0,c:['coentro','tomate','cebola','limao','dende','pimenta','alho','arroz'],u:'Cozinha rápido e fica firme: salada, baião, ensopado com coco.'},
+azuki:{n:'Feijão-azuki',g:'Leguminosa',r:['prot','amido'],p:7.5,k:128,m:'2–4 h (opcional)',f:'45–60 min',x:'10–15 min',z:1,c:['abobora','shoyu','gengibre','arroz','gergelim','cebolinha','coco'],u:'Pequeno e levemente doce. Clássico com abóbora cabotiá.'},
+mungo:{n:'Feijão-mungo e moyashi',g:'Leguminosa',r:['prot','amido','text'],p:7,k:105,m:'1–2 h (opcional)',f:'25–30 min · partido 20 min',x:'5–6 min',z:1,c:['gengibre','curcuma','cominho','alho','shoyu','gergelim','cebolinha','coco'],u:'Dal leve e rápido. O broto conta como vegetal e deve ser escaldado 30–60 s.'},
+ervilha:{n:'Ervilha seca e partida',g:'Leguminosa',r:['prot','amido','liga'],p:8.3,k:118,m:'partida: não precisa',f:'30–45 min',x:'8–10 min (até meia panela)',z:0,c:['cenoura','cebola','louro','paprica','hortela','cominho','alho'],u:'Vira purê sozinha. Faz muita espuma: não passe da metade da pressão.'},
+fava:{n:'Fava',g:'Leguminosa',r:['prot','amido'],p:7.6,k:110,m:'12–24 h, depois descascar',f:'1 h–1h30',x:'15–20 min',z:2,c:['cominho','alho','limao','azeite','hortela','endro','tomate','salsa'],u:'Amanteigada, um pouco amarga. Compre já sem casca.',a:'Proibida para quem tem deficiência de G6PD, mesmo cozida.'},
+tremoco:{n:'Tremoço',g:'Leguminosa',r:['prot','text'],p:16,k:119,m:'comprar pronto, em salmoura',f:'só enxaguar',x:'—',z:2,c:['azeite','alho','salsa','limao','pimenta','vinagre','oregano','cebola'],u:'Muita proteína para salada e bowl. Enxágue para tirar o sal.',a:'Só o pronto, em salmoura. O cru é tóxico. Pode dar reação em quem tem alergia a amendoim.'},
+nuts:{n:'Amendoim e castanhas',g:'Oleaginosa',r:['gord','prot','liga'],p:26,k:567,m:'castanha para creme: 30 min',f:'tostar 5–8 min',x:'—',z:1,c:['shoyu','limao','gengibre','pimenta','alho','coco','coentro'],u:'Gordura que também traz proteína: molho ou cobertura, não prato principal.'},
+sementes:{n:'Sementes e tahine',g:'Oleaginosa',r:['gord','text','liga'],p:30,k:559,m:'chia: 10 min',f:'tostar 2–3 min',x:'—',z:0,c:['limao','alho','shoyu','salsa','grao'],u:'Tostar muda tudo. Linhaça só moída. Tahine com limão serve a quase toda leguminosa.'},
+quinoa:{n:'Quinoa e amaranto',g:'Grão',r:['amido','prot'],p:4.4,k:120,m:'só enxaguar bem',f:'15 min + 5 de descanso',x:'—',z:0,c:['limao','salsa','hortela','cominho'],u:'Amido com um pouco mais de proteína. Uma parte para duas de água.'},
+levedura:{n:'Levedura nutricional',g:'Tempero',r:['umami','prot'],p:45,k:325,m:'não precisa',f:'só no fim',x:'—',z:0,c:['alho','mostarda','limao','azeite','curcuma'],u:'Tempero com gosto de queijo. Entra no fim, porque o calor apaga.'},
+cogumelo:{n:'Cogumelos e jaca verde',g:'Textura',r:['umami','text'],p:3.1,k:22,m:'não precisa',f:'cogumelo 5–8 min · jaca 20–30 min',x:'jaca fresca 10 min',z:1,c:['alho','shoyu','tomilho','cebola','colorau','tomate','grao','ervilha'],u:'Sensação de carne sem a proteína: sempre com uma leguminosa, ovo ou tofu. Frigideira quente, sal no fim.'},
+ovo:{n:'Ovos',g:'Ovo',r:['prot','liga','gord'],p:12.6,k:143,m:'—',f:'mole 6–7 min · duro 10–11 min',x:'—',z:1,c:['tomate','cebola','batata','espinafre','queijo','pimenta','shoyu'],u:'O mais versátil. Para criança, gema firme.'},
+iogurte:{n:'Iogurte e coalhada',g:'Laticínio',r:['acido','prot','gord','liga'],p:9,k:97,m:'—',f:'juntar fora do fogo',x:'—',z:0,c:['alho','pepino','hortela','endro','cominho','azeite','limao','pimenta'],u:'A única proteína que traz o próprio ácido. Talha se ferver.'},
+ricota:{n:'Ricota e cottage',g:'Laticínio',r:['prot','liga'],p:12.6,k:160,m:'—',f:'recheio: até borbulhar',x:'—',z:1,c:['espinafre','limao','azeite','hortela'],u:'Suave, sem coalho animal. Boa para rechear, ligar e refrescar.'},
+coalho:{n:'Queijo coalho, halloumi, paneer',g:'Laticínio',r:['prot','gord','text'],p:25,k:320,m:'—',f:'dourar 1–2 min por lado',x:'—',z:1,c:[],u:'Grelha sem derreter. Confira o coalho no rótulo (microbiano).',inc:true},
+minas:{n:'Queijo minas frescal, muçarela',g:'Laticínio',r:['prot','gord'],p:17.4,k:245,m:'—',f:'comer fresco',x:'—',z:2,c:[],u:'Fresco, no fim do prato. Confira o coalho no rótulo.',inc:true},
+curado:{n:'Queijo curado (parmesão, canastra)',g:'Laticínio',r:['umami','gord','prot'],p:35.6,k:430,m:'—',f:'ralar no fim',x:'—',z:0,c:[],u:'Tempero de umami: 10 g por pessoa já resolvem. Confira o coalho.',inc:true}
+};
+
+/* ----- bases: leg = leguminosa; h = precisa de véspera; al/ja = porção vegetariana (g) no almoço e no jantar ----- */
+const B={
+grao:{n:'Grão-de-bico',g:'grao',leg:1,h:1,fo:['ensopado','salada','pure','sopa','chapa','crocante','bowl'],al:180,ja:130,t:30},
+lentv:{n:'Lentilha verde',g:'lentilha',f:'25–30 min',x:'8–10 min',leg:1,fo:['ensopado','salada','sopa','bowl'],al:180,ja:130,t:28},
+lentr:{n:'Lentilha vermelha',g:'lentilha',f:'15–20 min, até desmanchar',x:'',leg:1,fo:['pure','sopa','ensopado'],al:180,ja:130,t:18},
+fradinho:{n:'Fradinho ou feijão-de-corda',g:'fradinho',leg:1,fo:['ensopado','salada','bowl'],al:220,ja:140,t:35},
+ervilha:{n:'Ervilha partida',g:'ervilha',leg:1,fo:['pure','sopa'],al:220,ja:140,t:35},
+branco:{n:'Feijão-branco',g:'branco',leg:1,h:1,fo:['ensopado','salada','pure','sopa'],al:220,ja:140,t:20},
+preto:{n:'Feijão-preto',g:'preto',leg:1,sem:1,fo:['ensopado','salada','pure','sopa','bowl'],al:220,ja:140,t:45},
+carioca:{n:'Feijão-carioca',g:'carioca',leg:1,sem:1,fo:['ensopado','pure','sopa'],al:220,ja:140,t:35},
+vermelho:{n:'Feijão-vermelho',g:'vermelho',leg:1,h:1,fo:['ensopado','salada','sopa'],al:220,ja:140,t:25},
+mungo:{n:'Feijão-mungo',g:'mungo',leg:1,fo:['ensopado','sopa','salada'],al:220,ja:140,t:28},
+azuki:{n:'Feijão-azuki',g:'azuki',leg:1,fo:['ensopado','salada','sopa'],al:220,ja:140,t:50},
+fava:{n:'Fava',g:'fava',leg:1,h:1,fo:['pure','ensopado'],al:220,ja:140,t:20},
+edamame:{n:'Edamame',g:'edamame',pronto:1,leg:1,fo:['salada','bowl'],al:180,ja:120,t:5},
+tremoco:{n:'Tremoço em salmoura',g:'tremoco',pronto:1,leg:1,fo:['salada','bowl'],al:120,ja:80,t:5},
+tofu:{n:'Tofu',g:'tofu',fo:['dourado','molho','mexido','bowl','sopa'],al:150,ja:150,t:15},
+ovo:{n:'Ovo',g:'ovo',un:50,fo:['mexido','molho','dourado','bowl'],al:100,ja:100,t:12},
+coalho:{n:'Queijo coalho',g:'coalho',fo:['dourado','molho','bowl'],al:60,ja:60,t:5},
+minas:{n:'Queijo minas ou muçarela',g:'minas',fo:['bowl','salada'],al:50,ja:50,t:2},
+ricota:{n:'Ricota',g:'ricota',fo:['bowl','salada'],al:50,ja:50,t:2},
+tempeh:{n:'Tempeh',g:'tempeh',fora:1,fo:['dourado','molho','bowl'],al:100,ja:100,t:20},
+pts:{n:'Proteína de soja',g:'pts',fora:1,fo:['molho'],al:100,ja:100,t:25},
+seitan:{n:'Seitan pronto',g:'seitan',fora:1,fo:['dourado','molho','bowl'],al:100,ja:100,t:10}
+};
+const FORMA={
+ensopado:{n:'Ensopado',d:'termina dentro do molho'},
+molho:{n:'No molho',d:'dourado e depois no molho'},
+salada:{n:'Salada morna',d:'temperada ainda quente'},
+pure:{n:'Purê',d:'desmancha e vira creme'},
+sopa:{n:'Sopa',d:'cerca de 500 ml por pessoa'},
+chapa:{n:'Massa na chapa',d:'farinha de grão-de-bico, sem demolho'},
+crocante:{n:'Assado crocante',d:'forno quente, grão seco'},
+dourado:{n:'Dourado',d:'frigideira ou grelha'},
+mexido:{n:'Mexido',d:'rápido, na frigideira'},
+bowl:{n:'Bowl',d:'com grão ou raiz, tudo junto'}
+};
+const comMolho=f=>f==='ensopado'||f==='molho';
+
+/* ----- tradições ----- */
+const T={
+nafr:{n:'Norte da África',go:'azeite',ar:'2 cebolas raladas, 2 dentes de alho, 3 tomates ralados',art:10,es:'1 cc de páprica doce, 1 cc de gengibre em pó, 1 cc de cúrcuma, ½ cc de cominho',li:'tomate ralado e caldo do cozimento',lr:['acido','umami'],lt:'tomate',ma:'chermoula: alho, coentro, salsa, páprica, cominho, limão e azeite (30 min)',tk:['alho','cebola','tomate','cominho','curcuma','gengibre','limao','salsa','coentro','paprica','azeite'],fi:['conserva','ervas'],lv:'The North African Cookbook',st:1},
+gre:{n:'Grécia',go:'azeite',ar:'1 cebola roxa, 2 dentes de alho, 1 folha de louro',art:8,es:'1 cc de orégano seco, pimenta-do-reino',li:'caldo do cozimento e 1 tomate ralado',lr:['acido','umami'],lt:'tomate',ma:'limão, orégano e azeite (20 min)',tk:['alho','cebola','azeite','limao','oregano','louro','endro','salsa','tomate'],fi:['limao','azeitona'],lv:"Vefa's Kitchen",st:0},
+ita:{n:'Itália',go:'azeite',ar:'3 dentes de alho, 1 talo de salsão, 1 ramo de sálvia ou alecrim',art:6,es:'pimenta-do-reino, uma pitada de pimenta calabresa',li:'caldo do cozimento, com parte do grão amassado',lr:[],ma:'alho, alecrim e azeite; azeitonas na panela (como no cherne da casa)',tk:['alho','azeite','salvia','alecrim','limao','tomate','pimenta','espinafre'],fi:['limao','curado'],lv:'The Silver Spoon',st:0},
+nor:{n:'Nórdica',go:'manteiga ou óleo neutro',ar:'1 cebola, 1 alho-poró, 1 folha de louro',art:8,es:'4 bagas de pimenta-da-jamaica, 1 cs de mostarda no fim',li:'caldo de legumes feito na hora',lr:[],ma:'sal e endro',tk:['cebola','louro','endro','mostarda','cenoura','batata','vinagre'],fi:['picles','ervas'],lv:'The Nordic Cookbook',st:0},
+bra:{n:'Brasil',go:'azeite ou óleo',ar:'1 cebola, 3 dentes de alho, 1 folha de louro',art:6,es:'1 cc de colorau, pimenta-do-reino',li:'caldo do cozimento',lr:[],ma:'alho, limão e colorau (20 min)',tk:['alho','cebola','louro','colorau','coentro','limao','couve','milho','cebolinha'],fi:['limao','ervas'],lv:'',st:0},
+guj:{n:'Gujarat',rota:1,go:'óleo neutro',ar:'1 cc de mostarda em grão e 1 cc de cominho (estalar no óleo), 1 pedaço de gengibre',art:4,es:'½ cc de cúrcuma, pimenta-verde a gosto',li:'água e 3 cs de iogurte com 1 cc de farinha de grão-de-bico, em fogo baixo',lr:['acido'],lt:'iogurte',ma:'iogurte, gengibre e cúrcuma (30 min)',tk:['mostarda','cominho','gengibre','curcuma','coco','coentro','limao','iogurte'],fi:['chutney'],lv:'India Cookbook',st:0},
+pak:{n:'Punjab e Paquistão',rota:1,pic:1,go:'óleo ou ghee',ar:'2 cebolas bem douradas, 3 dentes de alho, 1 pedaço de gengibre, 2 tomates',art:18,es:'1 cc de cominho, 1 cc de coentro em pó, 1 cc de garam masala no fim',li:'tomate e caldo do cozimento',lr:['acido','umami'],lt:'tomate',ma:'iogurte, alho, gengibre e garam masala (30 min)',tk:['cebola','alho','gengibre','tomate','cominho','coentro','garam','pimenta','limao','iogurte'],fi:['iogurte','ervas'],lv:'India Cookbook',st:0},
+emi:{n:'Emirados',rota:1,go:'manteiga clarificada ou óleo',ar:'2 cebolas, 3 dentes de alho, 1 tomate',art:12,es:'2 cc de baharat, 1 pau de canela, 3 cardamomos, 1 limão seco furado (loomi)',li:'caldo perfumado com o limão seco',lr:['acido'],lt:'limão seco',ma:'baharat, alho e limão (30 min)',tk:['cebola','alho','tomate','limao','salsa','arroz','cominho'],fi:['conserva','nuts'],lv:'',st:0},
+eti:{n:'Etiópia',rota:1,pic:1,go:'manteiga clarificada ou óleo',ar:'3 cebolas picadas, começando a seco; 3 dentes de alho; 1 pedaço de gengibre',art:28,es:'1 cs rasa de berbere',li:'água quente, aos poucos',lr:[],ma:'limão, sal e uma pitada de berbere (30 min)',tk:['cebola','alho','gengibre','pimenta','limao','tomate'],fi:['iogurte'],lv:"In Bibi's Kitchen",st:1},
+moz:{n:'Moçambique',rota:1,pic:1,go:'óleo neutro',ar:'1 cebola, 3 dentes de alho, 1 tomate',art:8,es:'piri-piri ou malagueta a gosto',li:'200 ml de leite de coco e água',lr:['gord'],lt:'leite de coco',lk:1,ma:'piri-piri, alho e limão (30 min)',tk:['alho','cebola','tomate','coco','limao','coentro','pimenta','amendoim','couve'],fi:['limao','nuts'],lv:"In Bibi's Kitchen",st:0},
+ker:{n:'Kerala',rota:1,pic:1,go:'óleo de coco ou neutro',ar:'1 cc de mostarda em grão (estalar), folhas de curry se tiver, 1 cebola, 1 pedaço de gengibre',art:8,es:'1 cc de cúrcuma, pimenta-verde, pimenta-do-reino',li:'200 ml de leite de coco e 1 cs de pasta de tamarindo',lr:['gord','acido'],lt:'coco e tamarindo',lk:1,ma:'cúrcuma, sal e pimenta-do-reino (15 min)',tk:['mostarda','gengibre','curcuma','coco','cebola','limao','pimenta'],fi:['limao'],lv:'India Cookbook',st:0}
+};
+
+/* ----- vegetais ----- */
+const TEC={
+cru:{n:'Em salada',t:0,p:'fatiado fino, temperado com sal e ácido na hora de servir'},
+vapor:{n:'No vapor',t:8,p:'no vapor até ficar macio e ainda vivo: 3–4 min para folhas, 6–10 min para os firmes'},
+tostado:{n:'No forno forte',t:25,p:'em pedaços grandes, com parte do óleo medido, no forno a 220 °C por 20–30 min, ou em frigideira bem quente, sem amontoar'},
+refogado:{n:'Na frigideira',t:8,p:'em fogo alto com alho, por pouco tempo'},
+braseado:{n:'No molho',t:15,p:'dentro do molho, nos últimos 10–15 min'},
+besan:{n:'Em crosta de grão-de-bico',t:20,p:'em massa de farinha de grão-de-bico com água, sal e cominho, na frigideira com pouco óleo, até dourar por igual'}
+};
+const V={
+quiabo:{n:'Quiabo',te:['tostado','braseado','refogado','besan']},
+abobrinha:{n:'Abobrinha',te:['tostado','refogado','cru','braseado','besan','vapor']},
+berinjela:{n:'Berinjela',te:['tostado','braseado','besan']},
+couve:{n:'Couve',te:['refogado','braseado','cru']},
+espinafre:{n:'Espinafre',te:['refogado','braseado','vapor']},
+escarola:{n:'Escarola',te:['refogado','braseado','cru']},
+repolho:{n:'Repolho',te:['cru','tostado','refogado','braseado']},
+couveflor:{n:'Couve-flor',te:['tostado','vapor','besan','braseado','cru']},
+brocolis:{n:'Brócolis',te:['tostado','vapor','refogado']},
+vagem:{n:'Vagem',te:['vapor','refogado','braseado','tostado']},
+cenoura:{n:'Cenoura',te:['tostado','cru','vapor','braseado']},
+beterraba:{n:'Beterraba',te:['tostado','vapor','cru']},
+abobora:{n:'Abóbora',te:['tostado','braseado','vapor']},
+chuchu:{n:'Chuchu',te:['vapor','refogado','braseado','tostado']},
+tomate:{n:'Tomate',te:['cru','tostado']},
+pimentao:{n:'Pimentão vermelho',te:['tostado','refogado','cru']},
+pepino:{n:'Pepino',te:['cru']},
+agriao:{n:'Agrião',te:['cru','refogado']},
+alface:{n:'Alface',te:['cru']},
+jilo:{n:'Jiló',te:['tostado','refogado','besan']},
+cogumelo:{n:'Cogumelo',te:['tostado','refogado','braseado']},
+jaca:{n:'Jaca verde',te:['braseado','tostado']}
+};
+const FOLHA=['couve','espinafre','escarola'];
+
+/* ----- amidos: k kcal/100 g, p proteína ----- */
+const A={
+nada:{n:'Só para a criança',d:'arroz ou pão à parte'},
+mandioca:{n:'Mandioca',k:125,p:.6},batatadoce:{n:'Batata-doce',k:90,p:1.4},milho:{n:'Milho',k:98,p:3.2},batata:{n:'Batata',k:80,p:1.8},
+inhame:{n:'Inhame',k:97,p:2},cara:{n:'Cará',k:85,p:1.6},mandioquinha:{n:'Mandioquinha',k:80,p:.9},banana:{n:'Banana-da-terra',k:125,p:1.3},
+quinoa:{n:'Quinoa',k:120,p:4.4,q:.5},cuscuz:{n:'Cuscuz',k:112,p:3.5,q:.5},
+arroz:{n:'Arroz no caldo perfumado',k:130,p:2.5,fora:1,q:1},ferm:{n:'Injera, appam ou dhokla',k:150,p:4,fora:1,q:.8}
+};
+const ANI={
+peixe:{n:'Peixe',p:24,k:130,cru:.75},frango:{n:'Frango',p:29,k:180,cru:.72},camarao:{n:'Camarão',p:22,k:100,cru:.7},carne:{n:'Carne magra',p:28,k:200,cru:.7},
+ovos:{n:'Ovo para todos',p:12.6,k:143},nada:{n:'Sem carne hoje',d:'a base serve a todos'}
+};
+/* ----- finais: q por adulto, k kcal, p proteína ----- */
+const F={
+limao:{n:'Limão fresco',r:['acido'],tk:'limao',q:'½ limão',k:0,p:0},
+conserva:{n:'Limão em conserva',r:['acido','umami'],tk:'limao',q:'1 cc da casca picada',k:0,p:0,o:'já é salgado: prove antes de pôr sal'},
+iogurte:{n:'Iogurte ou coalhada',r:['acido','gord'],tk:'iogurte',q:'2 cs',k:30,p:2,o:'fora do fogo, para não talhar'},
+chutney:{n:'Chutney fresco',r:['acido'],tk:'hortela',q:'1 cs',k:15,p:0,o:'hortelã, gengibre, limão ou tamarindo, batidos na hora'},
+picles:{n:'Picles ou fermentado',r:['acido','text','umami'],tk:'vinagre',q:'2 cs',k:5,p:0,o:'cru e no fim; conta como sal'},
+ferment:{n:'Molho de pimenta fermentado',r:['acido','umami'],tk:'pimenta',q:'a gosto',k:0,p:0,pic:1,o:'à mesa, depois de servir a criança'},
+piri:{n:'Piri-piri fresco',r:['acido'],tk:'pimenta',q:'a gosto',k:10,p:0,pic:1,o:'à mesa, depois de servir a criança'},
+tahine:{n:'Tahine com limão',r:['gord','acido'],tk:'tahine',q:'1 cs',k:90,p:3},
+sementes:{n:'Sementes tostadas',r:['gord','text'],tk:'gergelim',q:'porção do dia',k:0,p:0,o:'2–3 min em frigideira seca'},
+nuts:{n:'Amendoim ou castanha',r:['gord','text'],tk:'amendoim',q:'1 cs',k:85,p:3,o:'tostado e picado'},
+curado:{n:'Queijo curado ralado',r:['umami','gord'],tk:'queijo',q:'10 g',k:43,p:3.6,o:'confira se o coalho não é animal'},
+feta:{n:'Feta ou minas esfarelado',r:['gord','acido'],tk:'queijo',q:'30 g',k:80,p:4,o:'confira se o coalho não é animal'},
+azeitona:{n:'Azeitona e alcaparra',r:['umami','acido'],tk:'azeitona',q:'1 cs',k:20,p:0,o:'já é salgado: prove antes de pôr sal'},
+cebola:{n:'Cebola bem tostada',r:['umami','text'],tk:'cebola',q:'2 cs',k:30,p:0,o:'fogo baixo-médio, 20–25 min, até ter pontos escuros'},
+levedura:{n:'Levedura nutricional',r:['umami'],tk:'levedura',q:'1 cs',k:16,p:2.5},
+ervas:{n:'Ervas frescas',r:[],tk:'coentro',q:'um punhado',k:0,p:0,o:'aroma: picadas na hora'}
+};
+
+/* ----- conceitos da rota: m = reconhece o prato montado ----- */
+const C=[
+{id:'c1',n:'Chutneys e molhos frescos',w:['S1'],i:'Um molho fresco equilibra ácido, doce, calor e erva.',ps:{base:'grao',forma:'chapa',trad:'guj',vegs:['abobrinha'],tec:'tostado',animal:'nada',finais:['chutney','iogurte']},m:s=>s.finais.includes('chutney')},
+{id:'c2',n:'Folha, oleaginosa e leite de coco',w:['S1'],i:'Folha cozida com pasta de amendoim ou castanha e coco.',ps:{base:'fradinho',forma:'ensopado',trad:'moz',vegs:['couve'],tec:'braseado',animal:'camarao',finais:['nuts','limao']},m:s=>s.trad==='moz'&&comMolho(s.forma)&&s.vegs.some(v=>FOLHA.includes(v))&&s.finais.includes('nuts')},
+{id:'c3',n:'Peixe em caldo cremoso ou azedo',w:['S2'],i:'O mesmo peixe em coco (arredonda) ou tamarindo (corta).',ps:{base:'lentr',forma:'ensopado',trad:'ker',vegs:['quiabo'],tec:'braseado',animal:'peixe',finais:['limao']},m:s=>['ker','moz'].includes(s.trad)&&comMolho(s.forma)&&['peixe','camarao'].includes(s.animal)},
+{id:'c4',n:'Leguminosa: inteira, moída ou em farinha',w:['S3','S7'],i:'A mesma leguminosa muda de papel conforme a forma.',ps:{base:'grao',forma:'ensopado',trad:'pak',vegs:['espinafre'],tec:'braseado',animal:'frango',finais:['iogurte','ervas']},m:s=>['eti','pak','moz','guj'].includes(s.trad)&&!!B[s.base].leg&&['ensopado','pure','chapa'].includes(s.forma)},
+{id:'c5',n:'Cebola longa e especiaria',w:['S3'],i:'Cebola devagar, primeiro a seco, vira a estrutura do molho.',ps:{base:'lentr',forma:'ensopado',trad:'eti',vegs:['couve'],tec:'refogado',animal:'frango',finais:['iogurte']},m:s=>['eti','pak'].includes(s.trad)&&comMolho(s.forma)},
+{id:'c6',n:'Massa fermentada: vapor, panela e chapa',w:['S4','S6','S8'],i:'Dhokla, appam e injera. A massa é feita à parte; aqui ela entra como o pão do prato.',ps:{base:'lentv',forma:'ensopado',trad:'eti',vegs:['couve'],tec:'refogado',animal:'frango',amido:'ferm',finais:['iogurte']},m:s=>s.amido==='ferm'},
+{id:'c7',n:'Arroz cozido no caldo perfumado',w:['S4','S8'],i:'O arroz absorve o caldo; a acidez define o estilo.',ps:{base:'grao',forma:'ensopado',trad:'emi',vegs:['berinjela'],tec:'tostado',animal:'frango',amido:'arroz',finais:['conserva','nuts']},m:s=>s.amido==='arroz'&&['emi','moz'].includes(s.trad)},
+{id:'c8',n:'Crosta de farinha de leguminosa',w:['S5'],i:'Crosta leve para peixe e legumes.',ps:{base:'lentv',forma:'salada',trad:'pak',vegs:['couveflor'],tec:'besan',animal:'peixe',finais:['chutney','iogurte']},m:s=>s.tec==='besan'},
+{id:'c9',n:'Legumes que seguram o caril',w:['S7'],i:'Quiabo engrossa; berinjela e jaca absorvem.',ps:{base:'lentr',forma:'ensopado',trad:'ker',vegs:['quiabo','berinjela'],tec:'braseado',animal:'peixe',finais:['limao']},m:s=>['ker','guj','pak'].includes(s.trad)&&comMolho(s.forma)&&s.vegs.some(v=>['quiabo','berinjela','jaca'].includes(v))},
+{id:'c10',n:'Pimenta: fresca, fermentada ou macerada',w:['S9'],i:'A mesma pimenta em três preparos, lado a lado.',ps:{base:'fradinho',forma:'salada',trad:'moz',vegs:['abobrinha'],tec:'tostado',animal:'camarao',finais:['piri','ferment','limao']},m:s=>s.finais.includes('piri')||(s.finais.includes('ferment')&&!!T[s.trad].rota)}
+];
+const SEM=[['S1','2027-01-04'],['S2','2027-01-11'],['S3','2027-01-18'],['S4','2027-01-25'],['S5','2027-02-01'],['S6','2027-02-08'],['S7','2027-02-15'],['S8','2027-02-22'],['S9','2027-03-01'],['S10','2027-03-08']];
+
+/* ===== utilidades e estado ===== */
+const $=q=>document.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=(x,n)=>Math.round(x/n)*n;
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1), min1=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const dif=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+
+const PADRAO={nv:1,no:1,nc:1,lo:170,lc:80,ao:130,ac:60,ov:1,oo:1,sv:20,so:8,rv:100,ro:125,vg:150};
+let por={...PADRAO,...ler('montador.porcoes',{})};
+let diario=ler('montador.diario',[]);if(!Array.isArray(diario))diario=[];
+const INI={ref:'almoco',dia:'hoje',base:'lentv',forma:'ensopado',trad:'nafr',vegs:['quiabo'],tec:'tostado',amido:'nada',animal:'peixe',finais:['conserva','ervas']};
+let s={...INI,...ler('montador.estado',{}),dia:'hoje'};
+let fix=ler('montador.fixos',{});
+
+function valida(x){
+  if(!B[x.base])x.base=INI.base;if(!T[x.trad])x.trad=INI.trad;
+  if(!B[x.base].fo.includes(x.forma))x.forma=B[x.base].fo[0];
+  x.vegs=(x.vegs||[]).filter(v=>V[v]).slice(0,3);if(!x.vegs.length)x.vegs=['abobrinha'];
+  const ok=tecs(x);if(!ok.includes(x.tec))x.tec=ok[0];
+  if(!A[x.amido])x.amido='nada';if(!ANI[x.animal])x.animal='nada';
+  if(x.forma==='bowl'&&x.amido==='nada')x.amido='quinoa';
+  if(x.base==='ovo'&&x.animal==='ovos')x.animal='nada';
+  x.finais=(x.finais||[]).filter(f=>F[f]);
+  return x;
+}
+/* técnicas que servem a todos os vegetais escolhidos */
+function tecs(x){
+  let t=Object.keys(TEC).filter(k=>x.vegs.every(v=>V[v].te.includes(k)));
+  if(!comMolho(x.forma)&&x.forma!=='sopa')t=t.filter(k=>k!=='braseado');
+  return t.length?t:['tostado'];
+}
+const soak=x=>!!B[x.base].h&&x.forma!=='chapa';
+
+/* PRECO.data = segunda-feira da semana cotada */
+const precoNovo=()=>{const n=dif(PRECO.data,iso(new Date()));return n>=0&&n<=12};
+/* preço relativo à média do ano: índice sazonal × desvio da semana, enquanto a cotação é recente */
+function preco(id){
+  const it=PRECO.itens[id];if(!it)return null;
+  const hoje=iso(new Date()),novo=precoNovo();
+  const v=it.i[new Date().getMonth()]*(novo&&it.d!=null?1+it.d:1);
+  return {v,c:v<=.9?'barato':v>=1.11?'caro':'',novo};
+}
+const selo=id=>{const p=preco(id);return !p||!p.c?'':`<span class="${p.c==='barato'?'c-mint':'c-pink'}">${p.c}</span>`};
+const comb=()=>G[B[s.base].g].c;
+const afin=(b,t)=>G[B[b].g].c.filter(x=>T[t].tk.includes(x)).length;
+
+/* ===== quantidades ===== */
+function quant(x){
+  const b=B[x.base],g=G[b.g],al=x.ref==='almoco',so=!b.leg&&!['nada','ovos'].includes(x.animal);
+  let pv=al?b.al:b.ja;
+  if(x.base==='tofu'&&['bowl','sopa'].includes(x.forma))pv=100;
+  const ratio=al?1:b.ja/b.al;
+  const po=b.leg?Math.round(por.lo*ratio):(so?0:pv),pc=b.leg?Math.round(por.lc*ratio):(so?0:Math.round(pv/2));
+  const tot=pv*por.nv+po*por.no+pc*por.nc;
+  const ad=por.nv+por.no;
+  const carne=['peixe','frango','camarao','carne'].includes(x.animal);
+  const am=A[x.amido],aq=x.amido==='nada'?0:(am.q||1);
+  const ra=w=>Math.round(w*aq/5)*5;
+  return {b,g,al,so,pv,po,pc,tot,ad,carne,seco:arr(tot/2.4,10),farinha:arr(tot/2.4,10),cru:carne?arr((por.ao*por.no+por.ac*por.nc)/ANI[x.animal].cru,10):0,
+    av:ra(por.rv),ao:ra(por.ro),am,veg:arr((por.vg*ad+80*por.nc)*1.15,50),oleo:por.ov*por.nv+por.oo*por.no,ovos:x.animal==='ovos'?por.nv+2*por.no+por.nc:0};
+}
+function nutri(x,q,quem){
+  const v=quem==='v',g=q.g,w=v?q.pv:q.po;let p=w*g.p/100,k=w*g.k/100;
+  if(!v&&q.carne){p+=por.ao*ANI[x.animal].p/100;k+=por.ao*ANI[x.animal].k/100}
+  if(x.animal==='ovos'){const n=v?1:2;p+=n*6.3;k+=n*72}
+  const a=v?q.av:q.ao;if(a){p+=a*q.am.p/100;k+=a*q.am.k/100}
+  k+=(v?por.ov:por.oo)*110+por.vg*.35;p+=por.vg*.02;
+  if(comMolho(x.forma)&&T[x.trad].lk)k+=110;
+  x.finais.forEach(f=>{p+=F[f].p;k+=F[f].k});
+  if(q.al||x.finais.includes('sementes')){const sm=v?por.sv:por.so;p+=sm*.25;k+=sm*5.6}
+  if(q.al)k+=80;
+  return {p:arr(p,5),k:arr(k,50)};
+}
+
+/* ===== papéis no prato ===== */
+function papeis(x){
+  const o={prot:[],acido:[],gord:[],umami:[],amido:[],text:[]},b=B[x.base],t=T[x.trad];
+  const add=(r,n)=>{if(o[r]&&!o[r].includes(n))o[r].push(n)};
+  G[b.g].r.forEach(r=>add(r,min1(b.n)));
+  if(x.animal==='ovos'){add('prot','ovo');add('gord','ovo')}
+  add('gord',t.go);
+  if(comMolho(x.forma))t.lr.forEach(r=>add(r,'molho de '+t.lt));
+  x.vegs.forEach(v=>{if(v==='cogumelo'){add('umami','cogumelo');add('text','cogumelo')}if(v==='tomate'){add('acido','tomate');add('umami','tomate')}});
+  const tv=lista(x.vegs.map(v=>min1(V[v].n)));
+  if(['cru','tostado','besan'].includes(x.tec))add('text',tv+' '+min1(TEC[x.tec].n));
+  if(['crocante','chapa'].includes(x.forma))add('text',min1(FORMA[x.forma].n));
+  if(x.amido!=='nada')add('amido',min1(A[x.amido].n));
+  x.finais.forEach(f=>F[f].r.forEach(r=>add(r,min1(F[f].n))));
+  if(x.ref==='almoco')add('text','sementes do plano');
+  return o;
+}
+function sugere(x,r){
+  const c=G[B[x.base].g].c;
+  return Object.keys(F).filter(f=>F[f].r.includes(r)&&!x.finais.includes(f)).sort((a,b)=>((c.includes(F[b].tk)||T[x.trad].tk.includes(F[b].tk))?1:0)-((c.includes(F[a].tk)||T[x.trad].tk.includes(F[a].tk))?1:0)).slice(0,2);
+}
+
+/* ===== receita ===== */
+const nomeVeg=x=>lista(x.vegs.map(v=>min1(V[v].n)));
+const titulo=x=>B[x.base].n+', '+min1(FORMA[x.forma].n);
+function subt(x){
+  const a=x.animal==='nada'?'':x.animal==='ovos'?', com ovo para todos':`, com ${min1(ANI[x.animal].n)} à parte`;
+  return `Tempero: ${T[x.trad].n}. Acompanha ${nomeVeg(x)} ${min1(TEC[x.tec].n)}${a}.`;
+}
+function passos(x,q){
+  const p=[],t=T[x.trad],b=q.b,g=q.g,tm=t.art;
+  const arom=`Aqueça ${t.go} e refogue por ~${tm} min: ${t.ar}. Junte ${t.es} e mexa por 1 min.`;
+  const fx=b.f||g.f,px=b.x??g.x,conc=`Cozinhe a base até ficar bem macia.${px?` Pressão: ${px}.`:''} Panela comum: ${fx}.`;
+  const marin=q.carne?`Tempere ${min1(ANI[x.animal].n)==='peixe'?'o peixe':x.animal==='frango'?'o frango':x.animal==='camarao'?'o camarão':'a carne'} com ${t.ma}. Deixe na geladeira.`:'';
+  if(soak(x))p.push(`<b>Na véspera:</b> ponha ${q.seco} g de ${min1(b.n)} de molho (${g.m}), coberto por bastante água. No dia, descarte a água.`);
+  if(marin)p.push(marin);
+  if(b.leg){
+    if(x.forma==='chapa'){
+      p.push(`Misture ${q.farinha} g de farinha de grão-de-bico com ~${arr(q.farinha*1.5,10)} ml de água, sal e as especiarias (${t.es}). Descanse 15–20 min. Não prove a massa crua.`);
+      p.push(`Refogue os aromáticos (${t.ar}) em pouca gordura, deixe amornar e misture à massa.`);
+      p.push('Em frigideira untada e quente, espalhe discos finos. 3–4 min do primeiro lado, 2–3 min do outro, até ficar firme por dentro e dourado.');
+    }else{
+      if(b.pronto)p.push(x.base==='tremoco'?'Escorra e enxágue bem o tremoço. Tire a pele, se quiser.':'Cozinhe o edamame 3–5 min em água fervente e escorra.');
+      else p.push((x.base==='vermelho'?'Em água nova, ferva forte por 10 min. Depois ':'')+(x.base==='vermelho'?min1(conc):conc)+(x.base==='ervilha'?' Tire a espuma.':'')+' Guarde um pouco do caldo.');
+      if(x.forma==='ensopado'){p.push(arom);p.push(`Junte a base e o líquido: ${t.li}. Fogo baixo por 10–15 min, até o molho encorpar. Se secar, use o caldo guardado.`)}
+      if(x.forma==='salada'||x.forma==='bowl')p.push(`Escorra e, com a base ainda quente, misture ${t.go}, sal e as especiarias (${t.es}). Junte os aromáticos já refogados (~${tm} min): ${t.ar}. O grão quente absorve mais tempero.`);
+      if(x.forma==='pure'){p.push(arom);p.push('Amasse ou bata a base com parte desse refogado e um pouco do caldo, até virar creme. Ele firma ao esfriar: deixe um ponto mais mole. Cubra com o resto do refogado.')}
+      if(x.forma==='sopa'){p.push(arom);p.push(`Junte a base e complete com caldo até ~500 ml por adulto. Cozinhe 10 min. Bata metade e devolva: fica cremosa sem creme de leite.`)}
+      if(x.forma==='crocante'){p.push(`Seque muito bem, misture com ${t.go} e sal e asse a 210 °C por 25–35 min, mexendo duas vezes. Junte as especiarias (${t.es}) só nos últimos 5 min, para não queimar.`);p.push('Sirva sobre algo cremoso (iogurte, purê ou legume amassado): sozinho, fica seco.')}
+    }
+  }else{
+    const prep={tofu:'Prense o tofu por 20 min e corte em cubos ou fatias.',tempeh:'Cozinhe o tempeh no vapor por 10 min, seque e fatie.',pts:`Hidrate ~${arr(q.tot/2.5,5)} g de PTS por 10–15 min em caldo fervente e esprema bem.`,ovo:x.forma==='bowl'||x.forma==='molho'?'Cozinhe os ovos por 10–11 min (gema firme para a criança) e descasque.':'Bata ou separe os ovos só na hora.',coalho:'Corte o queijo em fatias grossas e seque.',minas:'Corte o queijo e mantenha frio até servir.',ricota:'Esfarele a ricota e tempere com sal e azeite.',seitan:'Fatie o seitan.'}[x.base];
+    p.push(prep);
+    if(x.forma==='molho'){p.push(arom);p.push(`Junte ${t.li} e apure por 10 min. ${x.base==='ovo'?'Ponha os ovos no molho':'Doure a base em outra frigideira e ponha no molho'} por mais ${x.base==='coalho'?'2':'5'} min.`)}
+    else if(x.forma==='dourado')p.push(`Esfregue as especiarias (${t.es}) com parte da gordura e doure em frigideira bem quente, sem mexer até soltar: ${x.base==='coalho'?'1–2 min por lado':x.base==='ovo'?'até a clara firmar; para a criança, também a gema':'3–4 min por lado'}.`);
+    else if(x.forma==='mexido'){p.push(arom);p.push(x.base==='ovo'?'Junte os ovos em fogo baixo e mexa até firmar.':'Esfarele o tofu na panela e deixe dourar 5–8 min, mexendo pouco.')}
+    else if(x.forma==='sopa'){p.push(arom);p.push(`Junte ${nomeVeg(x)} em pedaços e ~500 ml de caldo por adulto. Cozinhe até amaciar, bata e sirva com o tofu em cubos.`)}
+    else if(!['minas','ricota','ovo'].includes(x.base))p.push(`Tempere com as especiarias (${t.es}) e doure em frigideira quente.`);
+    else p.push(`Tempere o grão ou os vegetais com ${t.go} e as especiarias (${t.es}).`);
+  }
+  if(!(x.forma==='sopa'&&!b.leg))p.push(`${cap(nomeVeg(x))}: ${x.tec==='braseado'&&x.forma==='sopa'?'dentro da sopa, nos últimos 10–15 min':TEC[x.tec].p}${x.tec==='braseado'&&x.vegs.some(v=>FOLHA.includes(v))?' (as folhas, só nos últimos 3–5)':''}.${x.vegs.includes('quiabo')?' Quiabo inteiro ou em pedaços grandes, bem seco, solta menos baba.':''}`);
+  if(x.amido!=='nada'){
+    p.push(x.amido==='arroz'?`Arroz: refogue na gordura perfumada e cozinhe no caldo temperado${q.carne?' (o da versão vegetariana sem carne)':''}, ~15 min, mais 10 de descanso tampado.`:x.amido==='ferm'?'Injera, appam ou dhokla: a massa fermenta antes (de horas a 3 dias). Veja os prazos na página da rota.':x.amido==='quinoa'?'Quinoa: enxágue bem, 1 parte para 2 de água, 15 min e mais 5 tampada.':x.amido==='cuscuz'?'Cuscuz: hidrate com sal e cozinhe conforme o tipo (milho no vapor, trigo só com água fervente).':`${A[x.amido].n}: cozinhe em água com sal${x.amido==='banana'?' com a casca':''} até ficar macia e, se quiser, doure no fim.`);
+  }
+  if(q.carne){
+    const molho=comMolho(x.forma);
+    const m={
+      peixe:x.trad==='nor'?'Escalfe em caldo com sal, vinagre e endro, sem ferver, por 8–10 min.':molho&&['ker','moz'].includes(x.trad)?'Separe uma parte do molho em outra panela e cozinhe o peixe nela, em fogo baixo, por 6–8 min.':x.tec==='besan'?'Passe na mesma massa de farinha de grão-de-bico e doure, em óleo ou frigideira separados dos vegetais.':'Seque e doure 3–4 min de um lado e 1–2 do outro, ou asse a 200 °C por 10–12 min.',
+      frango:molho&&['eti','pak','emi'].includes(x.trad)?'Separe uma parte do molho em outra panela e cozinhe a sobrecoxa nela: 20–25 min sem osso, 35–40 com osso.':'Sobrecoxa sem osso: 6–7 min por lado, em frigideira quente.',
+      camarao:molho&&['ker','moz'].includes(x.trad)?'Separe uma parte do molho em outra panela e cozinhe o camarão nela por 3–4 min.':'Doure 1–2 min por lado, até ficar opaco.',
+      carne:'Bifes finos: 2–3 min por lado em frigideira muito quente. Descanse 3 min.'}[x.animal];
+    const c={peixe:' Ponto seguro: 63 °C, quando as lascas se soltam.',frango:' Ponto seguro: 74 °C no centro.',camarao:'',carne:' Carne moída: 71 °C.'}[x.animal];
+    p.push(`<b>Só para quem come carne:</b> ${m}${c}`);
+  }
+  if(x.animal==='ovos')p.push('Ovos: 10–11 min a partir da fervura, para gema firme. Sirva inteiros ou no molho.');
+  const pic=t.pic||x.finais.some(f=>F[f].pic);
+  if(pic&&por.nc)p.push('Separe a porção da criança antes de carregar na pimenta.');
+  const fs=x.finais.map(f=>`${min1(F[f].n)}${F[f].o?` (${F[f].o})`:''}`);
+  if(fs.length)p.push(`Para terminar: ${fs.join('; ')}.`);
+  return p;
+}
+function ingredientes(x,q){
+  const t=T[x.trad],r=[],b=q.b;
+  if(x.forma==='chapa')r.push([q.farinha+' g','farinha de grão-de-bico']);
+  else if(b.pronto)r.push([q.tot+' g',min1(b.n)]);
+  else if(b.leg)r.push([q.seco+' g secos',`${min1(b.n)} (~${arr(q.tot,10)} g cozidos)`]);
+  else if(b.un)r.push([Math.ceil(q.tot/b.un)+' un.','ovos']);
+  else if(x.base==='pts')r.push([arr(q.tot/2.5,5)+' g secos','proteína de soja']);
+  else r.push([q.tot+' g',min1(b.n)+(q.so?' (só para quem é vegetariano)':'')]);
+  if(q.carne)r.push([q.cru+' g crus',min1(ANI[x.animal].n)+', já limpo'.replace('limpo',x.animal==='carne'?'limpa':'limpo')]);
+  if(q.ovos)r.push([q.ovos+' un.','ovos']);
+  r.push(['~'+q.veg+' g',nomeVeg(x)+(x.vegs.length>1?' (no total)':'')]);
+  if(x.amido!=='nada')r.push([x.amido==='ferm'?'1–2 por pessoa':`~${arr(q.av*por.nv+q.ao*por.no+q.ao*.6*por.nc,10)} g prontos`,min1(A[x.amido].n)]);
+  r.push([q.oleo+' cs',t.go+' (medida, para tudo)']);
+  r.push(['refogado',t.ar]);r.push(['especiarias',t.es]);
+  if(comMolho(x.forma))r.push(['líquido',t.li]);
+  x.finais.forEach(f=>r.push([f==='sementes'?'no fim':F[f].q+(/gosto|punhado/.test(F[f].q)?'':' / adulto'),min1(F[f].n)]));
+  if(q.al){r.push([`${por.sv*por.nv+por.so*por.no} g`,'mix de sementes, para os adultos']);r.push(['1 por pessoa','fruta rica em vitamina C (laranja, goiaba, abacaxi), que ajuda a absorver o ferro da leguminosa'])}
+  return r;
+}
+function pratos(x,q){
+  const nb=min1(q.b.n),g=w=>x.forma==='chapa'?`discos de ${arr(w/2.4,5)} g de farinha`:q.b.un?`${Math.round(w/q.b.un)} ovo(s)`:`${w} g de ${nb}`;
+  const am=w=>x.amido==='nada'||!w?'':x.amido==='ferm'?'1–2 pães da massa fermentada':`${w} g de ${min1(A[x.amido].n)}`;
+  const nv=nutri(x,q,'v'),no=nutri(x,q,'o');
+  const bl=(t,l,n)=>`<div><b>${t}</b><ul>${l.filter(Boolean).map(i=>`<li>${i}</li>`).join('')}</ul>${n?`<div class="mut" style="margin-top:6px">~${n.p} g de proteína<br>~${n.k} kcal</div>`:''}</div>`;
+  const ov=n=>x.animal==='ovos'?`${n} ovo${n>1?'s':''}`:'';
+  return (por.nv?bl('Adulto vegetariano',[g(q.pv),ov(1),'½ prato de vegetais',am(q.av),q.al?por.sv+' g de sementes':''],nv):'')+
+    (por.no?bl('Adulto que come carne',[q.po?g(q.po):'',q.carne?`${por.ao} g de ${min1(ANI[x.animal].n)}`:ov(2),'½ prato de vegetais',am(q.ao),q.al?por.so+' g de sementes':''],no):'')+
+    (por.nc?bl('Criança',[q.pc?'da mesma base':'',q.carne?min1(ANI[x.animal].n):ov(1),'vegetais','arroz, pão ou massa e azeite, sem restringir']):'');
+}
+function avisos(x,q){
+  const a=[],g=q.g;
+  if(soak(x)&&x.dia==='hoje')a.push(`${q.b.n} precisa de demolho (${g.m}). Para hoje, use lentilha, fradinho, ervilha partida ou ${x.base==='grao'?'a massa na chapa':'farinha de grão-de-bico'}. Ou passe este prato para amanhã.`);
+  if(q.b.sem&&x.dia==='hoje')a.push(`Sem demolho dá certo na pressão, só demora mais: ${g.x}.`);
+  if(g.a)a.push(g.a);
+  if(q.b.fora)a.push(q.b.n+' não aparece no plano alimentar: a porção é uma equivalência aproximada.');
+  if(q.al&&!q.b.leg)a.push('O plano pede leguminosa no almoço. Este prato combina mais com o jantar.');
+  if(x.amido==='arroz'||(x.amido==='ferm'))a.push('Arroz e pães não estão no plano alimentar: a porção aqui é um palpite.');
+  if(T[x.trad].lk&&comMolho(x.forma))a.push('Leite de coco soma cerca de 110 kcal por pessoa. Dá para trocar metade por caldo.');
+  if(['coalho','minas'].includes(x.base))a.push('Confira no rótulo se o coalho não é animal.');
+  return a;
+}
+/* ===== variedade ===== */
+const EIXOS=[['base','ingrediente'],['forma','forma'],['trad','tradição'],['tec','técnica do vegetal']];
+const diaDe=x=>{const d=new Date();if(x.dia==='amanha')d.setDate(d.getDate()+1);return iso(d)};
+const ultima=()=>diario.filter(x=>!(x.ref===s.ref&&x.d===diaDe(s))).sort((a,b)=>(b.d+b.ts).localeCompare(a.d+a.ts))[0];
+function mudou(x,y){return EIXOS.filter(([k])=>x[k]!==y[k]).map(e=>e[1])}
+const conceitos=x=>C.filter(c=>c.m(x));
+/* resumo lido pela página da rota (mesmo site, mesmo navegador): {c3:[{d,ref,t,nota,obs}]} */
+function gravaDiario(){
+  const r={};diario.forEach(d=>conceitos(d).forEach(c=>(r[c.id]=r[c.id]||[]).push({d:d.d,ref:d.ref,t:`${titulo(d)} (${T[d.trad].n})`,nota:d.nota||0,obs:d.obs||''})));
+  gravar('montador.ensaios',r);return gravar('montador.diario',diario);
+}
+function semAtual(){
+  const h=iso(new Date());let i=SEM.findIndex(w=>dif(w[1],h)<7);
+  return i<0?null:{s:SEM[i][0],ini:SEM[i][1],agora:dif(SEM[i][1],h)>=0};
+}
+
+/* ===== desenho ===== */
+const op=(k,v,rot,det,on)=>`<button class="op" data-k="${k}" data-v="${v}" aria-pressed="${!!on}"><span>${rot}</span>${det?`<small>${det}</small>`:''}</button>`;
+let abertos=matchMedia('(min-width:861px)').matches?['ref','base','forma','trad','vegs','animal','amido','finais']:['base'];
+const atual={ref:()=>`${s.ref==='almoco'?'almoço':'jantar'}, para ${s.dia==='hoje'?'hoje':'amanhã'}`,base:()=>B[s.base].n,forma:()=>FORMA[s.forma].n,trad:()=>T[s.trad].n,vegs:()=>cap(nomeVeg(s))+' '+min1(TEC[s.tec].n),animal:()=>ANI[s.animal].n,amido:()=>A[s.amido].n,finais:()=>s.finais.length?cap(lista(s.finais.map(f=>min1(F[f].n)))):'nenhum'};
+const bloco=(k,t,c)=>{const ab=abertos.includes(k);return `<div class="passo"><div class="topo"><button class="abre" data-abre="${k}" aria-expanded="${ab}"><span class="sinal" aria-hidden="true">${ab?'−':'+'}</span><span><span class="nome">${t}</span><small>${atual[k]()}</small></span></button>${k!=='ref'?`<button class="fixar" data-fix="${k}" aria-pressed="${!!fix[k]}">${fix[k]?'fixado':'fixar'}</button>`:''}</div>${ab?`<div class="dentro">${c}</div>`:''}</div>`};
+const cb='<span class="c-sky">combina</span>';
+function desenhaPassos(){
+  const aberto=!!document.querySelector('#passos details.mais[open]');
+  const c=comb(),opB=k=>{const b=B[k];return op('base',k,b.n,b.h?'<span class="c-orange">véspera</span>':`~${b.t} min`,s.base===k)};
+  const legs=Object.keys(B).filter(k=>B[k].leg),outs=Object.keys(B).filter(k=>!B[k].leg);
+  const [p1,p2]=s.ref==='almoco'?[legs,outs]:[outs,legs];
+  const nm=s.ref==='almoco'?'Outras proteínas':'Leguminosas (sopa, bowl, massa na chapa)';
+  const mx=Math.max(...Object.keys(T).map(t=>afin(s.base,t)));
+  const tr=k=>op('trad',k,T[k].n,afin(s.base,k)>=Math.max(3,mx-1)?cb:'',s.trad===k);
+  const tl=tecs(s);
+  const ordV=Object.keys(V).sort((a,b)=>((preco(a)||{v:1}).v)-((preco(b)||{v:1}).v));
+  $('#passos').innerHTML=
+   bloco('ref','Refeição',`<div class="ops">${op('ref','almoco','Almoço','',s.ref==='almoco')}${op('ref','jantar','Jantar','',s.ref==='jantar')}</div><div class="ops">${op('dia','hoje','Para hoje','',s.dia==='hoje')}${op('dia','amanha','Para amanhã','dá tempo de demolho',s.dia==='amanha')}</div>`)+
+   bloco('base','1. Base',`<div class="ops">${p1.map(opB).join('')}</div><details class="mais"${aberto||p2.includes(s.base)?' open':''}><summary>${nm}</summary><div class="ops">${p2.map(opB).join('')}</div></details>`)+
+   bloco('forma','2. Forma',`<div class="ops">${B[s.base].fo.map(f=>op('forma',f,FORMA[f].n,FORMA[f].d,s.forma===f)).join('')}</div>`)+
+   bloco('trad','3. Tempero',`<h3 style="margin-top:0">Rota de outono</h3><div class="ops">${Object.keys(T).filter(k=>T[k].rota).map(tr).join('')}</div><h3>Outras cozinhas</h3><div class="ops">${Object.keys(T).filter(k=>!T[k].rota).map(tr).join('')}</div>`)+
+   bloco('vegs','4. Vegetais',`<p class="peq mut">Até 3, do mais barato para o mais caro em relação à média do ano. Preço: ${precoNovo()?`atacado CEAGESP, semana de ${dm(PRECO.data)}`:'média histórica do mês, sem cotação recente'}.</p><div class="ops">${ordV.map(k=>op('veg',k,V[k].n,[selo(k),c.includes(k)?cb:''].filter(Boolean).join(' '),s.vegs.includes(k))).join('')}</div><h3>Técnica</h3><div class="ops">${tl.map(k=>op('tec',k,TEC[k].n,'',s.tec===k)).join('')}</div>`)+
+   bloco('animal','5. Proteína animal',`<div class="ops">${Object.keys(ANI).filter(k=>!(k==='ovos'&&s.base==='ovo')).map(k=>op('animal',k,ANI[k].n,ANI[k].d||'',s.animal===k)).join('')}</div>`)+
+   bloco('amido','6. Raiz ou grão',`<div class="ops">${Object.keys(A).filter(k=>!(k==='nada'&&s.forma==='bowl')).map(k=>op('amido',k,A[k].n,k==='nada'?A[k].d:selo(k),s.amido===k)).join('')}</div>`)+
+   bloco('finais','7. Final',`<div class="ops">${Object.keys(F).map(k=>op('final',k,F[k].n,c.includes(F[k].tk)?cb:'',s.finais.includes(k))).join('')}</div>`);
+}
+function desenhaRes(){
+  const q=quant(s),pp=papeis(s),u=ultima(),cs=conceitos(s),av=avisos(s,q);
+  const ess=['prot','acido','gord','umami'],linhas=[...ess,'amido','text'].map(r=>{
+    const l=pp[r],ok=l.length,falta=!ok&&r!=='amido';
+    return `<div class="papel"><span class="${ok?'c-mint':falta?'c-orange':'mut'}">${PAPEL[r]}</span><span>${ok?lista(l):falta?`falta. ${sugere(s,r).map(f=>`<button data-add="${f}">+ ${min1(F[f].n)}</button>`).join(' ')}`:'nenhum'}</span></div>`}).join('');
+  let va='';
+  if(u){const m=mudou(s,u);va=`<p class="peq"><span class="${m.length>=2?'c-mint':'c-orange'}">${m.length>=2?'Variado':'Parecido'}</span> em relação à última refeição salva (${dm(u.d)}, ${min1(titulo(u))}): ${m.length?'mudou '+lista(m):'nada mudou'}.${m.length<2?' Troque mais um eixo.':''}</p>`}
+  const t=T[s.trad],tempo=q.b.t+(s.forma==='chapa'?20:t.art)+(comMolho(s.forma)?15:5);
+  $('#res').innerHTML=`<div class="painel">
+   <h2>${titulo(s)}</h2><p>${subt(s)}</p>
+   <div class="linha" style="margin-bottom:10px"><span class="chip">~${arr(Math.max(tempo,TEC[s.tec].t+10),5)} min</span>${soak(s)?'<span class="chip c-orange">demolho na véspera</span>':'<span class="chip c-mint">sem véspera</span>'}<span class="chip">risco: ${RISCO[q.g.z]}</span></div>
+   ${cs.length?`<p class="peq">Ensaia a rota: ${cs.map(c=>`<span class="c-sky">${c.n}</span> (${c.w.join(', ')})`).join('; ')}.</p>`:''}
+   ${va}${av.map(a=>`<div class="nota peq">${a}</div>`).join('')}
+   <div class="linha acoes" style="margin-top:12px"><button class="prim" id="salvar">Salvar no diário</button><button id="copiar">Copiar receita</button></div>
+   <p class="aviso c-sky" id="avres" role="status" style="margin:6px 0 0"></p></div>
+  <div class="painel"><h3 style="margin-top:0">Papéis no prato</h3><div class="papeis">${linhas}</div></div>
+  <div class="painel"><h3 style="margin-top:0">Ingredientes</h3><ul class="ing">${ingredientes(s,q).map(([a,b])=>`<li><span class="mut">${a}</span><span>${b}</span></li>`).join('')}</ul></div>
+  <div class="painel"><h3 style="margin-top:0">Preparo</h3><ol>${passos(s,q).map(p=>`<li>${p}</li>`).join('')}</ol><p class="peq mut" style="margin:10px 0 0">${t.st?'Tempero baseado nas notas da casa':'Tempero de conhecimento geral, a conferir'}${t.lv?` (${t.lv})`:''}. Medidas de tempero para 3 pessoas. cs = colher de sopa, cc = colher de chá.</p></div>
+  <div class="painel"><h3 style="margin-top:0">Na mesa</h3><div class="pratos">${pratos(s,q)}</div></div>`;
+  $('#bres').textContent=titulo(s)+' · '+T[s.trad].n;
+}
+function desenhaSemana(){
+  const w=semAtual(),b=$('#semana');if(!w){b.innerHTML='';return}
+  const l=C.filter(c=>c.w.includes(w.s)),f=iso(new Date(new Date(w.ini+'T12:00:00').getTime()+6*864e5));
+  b.innerHTML=`<div class="painel"><p style="margin-bottom:8px"><b>Rota de outono, ${w.agora?'esta semana':'a seguir'}</b> <span class="mut">${w.s}, ${dm(w.ini)} a ${dm(f)}</span></p><div class="ops">${l.length?l.map(c=>`<button class="op" data-conc="${c.id}"><span>${c.n}</span><small>montar a partir daqui</small></button>`).join(''):'<span>Ensaio geral: escolha no diário os pratos que foram melhor.</span>'}</div></div>`;
+}
+let fp='';
+function desenhaDesp(){
+  $('#fpapel').innerHTML=[['','Todos'],...Object.entries(PAPEL)].map(([k,n])=>`<button class="op" data-fp="${k}" aria-pressed="${fp===k}">${n}</button>`).join('');
+  $('#desp').innerHTML=Object.entries(G).filter(([,g])=>!fp||g.r.includes(fp)).sort((a,b)=>b[1].p-a[1].p).map(([id,g])=>{
+    const bs=Object.keys(B).filter(k=>B[k].g===id),us=bs.map(k=>`<button class="op" data-usar="${k}">Usar ${min1(B[k].n)}</button>`).join('')||
+      (F[id]?`<button class="op" data-usarf="${id}">Usar no final</button>`:id==='quinoa'?'<button class="op" data-usara="quinoa">Usar como grão</button>':id==='cogumelo'?'<button class="op" data-usarv="cogumelo">Usar como vegetal</button>':'');
+    return `<div class="painel"><div class="linha" style="justify-content:space-between"><b style="font-size:16px">${g.n}</b><span class="peq">${String(g.p).replace('.',',')} g prot./100 g</span></div><p class="peq c-sky" style="margin:4px 0 8px">${g.r.map(r=>PAPEL[r]).join(' · ')}</p><p class="peq">${g.u}</p><dl><dt>Demolho</dt><dd>${g.m}</dd><dt>Fogão</dt><dd>${g.f}</dd><dt>Pressão</dt><dd>${g.x}</dd><dt>Risco</dt><dd class="${g.z===2?'c-orange':''}">${RISCO[g.z]}</dd></dl>${g.a?`<div class="nota peq">${g.a}</div>`:''}${g.inc?'<p class="peq mut">Detalhes completos no guia.</p>':''}<div class="ops fim">${us}</div></div>`}).join('');
+}
+function desenhaConc(){
+  $('#conc').innerHTML=C.map(c=>{
+    const e=diario.filter(d=>conceitos(d).some(x=>x.id===c.id)),n=e.filter(d=>d.nota);
+    return `<div class="painel"><div class="peq mut">${c.w.join(', ')}</div><b style="font-size:16px">${c.n}</b><p class="peq" style="margin-top:6px">${c.i}</p><p class="peq ${e.length?'c-mint':'mut'}">${e.length?`${e.length} ${e.length>1?'ensaios':'ensaio'}${n.length?`, melhor nota ${Math.max(...n.map(d=>d.nota))}`:''}`:'ainda sem ensaio'}</p><div class="ops fim"><button class="op" data-conc="${c.id}"><span>Montar</span><small>${B[c.ps.base].n}, ${T[c.ps.trad].n}</small></button></div></div>`}).join('');
+}
+function desenhaDiario(){
+  const l=diario.slice().sort((a,b)=>(b.d+b.ts).localeCompare(a.d+a.ts)),r=l.slice(0,14),u=k=>new Set(r.map(x=>x[k])).size;
+  $('#placar').innerHTML=r.length?`<div class="painel"><b>Variedade nas últimas ${r.length>1?r.length+' refeições':'refeições (1 salva)'}:</b> bases ${u('base')}, formas ${u('forma')}, tradições ${u('trad')}, vegetais ${new Set(r.flatMap(x=>x.vegs)).size}.</div>`:'<div class="painel">Nada salvo ainda. Monte um prato e toque em "Salvar no diário".</div>';
+  $('#entradas').innerHTML=l.map(d=>`<div class="painel"><div class="peq mut">${dm(d.d)}, ${d.ref==='almoco'?'almoço':'jantar'}</div><b style="font-size:16px">${titulo(d)}</b><p class="peq">${subt(d)}</p><div class="linha" role="group" aria-label="Nota da família"><span class="peq">Nota</span>${[1,2,3,4,5].map(n=>`<button class="op" style="min-width:44px;align-items:center" data-nota="${n}" data-id="${d.ts}" aria-pressed="${d.nota===n}">${n}</button>`).join('')}</div><label class="peq" style="display:block;margin-top:10px">O que mudar na próxima<input type="text" data-obs="${d.ts}" value="${esc(d.obs||'')}"></label><div class="linha" style="margin-top:10px"><button class="op" data-refazer="${d.ts}">Abrir no montador</button><button class="op" data-apagar="${d.ts}">Apagar</button></div></div>`).join('');
+}
+function desenhaPor(){
+  const i=(k,l)=>`<input type="number" min="0" inputmode="numeric" data-p="${k}" value="${por[k]}" aria-label="${l}">`;
+  $('#tpor').innerHTML=`<tr><th></th><th>Adulto vegetariano</th><th>Adulto que come carne</th><th>Criança</th></tr>
+  <tr><td>Pessoas</td><td>${i('nv','Adultos vegetarianos')}</td><td>${i('no','Adultos que comem carne')}</td><td>${i('nc','Crianças')}</td></tr>
+  <tr><td>Leguminosa no almoço (g)</td><td>180 ou 220, conforme o plano</td><td>${i('lo','Leguminosa, adulto que come carne')}</td><td>${i('lc','Leguminosa, criança')}</td></tr>
+  <tr><td>Carne ou peixe (g)</td><td>—</td><td>${i('ao','Carne ou peixe, adulto')}</td><td>${i('ac','Carne ou peixe, criança')}</td></tr>
+  <tr><td>Raiz ou milho (g)</td><td>${i('rv','Raiz, vegetariano')}</td><td>${i('ro','Raiz, adulto que come carne')}</td><td>à vontade</td></tr>
+  <tr><td>Óleo ou azeite (cs)</td><td>${i('ov','Óleo, vegetariano')}</td><td>${i('oo','Óleo, adulto que come carne')}</td><td>à vontade</td></tr>
+  <tr><td>Sementes no almoço (g)</td><td>${i('sv','Sementes, vegetariano')}</td><td>${i('so','Sementes, adulto que come carne')}</td><td>—</td></tr>`;
+}
+function tudo(){valida(s);gravar('montador.estado',s);desenhaPassos();desenhaRes()}
+
+/* ===== sugestão ===== */
+function sugerir(){
+  const sor=a=>a[Math.floor(Math.random()*a.length)],rec=diario.slice().sort((a,b)=>(b.d+b.ts).localeCompare(a.d+a.ts)).slice(0,4).concat([s]);
+  const cand=[];
+  for(let i=0;i<400;i++){
+    const x={...s,vegs:s.vegs.slice(),finais:s.finais.slice()};
+    if(!fix.base){x.base=sor(Object.keys(B).filter(k=>(x.ref==='almoco'?B[k].leg:true)&&!['fava','tremoco'].includes(k)))}
+    if(fix.forma&&!B[x.base].fo.includes(x.forma))continue;
+    if(!fix.forma)x.forma=sor(B[x.base].fo);
+    if(x.dia==='hoje'&&soak(x)&&!(fix.base&&fix.forma))continue;
+    if(!fix.trad)x.trad=sor(Object.keys(T));
+    if(!fix.vegs){const vs=Object.keys(V).filter(v=>v!=='jaca');x.vegs=[sor(vs)];if(Math.random()<.35){const v=sor(vs);if(v!==x.vegs[0]&&V[v].te.some(t=>V[x.vegs[0]].te.includes(t)))x.vegs.push(v)}x.tec=sor(tecs(x))}
+    if(!fix.animal)x.animal=sor(['peixe','peixe','frango','frango','camarao','carne','ovos']);
+    if(!fix.amido)x.amido=x.ref==='jantar'||x.forma==='bowl'?sor(['mandioca','batatadoce','milho','batata','mandioquinha','quinoa','cuscuz']):'nada';
+    if(!fix.finais)x.finais=T[x.trad].fi.slice();
+    valida(x);
+    if(!fix.finais){['acido','umami','text'].forEach(r=>{if(!papeis(x)[r].length){const f=sugere(x,r)[0];if(f&&x.finais.length<4)x.finais.push(f)}})}
+    let n=afin(x.base,x.trad)*.6;
+    rec.forEach((y,j)=>{n+=mudou(x,y).length*(j===0?1:.5)});
+    x.vegs.forEach(v=>{const p=preco(v);if(p)n+=(1-Math.min(p.v,2))*3/x.vegs.length;if(G[B[x.base].g].c.includes(v))n+=.8});
+    cand.push({x,n});
+  }
+  if(!cand.length)return false;
+  cand.sort((a,b)=>b.n-a.n);s=sor(cand.slice(0,12)).x;tudo();return true;
+}
+
+/* ===== eventos ===== */
+const ABAS=['montar','despensa','rota','diario','porcoes'];
+function aba(id,init){
+  document.querySelectorAll('.abas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===id));
+  ABAS.forEach(a=>{$('#sec-'+a).hidden=a!==id});
+  $('#barra').hidden=id!=='montar';
+  if(id==='despensa')desenhaDesp();if(id==='rota')desenhaConc();if(id==='diario')desenhaDiario();if(id==='porcoes')desenhaPor();
+  if(!init){history.replaceState(null,'','#'+id);scrollTo(0,0)}
+}
+function carregar(x){s=valida({...s,amido:'nada',...JSON.parse(JSON.stringify(x))});tudo();aba('montar')}
+function carregaConc(id){const c=C.find(c=>c.id===id);if(!c)return;const b=B[c.ps.base];carregar({ref:'almoco',dia:b.h&&c.ps.forma!=='chapa'?'amanha':'hoje',...c.ps})}
+const diz=(q,t)=>{const e=$(q);if(e)e.textContent=t};
+async function copia(t,q){
+  try{await navigator.clipboard.writeText(t);diz(q,'Copiado.')}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();diz(q,ok?'Copiado.':'O navegador não deixou copiar.')}
+}
+function texto(){
+  const q=quant(s),l=h=>h.replace(/<[^>]+>/g,'');
+  return [titulo(s),subt(s),'','Ingredientes',...ingredientes(s,q).map(([a,b])=>`- ${a}: ${b}`),'','Preparo',...passos(s,q).map((p,i)=>`${i+1}. ${l(p)}`),...avisos(s,q).map(a=>'\nAtenção: '+a)].join('\n');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.aba)return aba(d.aba);
+  if(d.k){
+    const foco=`[data-k="${d.k}"][data-v="${d.v}"]`;
+    if(d.k==='veg'){const i=s.vegs.indexOf(d.v);if(i>=0){if(s.vegs.length>1)s.vegs.splice(i,1)}else{s.vegs.push(d.v);if(s.vegs.length>3)s.vegs.shift();if(!s.vegs.every(v=>V[v].te.some(t=>s.vegs.every(w=>V[w].te.includes(t)))))s.vegs=[d.v]}}
+    else if(d.k==='final'){const i=s.finais.indexOf(d.v);i>=0?s.finais.splice(i,1):s.finais.push(d.v)}
+    else if(d.k==='trad'){s.trad=d.v;if(!fix.finais)s.finais=T[d.v].fi.slice()}
+    else if(d.k==='ref'){if(s.ref!==d.v){s.ref=d.v;if(d.v==='jantar'){if(!fix.base)s.base='tofu';if(!fix.amido)s.amido='mandioca'}else{if(!fix.base&&!B[s.base].leg)s.base='lentv';if(!fix.amido)s.amido='nada'}}}
+    else s[d.k]=d.v;
+    tudo();const f=document.querySelector(foco);if(f)f.focus({preventScroll:true});return;
+  }
+  if(d.abre){const i=abertos.indexOf(d.abre);i>=0?abertos.splice(i,1):abertos.push(d.abre);desenhaPassos();const f=document.querySelector(`[data-abre="${d.abre}"]`);if(f)f.focus({preventScroll:true});return}
+  if(d.fix){fix[d.fix]=!fix[d.fix];gravar('montador.fixos',fix);desenhaPassos();const f=document.querySelector(`[data-fix="${d.fix}"]`);if(f)f.focus({preventScroll:true});return}
+  if(d.add){s.finais.push(d.add);return tudo()}
+  if(d.conc)return carregaConc(d.conc);
+  if(d.fp!==undefined){fp=d.fp;return desenhaDesp()}
+  if(d.usar){const b2=B[d.usar];return carregar({...s,ref:b2.leg?'almoco':'jantar',amido:b2.leg?'nada':'mandioca',base:d.usar,forma:b2.fo[0],dia:b2.h?'amanha':s.dia})}
+  if(d.usarf){if(!s.finais.includes(d.usarf))s.finais.push(d.usarf);return carregar({...s})}
+  if(d.usara)return carregar({...s,amido:d.usara});
+  if(d.usarv)return carregar({...s,vegs:[d.usarv]});
+  if(d.nota){const x=diario.find(x=>x.ts===d.id);if(x){x.nota=x.nota===+d.nota?0:+d.nota;gravaDiario();desenhaDiario()}return}
+  if(d.refazer){const x=diario.find(x=>x.ts===d.refazer);if(x){const {d:_,ts,nota,obs,...r}=x;carregar(r)}return}
+  if(d.apagar){if(b.dataset.ok){diario=diario.filter(x=>x.ts!==d.apagar);gravaDiario();desenhaDiario()}else{b.dataset.ok=1;b.textContent='Confirmar'}return}
+  switch(b.id){
+    case'surp':{const ok=sugerir();diz('#avres',ok?'':'Nada cabe com o que está fixado. Solte um item ou passe para amanhã.');break}
+    case'salvar':{const dd=diaDe(s),j=diario.findIndex(x=>x.d===dd&&x.ref===s.ref),novo={...JSON.parse(JSON.stringify(s)),d:dd,ts:String(Date.now()),nota:0,obs:''};if(j>=0)diario[j]=novo;else diario.push(novo);const ok=gravaDiario();desenhaRes();diz('#avres',ok?`Salvo em ${dm(dd)}, ${s.ref==='almoco'?'almoço':'jantar'}${j>=0?' (substituiu o anterior)':''}.`:'O navegador não deixou salvar.');break}
+    case'copiar':copia(texto(),'#avres');break;
+    case'bver':$('#res').scrollIntoView({block:'start'});break;
+    case'expo':copia(JSON.stringify(diario),'#avdiario');break;
+    case'impo':$('#impbox').hidden=!$('#impbox').hidden;break;
+    case'impok':try{const n=JSON.parse($('#imptxt').value);if(!Array.isArray(n)||!n.every(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&B[x.base]&&T[x.trad]&&FORMA[x.forma]))throw 0;const m=new Map(diario.map(x=>[x.ts,x]));n.forEach(x=>{const y=valida({...INI,...x});y.ts=String(y.ts).replace(/\D/g,'');y.nota=+y.nota||0;m.set(y.ts,y)});diario=[...m.values()];gravaDiario();$('#impbox').hidden=true;desenhaDiario();diz('#avdiario','Backup restaurado.')}catch(_){diz('#avdiario','Esse texto não é um backup válido.')}break;
+    case'reset':por={...PADRAO};gravar('montador.porcoes',por);desenhaPor();desenhaRes();break;
+  }
+});
+document.addEventListener('change',e=>{
+  const d=e.target.dataset;
+  if(d.p){const v=Math.max(0,parseFloat(e.target.value)||0);por[d.p]=v;if(por.nv+por.no+por.nc===0)por.nv=1;gravar('montador.porcoes',por);desenhaPor();desenhaRes()}
+  if(d.obs){const x=diario.find(x=>x.ts===d.obs);if(x){x.obs=e.target.value;gravaDiario()}}
+});
+function rotaHash(init){
+  const h=location.hash.slice(1),m=h.match(/^conceito=(c\d+)$/);
+  if(m){carregaConc(m[1]);return}
+  aba(ABAS.includes(h)?h:'montar',init);
+}
+addEventListener('hashchange',()=>rotaHash(true));
+desenhaSemana();tudo();gravaDiario();rotaHash(true);
+</script>
+</body>
+</html>
